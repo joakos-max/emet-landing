@@ -727,8 +727,8 @@
         <!-- Sticky Window that stays fixed on screen during the 440vh scroll -->
         <div class="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center bg-ink">
             
-            <!-- High-Performance Canvas for 60fps Bidirectional Frame Scrubbing -->
-            <canvas id="scrub-canvas" class="absolute inset-0 w-full h-full object-cover filter brightness-[0.98] contrast-[1.02]"></canvas>
+            <!-- High-Performance Canvas for Smooth 1080p Bidirectional Frame Scrubbing -->
+            <canvas id="scrub-canvas" class="absolute inset-0 w-full h-full block"></canvas>
 
             <!-- Minimal Edge Seamless Section Transitions Only (No dark fog, no veil over the woman) -->
             <div class="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-ink/50 to-transparent pointer-events-none"></div>
@@ -1731,10 +1731,12 @@
         // ==========================================
         // SCROLL CINEMA SCRUBBING ENGINE (EMET)
         // ==========================================
-        const totalFrames = 80;
-        const frameImages = [];
-        let framesLoaded = 0;
+        const totalFrames = 120;
+        const frameImages = new Array(totalFrames);
+        const frameReady = new Array(totalFrames).fill(false);
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const scrubCanvas = document.getElementById('scrub-canvas');
+        const scrubCtx = scrubCanvas ? scrubCanvas.getContext('2d', { alpha: false }) : null;
         const scrubProgressBar = document.getElementById('scrub-progress-bar');
         const scrubSection = document.getElementById('experiencia-paz');
         const statements = [
@@ -1744,115 +1746,239 @@
             document.getElementById('statement-4')
         ];
 
-        // Preload all 80 WebP frames
-        for (let i = 1; i <= totalFrames; i++) {
-            const img = new Image();
-            const paddedIndex = String(i).padStart(3, '0');
-            img.src = `frames_mujer/frame_${paddedIndex}.webp`;
-            img.onload = () => {
-                framesLoaded++;
-                if (i === 1) {
-                    renderCanvasFrame(img);
-                }
-            };
-            frameImages.push(img);
+        let targetProgress = 0;
+        let currentProgress = 0;
+        let lastRenderedIndex = -1;
+        let lastActiveStatementIdx = -1;
+        let rafId = null;
+        let resizeRafId = null;
+
+        function frameSrc(index) {
+            const paddedIndex = String(index + 1).padStart(3, '0');
+            return `frames_mujer/hd_${paddedIndex}.webp`;
         }
 
-        function renderCanvasFrame(img) {
-            if (!img || !scrubCanvas) return;
-            const ctx = scrubCanvas.getContext('2d');
-            if (!ctx) return;
-            
-            const dpr = window.devicePixelRatio || 1;
-            const w = scrubCanvas.clientWidth || window.innerWidth;
-            const h = scrubCanvas.clientHeight || window.innerHeight;
-            
-            if (scrubCanvas.width !== w * dpr || scrubCanvas.height !== h * dpr) {
-                scrubCanvas.width = w * dpr;
-                scrubCanvas.height = h * dpr;
+        function loadFrame(idx, priority, onDone) {
+            if (frameImages[idx]) {
+                if (onDone) onDone();
+                return;
             }
-            
-            // Object-cover calculations to fill canvas without distortion
-            const imgW = img.naturalWidth || img.width || 1280;
-            const imgH = img.naturalHeight || img.height || 720;
-            const hRatio = scrubCanvas.width / imgW;
-            const vRatio = scrubCanvas.height / imgH;
-            const ratio = Math.max(hRatio, vRatio);
-            const centerShiftX = (scrubCanvas.width - imgW * ratio) / 2;
-            const centerShiftY = (scrubCanvas.height - imgH * ratio) / 2;
-            
-            ctx.clearRect(0, 0, scrubCanvas.width, scrubCanvas.height);
-            ctx.drawImage(img, 0, 0, imgW, imgH,
-                          centerShiftX, centerShiftY, imgW * ratio, imgH * ratio);
+            const img = new Image();
+            img.decoding = 'async';
+            if (priority && 'fetchPriority' in img) {
+                img.fetchPriority = 'high';
+            }
+            frameImages[idx] = img;
+
+            img.onload = () => {
+                frameReady[idx] = true;
+                if (idx === 0 && lastRenderedIndex === -1) {
+                    renderCanvasFrame(0, true);
+                } else {
+                    const desiredIdx = Math.min(Math.round(currentProgress * (totalFrames - 1)), totalFrames - 1);
+                    if (desiredIdx === idx && lastRenderedIndex !== idx) {
+                        renderCanvasFrame(idx, false);
+                    }
+                }
+                if (onDone) onDone();
+            };
+
+            img.onerror = () => {
+                if (onDone) onDone();
+            };
+
+            img.src = frameSrc(idx);
         }
 
-        let isScrubbingTicking = false;
+        function drainQueue(queue, concurrency, onComplete) {
+            if (!queue.length) {
+                if (onComplete) onComplete();
+                return;
+            }
+            let cursor = 0;
+            let active = 0;
+            let finished = false;
 
-        function updateScrubOnScroll() {
-            if (!scrubSection) return;
-            
+            function next() {
+                while (active < concurrency && cursor < queue.length) {
+                    const idx = queue[cursor++];
+                    active++;
+                    loadFrame(idx, false, () => {
+                        active--;
+                        if (cursor < queue.length) {
+                            next();
+                        } else if (active === 0 && !finished) {
+                            finished = true;
+                            if (onComplete) onComplete();
+                        }
+                    });
+                }
+            }
+
+            next();
+        }
+
+        function startProgressivePreload() {
+            const pass1 = [];
+            const pass1Set = new Set([0]);
+            for (let i = 4; i < totalFrames; i += 4) {
+                pass1.push(i);
+                pass1Set.add(i);
+            }
+            if (!pass1Set.has(totalFrames - 1)) {
+                pass1.push(totalFrames - 1);
+                pass1Set.add(totalFrames - 1);
+            }
+
+            const pass2 = [];
+            for (let i = 1; i < totalFrames; i++) {
+                if (!pass1Set.has(i)) {
+                    pass2.push(i);
+                }
+            }
+
+            drainQueue(pass1, 6, () => {
+                drainQueue(pass2, 6);
+            });
+        }
+
+        // Load first frame immediately with high priority, then preload remaining frames in 2 passes
+        loadFrame(0, true);
+        if ('requestIdleCallback' in window) {
+            window.requestIdleCallback(startProgressivePreload, { timeout: 250 });
+        } else {
+            setTimeout(startProgressivePreload, 100);
+        }
+
+        function getBestLoadedIndex(targetIdx) {
+            if (frameReady[targetIdx]) return targetIdx;
+            for (let d = 1; d < totalFrames; d++) {
+                const prev = targetIdx - d;
+                if (prev >= 0 && frameReady[prev]) return prev;
+                const next = targetIdx + d;
+                if (next < totalFrames && frameReady[next]) return next;
+            }
+            return -1;
+        }
+
+        function renderCanvasFrame(frameIdx, force = false) {
+            if (!scrubCanvas || !scrubCtx || frameIdx < 0 || !frameReady[frameIdx]) return;
+            if (!force && frameIdx === lastRenderedIndex) return;
+
+            const img = frameImages[frameIdx];
+            if (!img) return;
+
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const clientW = scrubCanvas.clientWidth || window.innerWidth;
+            const clientH = scrubCanvas.clientHeight || window.innerHeight;
+            const targetW = Math.round(clientW * dpr);
+            const targetH = Math.round(clientH * dpr);
+
+            if (scrubCanvas.width !== targetW || scrubCanvas.height !== targetH) {
+                scrubCanvas.width = targetW;
+                scrubCanvas.height = targetH;
+            }
+
+            // Always enforce high-quality resampling (resizing resets 2D context state)
+            scrubCtx.imageSmoothingEnabled = true;
+            scrubCtx.imageSmoothingQuality = 'high';
+
+            // Object-cover calculations to fill canvas without distortion
+            const imgW = img.naturalWidth || img.width || 1920;
+            const imgH = img.naturalHeight || img.height || 1080;
+            const ratio = Math.max(targetW / imgW, targetH / imgH);
+            const drawW = imgW * ratio;
+            const drawH = imgH * ratio;
+            const focalX = clientW < clientH ? 0.48 : 0.5;
+            const centerShiftX = (targetW - drawW) * focalX;
+            const centerShiftY = (targetH - drawH) * 0.5;
+
+            scrubCtx.drawImage(img, 0, 0, imgW, imgH, centerShiftX, centerShiftY, drawW, drawH);
+            lastRenderedIndex = frameIdx;
+        }
+
+        function computeScrollProgress() {
+            if (!scrubSection) return 0;
             const rect = scrubSection.getBoundingClientRect();
             const scrollDist = scrubSection.offsetHeight - window.innerHeight;
-            const scrolled = -rect.top;
-            
-            // Progress from 0.0 to 1.0 clamped
-            const progress = Math.min(Math.max(scrolled / scrollDist, 0), 1);
-            
-            // Update progress bar
+            if (scrollDist <= 0) return 0;
+            return Math.min(Math.max(-rect.top / scrollDist, 0), 1);
+        }
+
+        function applyVisualState(progress, forceRender = false) {
             if (scrubProgressBar) {
                 scrubProgressBar.style.width = `${progress * 100}%`;
             }
-            
-            // Map progress to frame index (0 to 79)
-            const frameIndex = Math.min(Math.floor(progress * (totalFrames - 1)), totalFrames - 1);
-            const currentImg = frameImages[frameIndex];
-            if (currentImg && currentImg.complete) {
-                renderCanvasFrame(currentImg);
+
+            const desiredIdx = Math.min(Math.round(progress * (totalFrames - 1)), totalFrames - 1);
+            const bestIdx = getBestLoadedIndex(desiredIdx);
+            if (bestIdx >= 0) {
+                renderCanvasFrame(bestIdx, forceRender);
             }
-            
+
             // Silky-Smooth Phrase State Transition Engine (No harsh cuts, organic cross-fade)
             let activeIdx = 0;
             if (progress < 0.26) activeIdx = 0;
             else if (progress < 0.51) activeIdx = 1;
             else if (progress < 0.76) activeIdx = 2;
             else activeIdx = 3;
-            
-            statements.forEach((st, idx) => {
-                if (!st) return;
-                if (idx === activeIdx) {
-                    st.classList.remove('passed', 'upcoming');
-                    st.classList.add('active');
-                } else if (idx < activeIdx) {
-                    st.classList.remove('active', 'upcoming');
-                    st.classList.add('passed');
-                } else {
-                    st.classList.remove('active', 'passed');
-                    st.classList.add('upcoming');
-                }
-            });
-            
-            isScrubbingTicking = false;
+
+            if (activeIdx !== lastActiveStatementIdx) {
+                statements.forEach((st, idx) => {
+                    if (!st) return;
+                    if (idx === activeIdx) {
+                        st.classList.remove('passed', 'upcoming');
+                        st.classList.add('active');
+                    } else if (idx < activeIdx) {
+                        st.classList.remove('active', 'upcoming');
+                        st.classList.add('passed');
+                    } else {
+                        st.classList.remove('active', 'passed');
+                        st.classList.add('upcoming');
+                    }
+                });
+                lastActiveStatementIdx = activeIdx;
+            }
+        }
+
+        function animateScrub() {
+            if (prefersReducedMotion) {
+                currentProgress = targetProgress;
+            } else {
+                currentProgress += (targetProgress - currentProgress) * 0.14;
+            }
+
+            if (Math.abs(targetProgress - currentProgress) < 0.0005) {
+                currentProgress = targetProgress;
+                applyVisualState(currentProgress, false);
+                rafId = null;
+                return;
+            }
+
+            applyVisualState(currentProgress, false);
+            rafId = window.requestAnimationFrame(animateScrub);
         }
 
         window.addEventListener('scroll', () => {
-            if (!isScrubbingTicking) {
-                window.requestAnimationFrame(updateScrubOnScroll);
-                isScrubbingTicking = true;
+            targetProgress = computeScrollProgress();
+            if (!rafId) {
+                rafId = window.requestAnimationFrame(animateScrub);
             }
         }, { passive: true });
 
         window.addEventListener('resize', () => {
-            if (frameImages[0] && frameImages[0].complete) {
-                updateScrubOnScroll();
-            }
-        });
+            if (resizeRafId) return;
+            resizeRafId = window.requestAnimationFrame(() => {
+                resizeRafId = null;
+                targetProgress = computeScrollProgress();
+                currentProgress = targetProgress;
+                applyVisualState(currentProgress, true);
+            });
+        }, { passive: true });
 
-        // Initial render when first frame is ready
-        setTimeout(() => {
-            if (frameImages[0] && frameImages[0].complete) {
-                renderCanvasFrame(frameImages[0]);
-            }
-        }, 150);
+        // Initialize visual state on load
+        targetProgress = currentProgress = computeScrollProgress();
+        applyVisualState(currentProgress, true);
 
         // Lightweight Executive Scroll-Reveal Engine
         if ('IntersectionObserver' in window) {
