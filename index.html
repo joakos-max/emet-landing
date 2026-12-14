@@ -34,13 +34,20 @@
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     
     <!-- Compiled Production Tailwind CSS (Zero console warnings) -->
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=2">
     <!-- Lucide Icons (Pinned production version) -->
     <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
     <style>
         body {
             background-color: #FAF7F2;
-            color: #121824;
+            color: #1D2238;
+        }
+        /* EMET Brand Navy Heading Hierarchy (Opción B) */
+        h1.text-ink,
+        h2.text-ink,
+        h3.text-ink,
+        h4.text-ink {
+            color: #1F2C52;
         }
         /* Custom gentle selection */
         ::selection {
@@ -49,7 +56,7 @@
         }
         /* Subtle editorial noise effect */
         .editorial-grain {
-            background-image: radial-gradient(rgba(18, 24, 36, 0.03) 1px, transparent 0);
+            background-image: radial-gradient(rgba(29, 34, 56, 0.035) 1px, transparent 0);
             background-size: 24px 24px;
         }
         /* Seamless video feathering mask for audit section (Zero harsh seams) */
@@ -125,15 +132,15 @@
             width: 24px;
             height: 24px;
             border-radius: 50%;
-            background: #121824;
+            background: #1D2238;
             border: 2.5px solid #C29B53;
-            box-shadow: 0 4px 10px rgba(18, 24, 36, 0.25);
+            box-shadow: 0 4px 10px rgba(29, 34, 56, 0.25);
             cursor: pointer;
             transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), background 0.15s ease;
         }
         .emet-range::-webkit-slider-thumb:hover {
             transform: scale(1.18);
-            background: #1a2234;
+            background: #1F2C52;
         }
         .emet-range::-webkit-slider-thumb:active {
             transform: scale(1.08);
@@ -143,15 +150,15 @@
             width: 24px;
             height: 24px;
             border-radius: 50%;
-            background: #121824;
+            background: #1D2238;
             border: 2.5px solid #C29B53;
-            box-shadow: 0 4px 10px rgba(18, 24, 36, 0.25);
+            box-shadow: 0 4px 10px rgba(29, 34, 56, 0.25);
             cursor: pointer;
             transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), background 0.15s ease;
         }
         .emet-range::-moz-range-thumb:hover {
             transform: scale(1.18);
-            background: #1a2234;
+            background: #1F2C52;
         }
         .emet-range::-moz-range-thumb:active {
             transform: scale(1.08);
