@@ -129,7 +129,7 @@
             background: #FFFFFF;
             border: 1px solid rgba(29, 34, 56, 0.09);
             border-radius: 24px;
-            padding: 18px;
+            padding: 14px;
             overflow: hidden;
             box-shadow: 0 18px 45px -28px rgba(29, 34, 56, 0.18);
         }
@@ -189,11 +189,11 @@
             position: relative;
             overflow: hidden;
             border-radius: 24px;
-            padding: 18px;
+            padding: 16px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            gap: 12px;
+            gap: 10px;
             user-select: none;
             touch-action: pan-y;
             transform-origin: 50% 60%;
@@ -210,6 +210,7 @@
         @media (min-width: 480px) {
             .arch-deck-card {
                 padding: 22px;
+                gap: 12px;
             }
         }
 
@@ -363,7 +364,12 @@
             background: #FAF7F2;
             border: 1px solid rgba(29, 34, 56, 0.08);
             border-radius: 18px;
-            padding: 10px;
+            padding: 9px;
+        }
+        @media (min-width: 560px) {
+            .arch-card-body {
+                padding: 10px;
+            }
         }
 
         .arch-options-grid {
@@ -371,7 +377,7 @@
             grid-template-columns: 1fr;
             gap: 8px;
         }
-        @media (min-width: 420px) {
+        @media (min-width: 560px) {
             .arch-options-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
@@ -389,13 +395,23 @@
             align-items: center;
             gap: 10px;
             width: 100%;
-            padding: 11px 30px 11px 11px;
+            padding: 10px 36px 10px 11px;
+            overflow: hidden;
             background: #FFFFFF;
             border: 1.5px solid rgba(29, 34, 56, 0.1);
             border-radius: 14px;
             text-align: left;
             cursor: pointer;
             transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease, transform 180ms var(--ease-out);
+        }
+        .arch-option > span:nth-child(2) {
+            min-width: 0;
+            flex: 1;
+        }
+        @media (min-width: 560px) {
+            .arch-option {
+                padding: 11px 34px 11px 11px;
+            }
         }
         .arch-option:active {
             transform: scale(0.985);
@@ -439,6 +455,8 @@
             font-weight: 700;
             color: #1F2C52;
             line-height: 1.25;
+            overflow-wrap: break-word;
+            word-break: normal;
         }
         .arch-option-sub {
             display: block;
@@ -446,14 +464,16 @@
             color: #4B5B76;
             margin-top: 2px;
             line-height: 1.3;
+            overflow-wrap: break-word;
+            word-break: normal;
         }
 
         .arch-option-check {
             position: absolute;
-            top: 9px;
-            right: 9px;
-            width: 17px;
-            height: 17px;
+            top: 50%;
+            right: 10px;
+            width: 18px;
+            height: 18px;
             border-radius: 999px;
             background: #C29B53;
             color: #1D2238;
@@ -461,13 +481,25 @@
             align-items: center;
             justify-content: center;
             opacity: 0;
-            transform: scale(0.85);
+            transform: translateY(-50%) scale(0.85);
             transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
             pointer-events: none;
         }
         .arch-option.is-active .arch-option-check {
             opacity: 1;
-            transform: scale(1);
+            transform: translateY(-50%) scale(1);
+        }
+        @media (min-width: 560px) {
+            .arch-option-check {
+                top: 9px;
+                right: 9px;
+                width: 17px;
+                height: 17px;
+                transform: scale(0.85);
+            }
+            .arch-option.is-active .arch-option-check {
+                transform: scale(1);
+            }
         }
 
         .arch-card-foot {
