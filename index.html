@@ -3097,10 +3097,19 @@
                 <!-- Mobile Hamburger Button -->
                 <button id="mobile-menu-btn"
                         type="button"
+                        aria-expanded="false"
+                        aria-controls="mobile-menu-drawer"
                         aria-label="Abrir menú de navegación"
                         class="md:hidden p-2.5 rounded-xl border border-line bg-canvasSubtle/90 hover:bg-line text-ink flex items-center justify-center transition-all duration-200 active:scale-95">
-                    <i data-lucide="menu" id="menu-icon-open" class="w-5 h-5 text-ink"></i>
-                    <i data-lucide="x" id="menu-icon-close" class="w-5 h-5 text-ink hidden"></i>
+                    <svg id="menu-icon-open" class="w-5 h-5 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="4" x2="20" y1="6" y2="6"></line>
+                        <line x1="4" x2="20" y1="12" y2="12"></line>
+                        <line x1="4" x2="20" y1="18" y2="18"></line>
+                    </svg>
+                    <svg id="menu-icon-close" class="w-5 h-5 text-ink hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 6 6 18"></path>
+                        <path d="m6 6 12 12"></path>
+                    </svg>
                 </button>
             </div>
         </div>
@@ -5896,39 +5905,48 @@
         // ==========================================
         // MOBILE HAMBURGER MENU ENGINE
         // ==========================================
+        const siteHeader = document.querySelector('header');
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenuDrawer = document.getElementById('mobile-menu-drawer');
         const menuIconOpen = document.getElementById('menu-icon-open');
         const menuIconClose = document.getElementById('menu-icon-close');
-        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
 
-        function toggleMobileMenu() {
+        function setMobileMenuOpen(open) {
             if (!mobileMenuDrawer) return;
-            const isOpen = !mobileMenuDrawer.classList.contains('hidden');
-            if (isOpen) {
-                mobileMenuDrawer.classList.add('hidden');
-                if (menuIconOpen) menuIconOpen.classList.remove('hidden');
-                if (menuIconClose) menuIconClose.classList.add('hidden');
-            } else {
-                mobileMenuDrawer.classList.remove('hidden');
-                if (menuIconOpen) menuIconOpen.classList.add('hidden');
-                if (menuIconClose) menuIconClose.classList.remove('hidden');
-                lucide.createIcons();
+            mobileMenuDrawer.classList.toggle('hidden', !open);
+            if (menuIconOpen) menuIconOpen.classList.toggle('hidden', open);
+            if (menuIconClose) menuIconClose.classList.toggle('hidden', !open);
+            if (mobileMenuBtn) {
+                mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                mobileMenuBtn.setAttribute('aria-label', open ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
             }
         }
 
         if (mobileMenuBtn) {
-            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            mobileMenuBtn.addEventListener('click', () => {
+                if (!mobileMenuDrawer) return;
+                const isCurrentlyOpen = !mobileMenuDrawer.classList.contains('hidden');
+                setMobileMenuOpen(!isCurrentlyOpen);
+            });
         }
 
-        mobileNavLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                if (mobileMenuDrawer && !mobileMenuDrawer.classList.contains('hidden')) {
-                    mobileMenuDrawer.classList.add('hidden');
-                    if (menuIconOpen) menuIconOpen.classList.remove('hidden');
-                    if (menuIconClose) menuIconClose.classList.add('hidden');
-                }
+        if (mobileMenuDrawer) {
+            mobileMenuDrawer.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => setMobileMenuOpen(false));
             });
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!mobileMenuDrawer || mobileMenuDrawer.classList.contains('hidden')) return;
+            if (siteHeader && !siteHeader.contains(e.target)) {
+                setMobileMenuOpen(false);
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && mobileMenuDrawer && !mobileMenuDrawer.classList.contains('hidden')) {
+                setMobileMenuOpen(false);
+            }
         });
 
         // ==========================================
