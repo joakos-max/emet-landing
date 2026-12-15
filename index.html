@@ -1708,6 +1708,1271 @@
             outline-offset: 2px;
         }
 
+        /* ==========================================
+           #CASOS: 3D BOOKSHELF & OPEN-BOOK READER
+           ========================================== */
+        .lib-section {
+            padding: 88px 0;
+            scroll-margin-top: 84px;
+        }
+        @media (min-width: 1024px) {
+            .lib-section {
+                padding: 112px 0;
+            }
+        }
+        .lib-container {
+            max-width: 72rem;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .lib-header {
+            max-width: 42rem;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 34px;
+        }
+        .lib-eyebrow {
+            font-family: 'Jost', 'Plus Jakarta Sans', sans-serif;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #9E7A34;
+        }
+        .lib-heading {
+            font-size: clamp(1.85rem, 3.6vw, 3rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.025em;
+            color: #1F2C52;
+        }
+        .lib-lead {
+            font-size: 14.5px;
+            line-height: 1.6;
+            color: #4B5B76;
+        }
+        @media (min-width: 640px) {
+            .lib-lead {
+                font-size: 15.5px;
+            }
+        }
+
+        /* Studio Shelf Stage */
+        .lib-stage {
+            position: relative;
+            border-radius: 28px;
+            padding: 20px 12px 24px;
+            background: radial-gradient(ellipse at 50% 42%, #FDFBF7 0%, #F2EBDD 74%, #EAE1CE 100%);
+            border: 1px solid #E2D7C3;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 24px 50px -30px rgba(29, 34, 56, 0.2);
+            overflow: hidden;
+        }
+        @media (min-width: 640px) {
+            .lib-stage {
+                padding: 28px 28px 32px;
+            }
+        }
+        .lib-stage-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px 12px;
+            margin-bottom: 10px;
+        }
+        .lib-stage-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-family: 'Jost', 'Plus Jakarta Sans', sans-serif;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #4B5B76;
+        }
+        .lib-stage-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 999px;
+            background: #C29B53;
+        }
+        .lib-stage-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .lib-video-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(194, 155, 83, 0.16);
+            border: 1px solid rgba(194, 155, 83, 0.48);
+            color: #7D5D20;
+            font-family: 'Jost', 'Plus Jakarta Sans', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        .lib-video-pill[hidden] {
+            display: none;
+        }
+        .lib-stage-count {
+            font-family: 'Jost', 'Plus Jakarta Sans', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            color: #1D2238;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* 3D Standing Bookshelf Row */
+        .lib-shelf {
+            --spine-w: 24px;
+            --cover-w: 136px;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            min-height: 288px;
+            padding: 20px 0 26px;
+            perspective: 1400px;
+            perspective-origin: 50% 48%;
+            transform-style: preserve-3d;
+            touch-action: pan-y;
+            user-select: none;
+        }
+        @media (min-width: 480px) {
+            .lib-shelf {
+                --spine-w: 32px;
+                --cover-w: 158px;
+            }
+        }
+        @media (min-width: 640px) {
+            .lib-shelf {
+                --spine-w: 44px;
+                --cover-w: 194px;
+                min-height: 342px;
+                padding: 24px 0 34px;
+            }
+        }
+        @media (min-width: 1024px) {
+            .lib-shelf {
+                --spine-w: 52px;
+                --cover-w: 214px;
+                min-height: 364px;
+            }
+        }
+
+        .lib-book {
+            --book-h: 238px;
+            position: relative;
+            flex: 0 0 auto;
+            width: var(--spine-w);
+            height: var(--book-h);
+            margin: 0 2px;
+            border: 0;
+            padding: 0;
+            background: transparent;
+            text-align: left;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: width 520ms cubic-bezier(0.22, 1, 0.36, 1), margin 520ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .lib-book:nth-child(1) { --book-h: 234px; }
+        .lib-book:nth-child(2) { --book-h: 246px; }
+        .lib-book:nth-child(3) { --book-h: 230px; }
+        .lib-book:nth-child(4) { --book-h: 254px; }
+        .lib-book:nth-child(5) { --book-h: 240px; }
+        .lib-book:nth-child(6) { --book-h: 228px; }
+        @media (min-width: 640px) {
+            .lib-book { margin: 0 4px; }
+            .lib-book:nth-child(1) { --book-h: 278px; }
+            .lib-book:nth-child(2) { --book-h: 294px; }
+            .lib-book:nth-child(3) { --book-h: 272px; }
+            .lib-book:nth-child(4) { --book-h: 304px; }
+            .lib-book:nth-child(5) { --book-h: 288px; }
+            .lib-book:nth-child(6) { --book-h: 274px; }
+        }
+        .lib-book.is-selected {
+            width: var(--cover-w);
+            margin: 0 6px;
+            z-index: 20;
+        }
+        @media (min-width: 640px) {
+            .lib-book.is-selected {
+                margin: 0 22px;
+            }
+        }
+        .lib-book:focus-visible {
+            outline: 2px solid #C29B53;
+            outline-offset: 6px;
+            border-radius: 6px;
+        }
+        .lib-book::after {
+            content: '';
+            position: absolute;
+            left: -8%;
+            right: -8%;
+            bottom: -14px;
+            height: 16px;
+            border-radius: 50%;
+            background: radial-gradient(ellipse at center, rgba(29, 34, 56, 0.28) 0%, rgba(29, 34, 56, 0) 74%);
+            pointer-events: none;
+            transition: opacity 400ms ease, transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+            opacity: 0.65;
+        }
+        .lib-book.is-selected::after {
+            opacity: 1;
+            transform: scale(1.12, 1.2);
+        }
+
+        .lib-book-3d {
+            display: block;
+            position: relative;
+            width: var(--cover-w);
+            height: 100%;
+            transform-style: preserve-3d;
+            transform-origin: 0 50%;
+            transform: translateX(calc(var(--spine-w) / 2)) rotateY(90deg);
+            transition: transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .lib-book.is-selected .lib-book-3d {
+            transform: translateX(0px) translateZ(34px) translateY(-6px) rotateY(-8deg);
+        }
+        .lib-book.is-opening .lib-book-3d {
+            transform: translateX(0px) translateZ(54px) translateY(-12px) rotateY(-18deg);
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .lib-book:not(.is-selected):hover .lib-book-3d {
+                transform: translateX(calc(var(--spine-w) / 2)) translateY(-9px) rotateY(84deg);
+            }
+            .lib-book.is-selected:hover .lib-book-3d {
+                transform: translateX(0px) translateZ(42px) translateY(-9px) rotateY(-12deg);
+            }
+        }
+
+        /* 3D Box Faces */
+        .lib-cover,
+        .lib-spine,
+        .lib-pages,
+        .lib-back {
+            position: absolute;
+            top: 0;
+            left: 0;
+            backface-visibility: hidden;
+        }
+        .lib-cover {
+            width: var(--cover-w);
+            height: 100%;
+            border-radius: 3px 11px 11px 3px;
+            transform: translateZ(calc(var(--spine-w) / 2));
+            padding: 13px 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            box-shadow: 0 18px 34px -18px rgba(17, 22, 41, 0.52);
+        }
+        @media (min-width: 640px) {
+            .lib-cover {
+                padding: 18px 18px;
+            }
+        }
+        .lib-cover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 12px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.22) 0%, rgba(0, 0, 0, 0.14) 52%, rgba(255, 255, 255, 0) 100%);
+            pointer-events: none;
+        }
+        .lib-spine {
+            width: var(--spine-w);
+            height: 100%;
+            border-radius: 3px;
+            transform: translateX(calc(var(--spine-w) / -2)) rotateY(-90deg);
+            padding: 10px 2px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: inset 2px 0 6px rgba(255, 255, 255, 0.12), inset -3px 0 8px rgba(0, 0, 0, 0.22);
+        }
+        @media (min-width: 640px) {
+            .lib-spine {
+                padding: 14px 4px;
+            }
+        }
+        .lib-pages {
+            top: 4px;
+            bottom: 4px;
+            height: calc(100% - 8px);
+            width: calc(var(--spine-w) - 6px);
+            background: repeating-linear-gradient(90deg, #F5F0E6 0px, #F5F0E6 2px, #E2D8C4 2px, #E2D8C4 3px);
+            transform: translateX(calc(var(--cover-w) - (var(--spine-w) - 6px) / 2 - 2px)) rotateY(90deg);
+        }
+        .lib-back {
+            width: var(--cover-w);
+            height: 100%;
+            border-radius: 11px 3px 3px 11px;
+            transform: rotateY(180deg) translateZ(calc(var(--spine-w) / 2));
+        }
+
+        /* Spine Typography */
+        .lib-spine-num {
+            font-family: 'Jost', 'Plus Jakarta Sans', sans-serif;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            opacity: 0.72;
+        }
+        .lib-spine-title {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            font-family: 'Jost', 'Plus Jakarta Sans', sans-serif;
+            font-size: 9.5px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-height: 154px;
+        }
+        @media (min-width: 640px) {
+            .lib-spine-num { font-size: 10.5px; }
+            .lib-spine-title {
+                font-size: 11px;
+                max-height: 202px;
+            }
+        }
+        .lib-spine-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 999px;
+            background: currentColor;
+            opacity: 0.35;
+        }
+        .lib-spine-dot--video {
+            width: 8px;
+            height: 8px;
+            background: #DFC080;
+            opacity: 1;
+            box-shadow: 0 0 0 3px rgba(223, 192, 128, 0.28);
+        }
+
+        /* Cover Content */
+        .lib-book:not(.is-selected) .lib-cover > * {
+            opacity: 0;
+            transition: opacity 180ms ease;
+        }
+        .lib-book.is-selected .lib-cover > * {
+            opacity: 1;
+            transition: opacity 320ms ease 140ms;
+        }
+        .lib-cover-top {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+        }
+        .lib-cover-num {
+            font-family: 'Jost', 'Plus Jakarta Sans', sans-serif;
+            font-size: 9.5px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            opacity: 0.78;
+        }
+        .lib-cover-badge {
+            font-family: 'Jost', 'Plus Jakarta Sans', sans-serif;
+            font-size: 8.5px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 2px 6px;
+            border-radius: 999px;
+            background: #C29B53;
+            color: #1D2238;
+        }
+        .lib-cover-mid {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .lib-cover-sector {
+            font-family: 'Jost', 'Plus Jakarta Sans', sans-serif;
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            opacity: 0.72;
+        }
+        .lib-cover-title {
+            font-size: 13.5px;
+            line-height: 1.2;
+            font-weight: 800;
+            letter-spacing: -0.015em;
+        }
+        @media (min-width: 640px) {
+            .lib-cover-title {
+                font-size: 16.5px;
+            }
+        }
+        .lib-cover-impact {
+            font-size: 10.5px;
+            line-height: 1.3;
+            opacity: 0.84;
+            padding-top: 6px;
+            border-top: 1px solid currentColor;
+            border-top-color: rgba(255, 255, 255, 0.16);
+        }
+        .lib-cover-foot {
+            position: relative;
+            z-index: 1;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-family: 'Jost', 'Plus Jakarta Sans', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        /* 6 EMET Book Binding Palettes */
+        .lib-book[data-book-theme="forest"] .lib-cover,
+        .lib-book[data-book-theme="forest"] .lib-spine,
+        .lib-book[data-book-theme="forest"] .lib-back {
+            background: linear-gradient(155deg, #1E3B32 0%, #12251F 100%);
+            color: #FAF7F2;
+            border: 1px solid rgba(223, 192, 128, 0.26);
+        }
+        .lib-book[data-book-theme="forest"] .lib-cover-num,
+        .lib-book[data-book-theme="forest"] .lib-cover-foot { color: #DFC080; }
+
+        .lib-book[data-book-theme="ivory"] .lib-cover,
+        .lib-book[data-book-theme="ivory"] .lib-spine,
+        .lib-book[data-book-theme="ivory"] .lib-back {
+            background: linear-gradient(155deg, #FFFFFF 0%, #F2EAE0 100%);
+            color: #1D2238;
+            border: 1px solid #DDD0B8;
+        }
+        .lib-book[data-book-theme="ivory"] .lib-cover-num,
+        .lib-book[data-book-theme="ivory"] .lib-cover-foot { color: #9E7A34; }
+        .lib-book[data-book-theme="ivory"] .lib-cover-impact { border-top-color: rgba(29, 34, 56, 0.14); }
+
+        .lib-book[data-book-theme="champagne"] .lib-cover,
+        .lib-book[data-book-theme="champagne"] .lib-spine,
+        .lib-book[data-book-theme="champagne"] .lib-back {
+            background: linear-gradient(155deg, #EAD9BC 0%, #D8C299 100%);
+            color: #1D2238;
+            border: 1px solid rgba(158, 122, 52, 0.42);
+        }
+        .lib-book[data-book-theme="champagne"] .lib-cover-impact { border-top-color: rgba(29, 34, 56, 0.16); }
+
+        .lib-book[data-book-theme="navy"] .lib-cover,
+        .lib-book[data-book-theme="navy"] .lib-spine,
+        .lib-book[data-book-theme="navy"] .lib-back {
+            background: linear-gradient(155deg, #1D2238 0%, #101527 100%);
+            color: #FAF7F2;
+            border: 1px solid rgba(223, 192, 128, 0.36);
+        }
+        .lib-book[data-book-theme="navy"] .lib-cover-num,
+        .lib-book[data-book-theme="navy"] .lib-cover-foot { color: #DFC080; }
+
+        .lib-book[data-book-theme="slate"] .lib-cover,
+        .lib-book[data-book-theme="slate"] .lib-spine,
+        .lib-book[data-book-theme="slate"] .lib-back {
+            background: linear-gradient(155deg, #273454 0%, #19223B 100%);
+            color: #FAF7F2;
+            border: 1px solid rgba(223, 192, 128, 0.28);
+        }
+        .lib-book[data-book-theme="slate"] .lib-cover-num,
+        .lib-book[data-book-theme="slate"] .lib-cover-foot { color: #E8D2A3; }
+
+        .lib-book[data-book-theme="espresso"] .lib-cover,
+        .lib-book[data-book-theme="espresso"] .lib-spine,
+        .lib-book[data-book-theme="espresso"] .lib-back {
+            background: linear-gradient(155deg, #2A2630 0%, #18161E 100%);
+            color: #FAF7F2;
+            border: 1px solid rgba(194, 155, 83, 0.32);
+        }
+        .lib-book[data-book-theme="espresso"] .lib-cover-num,
+        .lib-book[data-book-theme="espresso"] .lib-cover-foot { color: #DFC080; }
+
+        /* Bottom Caption & Navigation Bar */
+        .lib-caption {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 12px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(29, 34, 56, 0.08);
+        }
+        .lib-active-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .lib-active-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: #1F2C52;
+            letter-spacing: -0.015em;
+        }
+        @media (min-width: 640px) {
+            .lib-active-title {
+                font-size: 18px;
+            }
+        }
+        .lib-active-sub {
+            font-size: 12.5px;
+            color: #4B5B76;
+        }
+        .lib-nav-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px 16px;
+        }
+        .lib-arrow-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 999px;
+            border: 1px solid #DED1BC;
+            background: #FFFFFF;
+            color: #1D2238;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px -6px rgba(29, 34, 56, 0.22);
+            transition: background-color 180ms ease, border-color 180ms ease, transform 180ms var(--ease-out);
+        }
+        .lib-arrow-btn:active {
+            transform: scale(0.95);
+        }
+        .lib-arrow-btn:focus-visible {
+            outline: 2px solid #C29B53;
+            outline-offset: 2px;
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .lib-arrow-btn:hover {
+                border-color: #C29B53;
+                background: #FAF7F2;
+            }
+        }
+        .lib-ticks {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .lib-tick {
+            width: 10px;
+            height: 4px;
+            border-radius: 999px;
+            border: 0;
+            padding: 0;
+            background: rgba(29, 34, 56, 0.2);
+            cursor: pointer;
+            transition: width 220ms var(--ease-out), background-color 180ms ease;
+        }
+        .lib-tick.is-active {
+            width: 24px;
+            background: #1D2238;
+        }
+        .lib-open-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 18px;
+            border-radius: 999px;
+            border: 0;
+            background: #1D2238;
+            color: #FAF7F2;
+            font-family: 'Jost', 'Plus Jakarta Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            box-shadow: 0 10px 22px -12px rgba(29, 34, 56, 0.55);
+            transition: background-color 180ms ease, transform 180ms var(--ease-out);
+        }
+        .lib-open-btn:active {
+            transform: scale(0.97);
+        }
+        .lib-open-btn:focus-visible {
+            outline: 2px solid #C29B53;
+            outline-offset: 2px;
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .lib-open-btn:hover {
+                background: #9E7A34;
+                transform: translateY(-1px);
+            }
+        }
+        .lib-hint {
+            font-family: 'Jost', 'Plus Jakarta Sans', sans-serif;
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #4B5B76;
+        }
+
+        /* Stage 3: 3D Book-Open + FLIP Zoom-In Two-Page Spread Modal */
+        .lib-modal {
+            --open-dx: 0px;
+            --open-dy: 0px;
+            --open-dy-m: 44px;
+            position: fixed;
+            inset: 0;
+            z-index: 80;
+            overflow: hidden;
+            background: rgba(16, 20, 38, 0.76);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 280ms var(--ease-out);
+        }
+        .lib-modal[hidden] {
+            display: none;
+        }
+        .lib-modal.is-open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .lib-spread-stage {
+            position: relative;
+            width: min(920px, 100%);
+            perspective: 2200px;
+            transform-style: preserve-3d;
+            transform: translate3d(0, var(--open-dy-m), 0) scale(0.84);
+            opacity: 0;
+            transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+        }
+        .lib-modal.is-open .lib-spread-stage {
+            transform: translate3d(0, 0, 0) scale(1);
+            opacity: 1;
+        }
+        .lib-modal.is-closing .lib-spread-stage {
+            transform: translate3d(0, 24px, 0) scale(0.92);
+            opacity: 0;
+            transition: transform 220ms var(--ease-out), opacity 200ms ease;
+        }
+        @media (min-width: 768px) {
+            .lib-spread-stage {
+                transform: translate3d(var(--open-dx), var(--open-dy), 0) scale(0.48);
+                transition: transform 540ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
+            }
+            .lib-modal.is-closing .lib-spread-stage {
+                transform: translate3d(calc(var(--open-dx) * 0.35), calc(var(--open-dy) * 0.35), 0) scale(0.86);
+                transition: transform 240ms var(--ease-out), opacity 220ms ease;
+            }
+        }
+        .lib-spread {
+            position: relative;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            border-radius: 22px;
+            background: #FCF9F3;
+            border: 1px solid rgba(223, 192, 128, 0.35);
+            box-shadow: 0 36px 80px -22px rgba(8, 11, 24, 0.72);
+        }
+        .lib-page-left {
+            opacity: 0;
+            transform: translateY(14px);
+        }
+        .lib-modal.is-open .lib-page-left {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 300ms ease 160ms, transform 380ms cubic-bezier(0.22, 1, 0.36, 1) 150ms;
+        }
+        @media (min-width: 768px) {
+            .lib-spread {
+                display: grid;
+                grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+                max-height: min(88vh, 620px);
+                overflow: hidden;
+            }
+            .lib-page-left {
+                transform: translateX(16px);
+            }
+            .lib-modal.is-open .lib-page-left {
+                transform: translateX(0);
+                transition: opacity 340ms ease 220ms, transform 420ms cubic-bezier(0.22, 1, 0.36, 1) 200ms;
+            }
+        }
+        .lib-page-right {
+            opacity: 0.25;
+        }
+        .lib-modal.is-open .lib-page-right {
+            opacity: 1;
+            transition: opacity 300ms ease 140ms;
+        }
+        .lib-spread.is-turning .lib-page-left,
+        .lib-spread.is-turning .lib-page-right {
+            opacity: 0.35;
+            transition: opacity 140ms ease;
+        }
+
+        /* 3D Swinging Hardcover Flap (Hinges Open on Unfold) */
+        .lib-spread-flap {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            z-index: 35;
+            pointer-events: none;
+            transform-style: preserve-3d;
+            transform-origin: left center;
+            border-radius: 22px;
+            transform: rotateY(0deg);
+            opacity: 1;
+        }
+        .lib-modal.is-open .lib-spread-flap {
+            transform: rotateY(-86deg) scale(0.98);
+            opacity: 0;
+            transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease 210ms;
+        }
+        .lib-flap-front,
+        .lib-flap-inside {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+        }
+        .lib-flap-front {
+            border-radius: inherit;
+            padding: 28px 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 14px;
+            box-shadow: 0 22px 46px -14px rgba(10, 14, 28, 0.55);
+            overflow: hidden;
+        }
+        @media (min-width: 768px) {
+            .lib-spread-flap {
+                left: 50%;
+                width: 50%;
+                border-radius: 6px 22px 22px 6px;
+            }
+            .lib-modal.is-open .lib-spread-flap {
+                transform: rotateY(-176deg);
+                opacity: 0;
+                transition: transform 640ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease 420ms;
+            }
+            .lib-flap-front {
+                padding: 28px;
+                justify-content: space-between;
+                gap: 0;
+            }
+        }
+        .lib-flap-front::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 16px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.22) 0%, rgba(0, 0, 0, 0.16) 55%, rgba(255, 255, 255, 0) 100%);
+            pointer-events: none;
+        }
+        .lib-flap-inside {
+            transform: rotateY(180deg);
+            border-radius: 22px 6px 6px 22px;
+            background: linear-gradient(90deg, #F4ECE0 0%, #FCF9F3 85%, #EAE0CE 100%);
+            box-shadow: inset -10px 0 22px -12px rgba(29, 34, 56, 0.25);
+        }
+        .lib-spread-flap[data-book-theme="forest"] .lib-flap-front {
+            background: linear-gradient(155deg, #1E3B32 0%, #12251F 100%);
+            color: #FAF7F2;
+            border: 1px solid rgba(223, 192, 128, 0.26);
+        }
+        .lib-spread-flap[data-book-theme="ivory"] .lib-flap-front {
+            background: linear-gradient(155deg, #FFFFFF 0%, #F2EAE0 100%);
+            color: #1D2238;
+            border: 1px solid #DDD0B8;
+        }
+        .lib-spread-flap[data-book-theme="champagne"] .lib-flap-front {
+            background: linear-gradient(155deg, #EAD9BC 0%, #D8C299 100%);
+            color: #1D2238;
+            border: 1px solid rgba(158, 122, 52, 0.42);
+        }
+        .lib-spread-flap[data-book-theme="navy"] .lib-flap-front {
+            background: linear-gradient(155deg, #1D2238 0%, #101527 100%);
+            color: #FAF7F2;
+            border: 1px solid rgba(223, 192, 128, 0.36);
+        }
+        .lib-spread-flap[data-book-theme="slate"] .lib-flap-front {
+            background: linear-gradient(155deg, #273454 0%, #19223B 100%);
+            color: #FAF7F2;
+            border: 1px solid rgba(223, 192, 128, 0.28);
+        }
+        .lib-spread-flap[data-book-theme="espresso"] .lib-flap-front {
+            background: linear-gradient(155deg, #2A2630 0%, #18161E 100%);
+            color: #FAF7F2;
+            border: 1px solid rgba(194, 155, 83, 0.32);
+        }
+        .lib-flap-num,
+        .lib-flap-sector {
+            font-family: 'Jost', 'Plus Jakarta Sans', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #DFC080;
+        }
+        .lib-spread-flap[data-book-theme="ivory"] .lib-flap-num,
+        .lib-spread-flap[data-book-theme="champagne"] .lib-flap-num,
+        .lib-spread-flap[data-book-theme="ivory"] .lib-flap-sector,
+        .lib-spread-flap[data-book-theme="champagne"] .lib-flap-sector {
+            color: #9E7A34;
+        }
+        .lib-flap-title {
+            font-size: 24px;
+            line-height: 1.15;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-top: 8px;
+        }
+        .lib-flap-impact {
+            font-size: 12.5px;
+            opacity: 0.85;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
+        }
+        .lib-spread-flap[data-book-theme="ivory"] .lib-flap-impact,
+        .lib-spread-flap[data-book-theme="champagne"] .lib-flap-impact {
+            border-top-color: rgba(29, 34, 56, 0.14);
+        }
+        .lib-spread-topbar {
+            position: sticky;
+            top: 0;
+            z-index: 15;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 16px;
+            background: rgba(252, 249, 243, 0.95);
+            backdrop-filter: blur(6px);
+            border-bottom: 1px solid #E5DCCB;
+        }
+        @media (min-width: 768px) {
+            .lib-spread-topbar {
+                display: none;
+            }
+        }
+        .lib-close-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 999px;
+            border: 1px solid #DED1BC;
+            background: #FFFFFF;
+            color: #1D2238;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background-color 180ms ease, border-color 180ms ease;
+        }
+        .lib-close-btn:focus-visible {
+            outline: 2px solid #C29B53;
+            outline-offset: 2px;
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .lib-close-btn:hover {
+                background: #FAF7F2;
+                border-color: #C29B53;
+            }
+        }
+        .lib-close-btn--desktop {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            z-index: 20;
+            display: none;
+            background: rgba(250, 247, 242, 0.14);
+            border-color: rgba(250, 247, 242, 0.28);
+            color: #FAF7F2;
+        }
+        @media (min-width: 768px) {
+            .lib-close-btn--desktop {
+                display: inline-flex;
+            }
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .lib-close-btn--desktop:hover {
+                background: rgba(194, 155, 83, 0.3);
+                border-color: #DFC080;
+            }
+        }
+
+        /* Left Page (Warm Ivory Paper + Gutter) */
+        .lib-page-left {
+            position: relative;
+            flex-shrink: 0;
+            background: linear-gradient(90deg, #FCF9F3 0%, #FAF5EB 92%, #EFE6D5 100%);
+            padding: 22px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 18px;
+        }
+        @media (min-width: 768px) {
+            .lib-page-left {
+                padding: 30px 30px;
+                overflow-y: auto;
+                box-shadow: inset -14px 0 24px -18px rgba(29, 34, 56, 0.25);
+            }
+        }
+        .lib-page-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .lib-page-kicker {
+            font-family: 'Jost', 'Plus Jakarta Sans', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #9E7A34;
+        }
+        .lib-page-sector {
+            font-family: 'Jost', 'Plus Jakarta Sans', sans-serif;
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: #FFFFFF;
+            border: 1px solid #E2D7C3;
+            color: #4B5B76;
+        }
+        .lib-page-title {
+            font-size: 21px;
+            line-height: 1.2;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #1F2C52;
+            margin-top: 10px;
+        }
+        @media (min-width: 640px) {
+            .lib-page-title {
+                font-size: 24px;
+            }
+        }
+        .lib-page-desc {
+            font-size: 13.5px;
+            line-height: 1.6;
+            color: #4B5B76;
+            margin-top: 10px;
+        }
+        .lib-page-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 14px;
+        }
+        .lib-page-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            font-size: 12.5px;
+            line-height: 1.45;
+            color: #1D2238;
+        }
+        .lib-page-check {
+            width: 15px;
+            height: 15px;
+            margin-top: 2px;
+            flex-shrink: 0;
+            color: #9E7A34;
+        }
+        .lib-page-impact {
+            margin-top: 16px;
+            padding: 12px 14px;
+            border-radius: 14px;
+            background: rgba(194, 155, 83, 0.12);
+            border: 1px solid rgba(194, 155, 83, 0.34);
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .lib-page-impact-lbl {
+            font-family: 'Jost', 'Plus Jakarta Sans', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #9E7A34;
+        }
+        .lib-page-impact-val {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: #1D2238;
+        }
+        .lib-page-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding-top: 14px;
+            border-top: 1px solid #E5DCCB;
+        }
+        .lib-page-cta {
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            background: #1D2238;
+            color: #FAF7F2;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background-color 180ms ease, transform 180ms var(--ease-out);
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .lib-page-cta:hover {
+                background: #9E7A34;
+                transform: translateY(-1px);
+            }
+        }
+        .lib-page-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .lib-page-navbtn {
+            border: 1px solid #DED1BC;
+            background: #FFFFFF;
+            color: #1D2238;
+            font-family: 'Jost', 'Plus Jakarta Sans', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: border-color 180ms ease, background-color 180ms ease;
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .lib-page-navbtn:hover {
+                border-color: #C29B53;
+                background: #FAF7F2;
+            }
+        }
+
+        /* Right Page (EMET Navy Motion Theater) */
+        .lib-page-right {
+            position: relative;
+            flex-shrink: 0;
+            background: radial-gradient(circle at 50% 35%, #232A46 0%, #13182B 88%);
+            padding: 22px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 360px;
+        }
+        @media (min-width: 768px) {
+            .lib-page-right {
+                padding: 26px 28px;
+                box-shadow: inset 14px 0 24px -18px rgba(0, 0, 0, 0.55);
+            }
+        }
+        .lib-video-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+        }
+        .lib-video-box {
+            position: relative;
+            aspect-ratio: 9 / 16;
+            height: 410px;
+            max-width: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #0D101D;
+            border: 1px solid rgba(223, 192, 128, 0.32);
+            box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.68);
+        }
+        @media (min-width: 768px) {
+            .lib-video-box {
+                height: min(465px, 66vh);
+            }
+        }
+        .lib-video-poster {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .lib-video-scrim {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(16, 20, 38, 0.42) 0%, rgba(16, 20, 38, 0.18) 48%, rgba(16, 20, 38, 0.82) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px;
+            text-align: center;
+        }
+        .lib-video-badge {
+            align-self: flex-start;
+            font-family: 'Jost', 'Plus Jakarta Sans', sans-serif;
+            font-size: 9.5px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 4px 9px;
+            border-radius: 999px;
+            background: rgba(19, 24, 43, 0.82);
+            border: 1px solid rgba(223, 192, 128, 0.42);
+            color: #DFC080;
+        }
+        .lib-video-play {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            border: 0;
+            background: transparent;
+            color: #FAF7F2;
+            cursor: pointer;
+            padding: 8px;
+        }
+        .lib-video-play-circle {
+            width: 62px;
+            height: 62px;
+            border-radius: 999px;
+            background: #C29B53;
+            color: #1D2238;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 14px 32px rgba(194, 155, 83, 0.45);
+            transition: transform 200ms var(--ease-out), background-color 180ms ease;
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .lib-video-play:hover .lib-video-play-circle {
+                background: #DFC080;
+                transform: scale(1.06);
+            }
+        }
+        .lib-video-play-lbl {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+        }
+        .lib-video-note {
+            font-family: 'Jost', 'Plus Jakarta Sans', sans-serif;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: rgba(250, 247, 242, 0.78);
+        }
+        .lib-video-el {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #0D101D;
+            display: block;
+        }
+
+        /* No-Video Placeholder Card */
+        .lib-video-soon {
+            width: 100%;
+            max-width: 310px;
+            padding: 26px 22px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.045);
+            border: 1px solid rgba(223, 192, 128, 0.24);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            color: #FAF7F2;
+        }
+        .lib-video-soon-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: rgba(194, 155, 83, 0.14);
+            border: 1px solid rgba(223, 192, 128, 0.36);
+            color: #DFC080;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .lib-video-soon-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: #FAF7F2;
+        }
+        .lib-video-soon-desc {
+            font-size: 12.5px;
+            line-height: 1.55;
+            color: rgba(250, 247, 242, 0.72);
+        }
+        .lib-video-soon-cta {
+            margin-top: 4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 15px;
+            border-radius: 999px;
+            background: #C29B53;
+            color: #1D2238;
+            font-family: 'Jost', 'Plus Jakarta Sans', sans-serif;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-decoration: none;
+            transition: background-color 180ms ease;
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .lib-video-soon-cta:hover {
+                background: #DFC080;
+            }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             .reveal {
                 opacity: 1 !important;
@@ -1759,6 +3024,28 @@
                 transform: translate(-50%, -50%) !important;
                 opacity: 0 !important;
                 pointer-events: none !important;
+            }
+            .lib-book,
+            .lib-book::after,
+            .lib-book-3d,
+            .lib-arrow-btn,
+            .lib-tick,
+            .lib-open-btn,
+            .lib-modal,
+            .lib-spread,
+            .lib-video-play-circle {
+                transition-property: opacity, color, background-color, border-color !important;
+                transition-duration: 150ms !important;
+            }
+            .lib-spread,
+            .lib-spread-stage,
+            .lib-page-left,
+            .lib-page-right {
+                transform: none !important;
+                opacity: 1 !important;
+            }
+            .lib-spread-flap {
+                display: none !important;
             }
         }
     </style>
@@ -2774,124 +4061,214 @@
         </div>
     </section>
 
-    <!-- Real Case Studies: Editorial Cards -->
-    <section id="casos" class="py-28 lg:py-32">
-        <div class="max-w-6xl mx-auto px-6 space-y-16">
-            
-            <div class="max-w-2xl space-y-3 reveal">
-                <span class="text-xs font-mono font-bold tracking-wider uppercase text-goldDark">SISTEMAS REALES EN PRODUCCIÓN</span>
-                <h2 class="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight">
+    <!-- Real Case Studies: 3D Interactive Bookshelf -->
+    <section id="casos" class="lib-section">
+        <div class="lib-container">
+
+            <div class="lib-header reveal">
+                <span class="lib-eyebrow">SISTEMAS REALES EN PRODUCCIÓN</span>
+                <h2 class="lib-heading">
                     La prueba viva de nuestro trabajo.
                 </h2>
-                <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
-                    Arquitecturas reales funcionando hoy en restaurantes, tiendas, estudios y corredurías de Venezuela y EE.UU.
+                <p class="lib-lead">
+                    Arquitecturas reales funcionando hoy en restaurantes, tiendas, estudios y corredurías de Venezuela y EE.UU. Elige un libro para ver la portada y ábrelo para explorar su caso.
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-                
-                <!-- Case 1: Gran Ávila Café -->
-                <div class="p-7 rounded-2xl bg-white border border-line hover:border-lineStrong transition-all space-y-5 reveal stagger-1 flex flex-col justify-between shadow-sm">
-                    <div class="space-y-3.5">
-                        <div class="flex justify-between items-center text-xs">
-                            <span class="font-mono font-bold text-goldDark">GRAN ÁVILA CAFÉ</span>
-                            <span class="text-inkMuted">Restaurante & Turismo</span>
-                        </div>
-                        <h4 class="text-lg font-bold text-ink">Web Interactiva & Plano de Mesas en Vivo</h4>
-                        <p class="text-xs text-inkMuted leading-relaxed">
-                            Carta digital interactiva, cotizador de experiencias 4x4 y <strong>plano de mesas en vivo</strong> con pre-orden y abono directo a WhatsApp.
-                        </p>
-                    </div>
-                    <div class="pt-4 border-t border-line text-xs font-mono text-ink">
-                        Impacto: <strong>Cero doble reservas en Galipán</strong>
+            <div class="lib-stage reveal stagger-1">
+                <div class="lib-stage-bar">
+                    <span class="lib-stage-kicker">
+                        <span class="lib-stage-dot"></span>
+                        <span>BIBLIOTECA EMET · 06 CASOS</span>
+                    </span>
+                    <div class="lib-stage-status">
+                        <span id="lib-video-pill" class="lib-video-pill">▶ Con video demo</span>
+                        <span id="lib-stage-count" class="lib-stage-count">04 / 06</span>
                     </div>
                 </div>
 
-                <!-- Case 2: AK-Store -->
-                <div class="p-7 rounded-2xl bg-white border border-line hover:border-lineStrong transition-all space-y-5 reveal stagger-2 flex flex-col justify-between shadow-sm">
-                    <div class="space-y-3.5">
-                        <div class="flex justify-between items-center text-xs">
-                            <span class="font-mono font-bold text-goldDark">AK-STORE</span>
-                            <span class="text-inkMuted">E-Commerce & Retail</span>
-                        </div>
-                        <h4 class="text-lg font-bold text-ink">Catálogo con Variantes & Panel Financiero</h4>
-                        <p class="text-xs text-inkMuted leading-relaxed">
-                            Catálogo con variantes en USD/VES, carrito con comprobante (Pago Móvil/Zelle/Binance), descuento automático de stock y panel de utilidad neta.
-                        </p>
-                    </div>
-                    <div class="pt-4 border-t border-line text-xs font-mono text-ink">
-                        Impacto: <strong>Cero PDFs y control real de márgenes</strong>
-                    </div>
+                <!-- Stage 1 & 2: Standing 3D Bookshelf -->
+                <div id="lib-shelf" class="lib-shelf" role="listbox" aria-label="Casos de éxito de EMET">
+
+                    <!-- Book 01: Gran Ávila Café -->
+                    <button type="button" class="lib-book" data-book-idx="0" data-book-theme="forest" role="option" aria-selected="false">
+                        <span class="lib-book-3d">
+                            <span class="lib-spine" aria-hidden="true">
+                                <span class="lib-spine-num">01</span>
+                                <span class="lib-spine-title">Gran Ávila Café</span>
+                                <span class="lib-spine-dot"></span>
+                            </span>
+                            <span class="lib-cover">
+                                <span class="lib-cover-top">
+                                    <span class="lib-cover-num">Caso 01</span>
+                                </span>
+                                <span class="lib-cover-mid">
+                                    <span class="lib-cover-sector">Restaurante &amp; Turismo</span>
+                                    <span class="lib-cover-title">Web Interactiva &amp; Plano de Mesas</span>
+                                    <span class="lib-cover-impact">Cero doble reservas en Galipán</span>
+                                </span>
+                                <span class="lib-cover-foot">Toca para abrir →</span>
+                            </span>
+                            <span class="lib-pages" aria-hidden="true"></span>
+                            <span class="lib-back" aria-hidden="true"></span>
+                        </span>
+                    </button>
+
+                    <!-- Book 02: AK-Store -->
+                    <button type="button" class="lib-book" data-book-idx="1" data-book-theme="ivory" role="option" aria-selected="false">
+                        <span class="lib-book-3d">
+                            <span class="lib-spine" aria-hidden="true">
+                                <span class="lib-spine-num">02</span>
+                                <span class="lib-spine-title">AK-Store</span>
+                                <span class="lib-spine-dot"></span>
+                            </span>
+                            <span class="lib-cover">
+                                <span class="lib-cover-top">
+                                    <span class="lib-cover-num">Caso 02</span>
+                                </span>
+                                <span class="lib-cover-mid">
+                                    <span class="lib-cover-sector">E-Commerce &amp; Retail</span>
+                                    <span class="lib-cover-title">Catálogo &amp; Panel Financiero</span>
+                                    <span class="lib-cover-impact">Cero PDFs y control real de márgenes</span>
+                                </span>
+                                <span class="lib-cover-foot">Toca para abrir →</span>
+                            </span>
+                            <span class="lib-pages" aria-hidden="true"></span>
+                            <span class="lib-back" aria-hidden="true"></span>
+                        </span>
+                    </button>
+
+                    <!-- Book 03: Emprinte Lab -->
+                    <button type="button" class="lib-book" data-book-idx="2" data-book-theme="champagne" role="option" aria-selected="false">
+                        <span class="lib-book-3d">
+                            <span class="lib-spine" aria-hidden="true">
+                                <span class="lib-spine-num">03</span>
+                                <span class="lib-spine-title">EmprinteLab</span>
+                                <span class="lib-spine-dot"></span>
+                            </span>
+                            <span class="lib-cover">
+                                <span class="lib-cover-top">
+                                    <span class="lib-cover-num">Caso 03</span>
+                                </span>
+                                <span class="lib-cover-mid">
+                                    <span class="lib-cover-sector">Impresión &amp; NFC</span>
+                                    <span class="lib-cover-title">Landing + Cotizador 30s</span>
+                                    <span class="lib-cover-impact">Cotizaciones formales en 30 segundos</span>
+                                </span>
+                                <span class="lib-cover-foot">Toca para abrir →</span>
+                            </span>
+                            <span class="lib-pages" aria-hidden="true"></span>
+                            <span class="lib-back" aria-hidden="true"></span>
+                        </span>
+                    </button>
+
+                    <!-- Book 04: Corredurías VE & USA (Initially Selected + With Test Motion Graphic) -->
+                    <button type="button" class="lib-book is-selected" data-book-idx="3" data-book-theme="navy" role="option" aria-selected="true">
+                        <span class="lib-book-3d">
+                            <span class="lib-spine" aria-hidden="true">
+                                <span class="lib-spine-num">04</span>
+                                <span class="lib-spine-title">Corredurías VE &amp; USA</span>
+                                <span class="lib-spine-dot lib-spine-dot--video"></span>
+                            </span>
+                            <span class="lib-cover">
+                                <span class="lib-cover-top">
+                                    <span class="lib-cover-num">Caso 04</span>
+                                    <span class="lib-cover-badge">▶ Video</span>
+                                </span>
+                                <span class="lib-cover-mid">
+                                    <span class="lib-cover-sector">Sector Seguros</span>
+                                    <span class="lib-cover-title">Suite InsurTech con IA &amp; Pólizas</span>
+                                    <span class="lib-cover-impact">Transcripción de 15 min → 4 seg</span>
+                                </span>
+                                <span class="lib-cover-foot">Toca para abrir →</span>
+                            </span>
+                            <span class="lib-pages" aria-hidden="true"></span>
+                            <span class="lib-back" aria-hidden="true"></span>
+                        </span>
+                    </button>
+
+                    <!-- Book 05: Gerencia Regional -->
+                    <button type="button" class="lib-book" data-book-idx="4" data-book-theme="slate" role="option" aria-selected="false">
+                        <span class="lib-book-3d">
+                            <span class="lib-spine" aria-hidden="true">
+                                <span class="lib-spine-num">05</span>
+                                <span class="lib-spine-title">Gerencia Regional</span>
+                                <span class="lib-spine-dot"></span>
+                            </span>
+                            <span class="lib-cover">
+                                <span class="lib-cover-top">
+                                    <span class="lib-cover-num">Caso 05</span>
+                                </span>
+                                <span class="lib-cover-mid">
+                                    <span class="lib-cover-sector">240+ Corredores</span>
+                                    <span class="lib-cover-title">Sistema Operativo &amp; Cobranza</span>
+                                    <span class="lib-cover-impact">+165 h/mes recuperadas</span>
+                                </span>
+                                <span class="lib-cover-foot">Toca para abrir →</span>
+                            </span>
+                            <span class="lib-pages" aria-hidden="true"></span>
+                            <span class="lib-back" aria-hidden="true"></span>
+                        </span>
+                    </button>
+
+                    <!-- Book 06: CRM WhatsApp EMET -->
+                    <button type="button" class="lib-book" data-book-idx="5" data-book-theme="espresso" role="option" aria-selected="false">
+                        <span class="lib-book-3d">
+                            <span class="lib-spine" aria-hidden="true">
+                                <span class="lib-spine-num">06</span>
+                                <span class="lib-spine-title">CRM WhatsApp EMET</span>
+                                <span class="lib-spine-dot"></span>
+                            </span>
+                            <span class="lib-cover">
+                                <span class="lib-cover-top">
+                                    <span class="lib-cover-num">Caso 06</span>
+                                </span>
+                                <span class="lib-cover-mid">
+                                    <span class="lib-cover-sector">Bot WhatsApp + IA</span>
+                                    <span class="lib-cover-title">Bot Oficial Meta &amp; Kanban</span>
+                                    <span class="lib-cover-impact">Atención 24/7 sin perder leads</span>
+                                </span>
+                                <span class="lib-cover-foot">Toca para abrir →</span>
+                            </span>
+                            <span class="lib-pages" aria-hidden="true"></span>
+                            <span class="lib-back" aria-hidden="true"></span>
+                        </span>
+                    </button>
+
                 </div>
 
-                <!-- Case 3: Emprinte Lab -->
-                <div class="p-7 rounded-2xl bg-white border border-line hover:border-lineStrong transition-all space-y-5 reveal stagger-3 flex flex-col justify-between shadow-sm">
-                    <div class="space-y-3.5">
-                        <div class="flex justify-between items-center text-xs">
-                            <span class="font-mono font-bold text-goldDark">EMPRINTELAB</span>
-                            <span class="text-inkMuted">Impresión & NFC</span>
-                        </div>
-                        <h4 class="text-lg font-bold text-ink">Landing Interactiva + Cotizador 30s</h4>
-                        <p class="text-xs text-inkMuted leading-relaxed">
-                            Web con simulador interactivo de cuadros, <strong>tarjetas NFC con vCard</strong> y cotizador interno que genera presupuestos PDF en 30 segundos.
-                        </p>
+                <!-- Bottom Active Caption & Controls -->
+                <div class="lib-caption">
+                    <div class="lib-active-meta">
+                        <div id="lib-active-title" class="lib-active-title">Suite InsurTech con IA &amp; Portal de Pólizas</div>
+                        <div id="lib-active-sub" class="lib-active-sub">Corredurías VE &amp; USA · Transcripción de 15 min → 4 seg</div>
                     </div>
-                    <div class="pt-4 border-t border-line text-xs font-mono text-ink">
-                        Impacto: <strong>Cotizaciones formales en 30 segundos</strong>
-                    </div>
-                </div>
 
-                <!-- Case 4: Suites Corredores de Seguros (VE & USA) -->
-                <div class="p-7 rounded-2xl bg-white border border-line hover:border-lineStrong transition-all space-y-5 reveal stagger-1 flex flex-col justify-between shadow-sm">
-                    <div class="space-y-3.5">
-                        <div class="flex justify-between items-center text-xs">
-                            <span class="font-mono font-bold text-goldDark">CORREDURÍAS VE & USA</span>
-                            <span class="text-inkMuted">Sector Seguros</span>
-                        </div>
-                        <h4 class="text-lg font-bold text-ink">Suite InsurTech con IA & Portal de Pólizas</h4>
-                        <p class="text-xs text-inkMuted leading-relaxed">
-                            Suite InsurTech para Venezuela (SUDEASEG) y EE.UU. (ACA): lectura IA de carátulas en 4 seg, comparativas, cobranza y portal de asegurados.
-                        </p>
-                    </div>
-                    <div class="pt-4 border-t border-line text-xs font-mono text-ink">
-                        Impacto: <strong>Transcripción de 15 min → 4 seg</strong>
-                    </div>
-                </div>
+                    <div class="lib-nav-row">
+                        <button type="button" id="lib-prev-btn" class="lib-arrow-btn" aria-label="Libro anterior">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                        </button>
 
-                <!-- Case 5: Gerencia Comercial Regional (Seguros Pirámide) -->
-                <div class="p-7 rounded-2xl bg-white border border-line hover:border-lineStrong transition-all space-y-5 reveal stagger-2 flex flex-col justify-between shadow-sm">
-                    <div class="space-y-3.5">
-                        <div class="flex justify-between items-center text-xs">
-                            <span class="font-mono font-bold text-goldDark">GERENCIA REGIONAL</span>
-                            <span class="text-inkMuted">240+ Corredores</span>
+                        <div class="lib-ticks" role="tablist" aria-label="Elegir caso">
+                            <button type="button" class="lib-tick" data-book-tick="0" aria-label="Caso 01"></button>
+                            <button type="button" class="lib-tick" data-book-tick="1" aria-label="Caso 02"></button>
+                            <button type="button" class="lib-tick" data-book-tick="2" aria-label="Caso 03"></button>
+                            <button type="button" class="lib-tick is-active" data-book-tick="3" aria-label="Caso 04"></button>
+                            <button type="button" class="lib-tick" data-book-tick="4" aria-label="Caso 05"></button>
+                            <button type="button" class="lib-tick" data-book-tick="5" aria-label="Caso 06"></button>
                         </div>
-                        <h4 class="text-lg font-bold text-ink">Sistema Operativo Comercial & Cobranza</h4>
-                        <p class="text-xs text-inkMuted leading-relaxed">
-                            Operación para 3 sucursales y 240+ asesores: consolida Excels en segundos, alertas anti-fuga de renovaciones y cobranza en 1 clic.
-                        </p>
-                    </div>
-                    <div class="pt-4 border-t border-line text-xs font-mono text-ink">
-                        Impacto: <strong>+165 horas/mes recuperadas para el equipo</strong>
-                    </div>
-                </div>
 
-                <!-- Case 6: CRM Conversacional EMET (Bot de WhatsApp con IA) -->
-                <div class="p-7 rounded-2xl bg-white border border-line hover:border-lineStrong transition-all space-y-5 reveal stagger-3 flex flex-col justify-between shadow-sm">
-                    <div class="space-y-3.5">
-                        <div class="flex justify-between items-center text-xs">
-                            <span class="font-mono font-bold text-goldDark">CRM WHATSAPP EMET</span>
-                            <span class="text-inkMuted">Bot WhatsApp + IA</span>
-                        </div>
-                        <h4 class="text-lg font-bold text-ink">Bot Oficial Meta, Kanban & Laboratorio IA</h4>
-                        <p class="text-xs text-inkMuted leading-relaxed">
-                            Bot oficial en <strong>WhatsApp Cloud API</strong> con bandeja en vivo, agenda Calendar/Zoom, Kanban y laboratorio de pruebas. <em>($30/mes).</em>
-                        </p>
-                    </div>
-                    <div class="pt-4 border-t border-line text-xs font-mono text-ink">
-                        Impacto: <strong>Atención 24/7 sin perder un solo lead</strong>
-                    </div>
-                </div>
+                        <button type="button" id="lib-next-btn" class="lib-arrow-btn" aria-label="Libro siguiente">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                        </button>
 
+                        <button type="button" id="lib-open-btn" class="lib-open-btn">
+                            Abrir libro →
+                        </button>
+                    </div>
+
+                    <div class="lib-hint">Toca un lomo para girar · Toca la portada para abrir</div>
+                </div>
             </div>
 
         </div>
@@ -3310,6 +4687,69 @@
                 <button type="button" onclick="closeLegalModal()" class="px-5 py-2 rounded-xl bg-ink text-canvas hover:bg-goldDark font-semibold text-xs transition-colors">
                     Entendido
                 </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stage 3: 3D Open-Book Two-Page Spread Modal -->
+    <div id="lib-modal" class="lib-modal" hidden role="dialog" aria-modal="true" aria-labelledby="lib-modal-title">
+        <div id="lib-spread-stage" class="lib-spread-stage">
+            <div class="lib-spread">
+                <!-- Mobile Sticky Header -->
+                <div class="lib-spread-topbar">
+                    <span id="lib-modal-topnum" class="lib-page-kicker">CASO 04 / 06</span>
+                    <button type="button" id="lib-close-mobile" class="lib-close-btn" aria-label="Cerrar libro">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                    </button>
+                </div>
+
+                <!-- Desktop Close Button -->
+                <button type="button" id="lib-close-desktop" class="lib-close-btn lib-close-btn--desktop" aria-label="Cerrar libro">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+
+                <!-- Left Page: Short System Description & Measurable Impact -->
+                <div class="lib-page-left">
+                    <div>
+                        <div class="lib-page-head">
+                            <span id="lib-modal-eyebrow" class="lib-page-kicker">CORREDURÍAS VE &amp; USA</span>
+                            <span id="lib-modal-sector" class="lib-page-sector">Sector Seguros</span>
+                        </div>
+                        <h3 id="lib-modal-title" class="lib-page-title">Suite InsurTech con IA &amp; Portal de Pólizas</h3>
+                        <p id="lib-modal-desc" class="lib-page-desc"></p>
+                        <div id="lib-modal-list" class="lib-page-list"></div>
+                        <div class="lib-page-impact">
+                            <span class="lib-page-impact-lbl">Impacto comprobado</span>
+                            <span id="lib-modal-impact" class="lib-page-impact-val"></span>
+                        </div>
+                    </div>
+
+                    <div class="lib-page-actions">
+                        <a id="lib-modal-cta" href="https://wa.me/584242544045" target="_blank" rel="noopener noreferrer" class="lib-page-cta">
+                            Quiero un sistema así →
+                        </a>
+                        <div class="lib-page-nav">
+                            <button type="button" id="lib-modal-prev" class="lib-page-navbtn">← Caso anterior</button>
+                            <button type="button" id="lib-modal-next" class="lib-page-navbtn">Siguiente caso →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Page: On-Demand Motion Graphic Theater -->
+                <div id="lib-modal-right" class="lib-page-right"></div>
+            </div>
+
+            <!-- 3D Hardcover Flap that hinges open as book zooms into view -->
+            <div id="lib-spread-flap" class="lib-spread-flap" data-book-theme="navy" aria-hidden="true">
+                <div class="lib-flap-front">
+                    <span id="lib-flap-num" class="lib-flap-num">CASO 04</span>
+                    <div>
+                        <span id="lib-flap-sector" class="lib-flap-sector">Sector Seguros</span>
+                        <div id="lib-flap-title" class="lib-flap-title">Suite InsurTech con IA &amp; Portal de Pólizas</div>
+                    </div>
+                    <span id="lib-flap-impact" class="lib-flap-impact">Transcripción de 15 min → 4 seg</span>
+                </div>
+                <div class="lib-flap-inside"></div>
             </div>
         </div>
     </div>
@@ -4672,6 +6112,431 @@
             viewport.addEventListener('pointercancel', () => {
                 pointerState = null;
             }, { passive: true });
+        })();
+
+        // ==========================================
+        // #CASOS: 3D BOOKSHELF & ON-DEMAND READER
+        // ==========================================
+        (function initCasesBookshelf() {
+            const section = document.getElementById('casos');
+            const shelf = document.getElementById('lib-shelf');
+            const modal = document.getElementById('lib-modal');
+            if (!section || !shelf || !modal) return;
+
+            const BOOKS = [
+                {
+                    num: '01',
+                    theme: 'forest',
+                    eyebrow: 'GRAN ÁVILA CAFÉ',
+                    sector: 'Restaurante & Turismo',
+                    title: 'Web Interactiva & Plano de Mesas en Vivo',
+                    summary: 'Carta digital interactiva, cotizador de experiencias 4x4 y plano de mesas en vivo con pre-orden y abono directo a WhatsApp.',
+                    highlights: [
+                        'Mapa en vivo de mesas disponibles sin doble reserva',
+                        'Cotizador instantáneo de traslados 4x4 y paquetes',
+                        'Pre-orden y validación de abono directo al WhatsApp'
+                    ],
+                    impact: 'Cero doble reservas en Galipán',
+                    video: null,
+                    poster: null,
+                    duration: null,
+                    waMsg: 'Hola Joaquin, abrí el caso de Gran Ávila Café en la biblioteca de EMET y quiero un sistema similar para mi negocio.'
+                },
+                {
+                    num: '02',
+                    theme: 'ivory',
+                    eyebrow: 'AK-STORE',
+                    sector: 'E-Commerce & Retail',
+                    title: 'Catálogo con Variantes & Panel Financiero',
+                    summary: 'Catálogo con variantes en USD/VES, carrito con comprobante (Pago Móvil/Zelle/Binance), descuento automático de stock y panel de utilidad neta.',
+                    highlights: [
+                        'Precios en USD/VES y variantes actualizadas en segundos',
+                        'Carrito con captura de comprobante multicanal',
+                        'Control automático de inventario y utilidad real'
+                    ],
+                    impact: 'Cero PDFs y control real de márgenes',
+                    video: null,
+                    poster: null,
+                    duration: null,
+                    waMsg: 'Hola Joaquin, abrí el caso de AK-Store en la biblioteca de EMET y me interesa un catálogo con control real de stock.'
+                },
+                {
+                    num: '03',
+                    theme: 'champagne',
+                    eyebrow: 'EMPRINTELAB',
+                    sector: 'Impresión & NFC',
+                    title: 'Landing Interactiva + Cotizador 30s',
+                    summary: 'Web con simulador interactivo de cuadros, tarjetas NFC con vCard y cotizador interno que genera presupuestos PDF en 30 segundos.',
+                    highlights: [
+                        'Simulador visual interactivo antes de ordenar',
+                        'Tarjetas NFC corporativas con perfil digital vCard',
+                        'Generador interno de presupuestos PDF en 30 segundos'
+                    ],
+                    impact: 'Cotizaciones formales en 30 segundos',
+                    video: null,
+                    poster: null,
+                    duration: null,
+                    waMsg: 'Hola Joaquin, abrí el caso de EmprinteLab en EMET y quiero cotizar un sistema o microapp para mi empresa.'
+                },
+                {
+                    num: '04',
+                    theme: 'navy',
+                    eyebrow: 'CORREDURÍAS VE & USA',
+                    sector: 'Sector Seguros',
+                    title: 'Suite InsurTech con IA & Portal de Pólizas',
+                    summary: 'Suite InsurTech para Venezuela (SUDEASEG) y EE.UU. (ACA): lectura IA de carátulas en 4 seg, comparativas, cobranza y portal de asegurados.',
+                    highlights: [
+                        'Lectura inteligente de carátulas PDF en 4 segundos',
+                        'Comparativas de coberturas, cobranza y renovaciones',
+                        'Portal privado de pólizas para asegurados (VE / USA)'
+                    ],
+                    impact: 'Transcripción de 15 min → 4 seg',
+                    video: 'motion/video%20dos%20de%20corredores%20de%20seguro.mp4',
+                    poster: 'motion/poster-corredurias.webp',
+                    duration: '0:57',
+                    waMsg: 'Hola Joaquin, vi el libro y el motion graphic de Corredurías VE & USA en EMET y quiero conversar sobre un CRM o suite a medida.'
+                },
+                {
+                    num: '05',
+                    theme: 'slate',
+                    eyebrow: 'GERENCIA REGIONAL',
+                    sector: '240+ Corredores',
+                    title: 'Sistema Operativo Comercial & Cobranza',
+                    summary: 'Operación para 3 sucursales y 240+ asesores: consolida Excels en segundos, alertas anti-fuga de renovaciones y cobranza en 1 clic.',
+                    highlights: [
+                        'Consolidación instantánea de reportes multi-sucursal',
+                        'Alertas preventivas anti-fuga de renovaciones',
+                        'Seguimiento de cobranza y comisiones en 1 clic'
+                    ],
+                    impact: '+165 horas/mes recuperadas para el equipo',
+                    video: null,
+                    poster: null,
+                    duration: null,
+                    waMsg: 'Hola Joaquin, abrí el caso de Gerencia Regional en EMET y quiero ordenar la operación de mi equipo.'
+                },
+                {
+                    num: '06',
+                    theme: 'espresso',
+                    eyebrow: 'CRM WHATSAPP EMET',
+                    sector: 'Bot WhatsApp + IA',
+                    title: 'Bot Oficial Meta, Kanban & Laboratorio IA',
+                    summary: 'Bot oficial en WhatsApp Cloud API con bandeja en vivo, agenda Calendar/Zoom, Kanban y laboratorio de pruebas ($30/mes tras instalar).',
+                    highlights: [
+                        'Conexión directa a la API Oficial de Meta sin riesgos',
+                        'Bandeja en vivo, embudo Kanban y traspaso a humano',
+                        'Entrenado y validado en laboratorio antes de salir ($30/mes)'
+                    ],
+                    impact: 'Atención 24/7 sin perder un solo lead',
+                    video: null,
+                    poster: null,
+                    duration: null,
+                    waMsg: 'Hola Joaquin, abrí el caso de CRM WhatsApp EMET y quiero instalar un bot oficial con IA en mi negocio.'
+                }
+            ];
+
+            const bookButtons = Array.from(shelf.querySelectorAll('.lib-book'));
+            const ticks = Array.from(section.querySelectorAll('.lib-tick'));
+            const prevBtn = document.getElementById('lib-prev-btn');
+            const nextBtn = document.getElementById('lib-next-btn');
+            const openBtn = document.getElementById('lib-open-btn');
+            const activeTitleEl = document.getElementById('lib-active-title');
+            const activeSubEl = document.getElementById('lib-active-sub');
+            const stageCountEl = document.getElementById('lib-stage-count');
+            const videoPillEl = document.getElementById('lib-video-pill');
+
+            const modalTopNumEl = document.getElementById('lib-modal-topnum');
+            const modalEyebrowEl = document.getElementById('lib-modal-eyebrow');
+            const modalSectorEl = document.getElementById('lib-modal-sector');
+            const modalTitleEl = document.getElementById('lib-modal-title');
+            const modalDescEl = document.getElementById('lib-modal-desc');
+            const modalListEl = document.getElementById('lib-modal-list');
+            const modalImpactEl = document.getElementById('lib-modal-impact');
+            const modalCtaEl = document.getElementById('lib-modal-cta');
+            const modalRightEl = document.getElementById('lib-modal-right');
+            const modalPrevBtn = document.getElementById('lib-modal-prev');
+            const modalNextBtn = document.getElementById('lib-modal-next');
+            const closeMobileBtn = document.getElementById('lib-close-mobile');
+            const closeDesktopBtn = document.getElementById('lib-close-desktop');
+            const spreadEl = modal.querySelector('.lib-spread');
+            const spreadFlapEl = document.getElementById('lib-spread-flap');
+            const flapNumEl = document.getElementById('lib-flap-num');
+            const flapSectorEl = document.getElementById('lib-flap-sector');
+            const flapTitleEl = document.getElementById('lib-flap-title');
+            const flapImpactEl = document.getElementById('lib-flap-impact');
+
+            let selectedIdx = 3;
+            let openIdx = -1;
+            let activeVideoEl = null;
+            let closeTimer = null;
+            let turnTimer = null;
+
+            function unloadActiveVideo() {
+                if (!activeVideoEl) return;
+                try {
+                    activeVideoEl.pause();
+                    activeVideoEl.removeAttribute('src');
+                    activeVideoEl.load();
+                } catch (_) {}
+                activeVideoEl.remove();
+                activeVideoEl = null;
+            }
+
+            function selectBook(idx) {
+                const next = ((idx % BOOKS.length) + BOOKS.length) % BOOKS.length;
+                selectedIdx = next;
+                const book = BOOKS[next];
+
+                bookButtons.forEach((btn, i) => {
+                    const isSel = i === next;
+                    btn.classList.toggle('is-selected', isSel);
+                    btn.setAttribute('aria-selected', isSel ? 'true' : 'false');
+                });
+                ticks.forEach((tick, i) => {
+                    tick.classList.toggle('is-active', i === next);
+                });
+
+                if (activeTitleEl) activeTitleEl.textContent = book.title;
+                if (activeSubEl) activeSubEl.textContent = `${book.eyebrow} · ${book.impact}`;
+                if (stageCountEl) stageCountEl.textContent = `${book.num} / 0${BOOKS.length}`;
+                if (videoPillEl) videoPillEl.hidden = !book.video;
+            }
+
+            function mountVideoPlayer(container, book) {
+                unloadActiveVideo();
+                container.innerHTML = '';
+
+                const video = document.createElement('video');
+                video.className = 'lib-video-el';
+                video.controls = true;
+                video.muted = false;
+                video.defaultMuted = false;
+                video.volume = 1.0;
+                video.playsInline = true;
+                video.setAttribute('playsinline', '');
+                video.preload = 'auto';
+                video.poster = book.poster || '';
+                video.src = book.video;
+                container.appendChild(video);
+                activeVideoEl = video;
+                video.play().catch(() => {});
+            }
+
+            function renderModalBook(idx) {
+                const target = ((idx % BOOKS.length) + BOOKS.length) % BOOKS.length;
+                if (target !== selectedIdx) selectBook(target);
+                openIdx = target;
+                const book = BOOKS[target];
+
+                unloadActiveVideo();
+
+                if (modalTopNumEl) modalTopNumEl.textContent = `CASO ${book.num} / 0${BOOKS.length}`;
+                if (modalEyebrowEl) modalEyebrowEl.textContent = book.eyebrow;
+                if (modalSectorEl) modalSectorEl.textContent = book.sector;
+                if (modalTitleEl) modalTitleEl.textContent = book.title;
+                if (modalDescEl) modalDescEl.textContent = book.summary;
+                if (modalImpactEl) modalImpactEl.textContent = book.impact;
+                if (modalCtaEl) {
+                    modalCtaEl.href = `https://wa.me/584242544045?text=${encodeURIComponent(book.waMsg)}`;
+                }
+
+                if (modalListEl) {
+                    modalListEl.innerHTML = book.highlights.map(item => `
+                        <div class="lib-page-item">
+                            <svg class="lib-page-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                            <span>${item}</span>
+                        </div>
+                    `).join('');
+                }
+
+                if (modalRightEl) {
+                    if (book.video) {
+                        modalRightEl.innerHTML = `
+                            <div class="lib-video-wrap">
+                                <div id="lib-video-box" class="lib-video-box">
+                                    <img src="${book.poster}" alt="Vista previa del motion graphic: ${book.eyebrow}" class="lib-video-poster">
+                                    <div class="lib-video-scrim">
+                                        <span class="lib-video-badge">DEMO EN VIDEO · ${book.duration}</span>
+                                        <button type="button" id="lib-video-play" class="lib-video-play">
+                                            <span class="lib-video-play-circle" aria-hidden="true">
+                                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+                                            </span>
+                                            <span class="lib-video-play-lbl">Reproducir motion graphic</span>
+                                        </button>
+                                        <span class="lib-video-note">Con sonido · Carga al reproducir</span>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        const playBtn = document.getElementById('lib-video-play');
+                        const box = document.getElementById('lib-video-box');
+                        if (playBtn && box) {
+                            playBtn.addEventListener('click', () => mountVideoPlayer(box, book));
+                        }
+                    } else {
+                        const waDemo = encodeURIComponent(`Hola Joaquin, abrí el caso de ${book.eyebrow} en la web de EMET y quiero ver una demo en vivo.`);
+                        modalRightEl.innerHTML = `
+                            <div class="lib-video-soon">
+                                <span class="lib-video-soon-icon" aria-hidden="true">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M17 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/></svg>
+                                </span>
+                                <div class="lib-video-soon-title">Motion graphic en producción</div>
+                                <p class="lib-video-soon-desc">
+                                    Este sistema ya está en operación real. Muy pronto podrás reproducir su demo en video aquí mismo dentro del libro.
+                                </p>
+                                <a href="https://wa.me/584242544045?text=${waDemo}" target="_blank" rel="noopener noreferrer" class="lib-video-soon-cta">
+                                    Pedir demo en vivo →
+                                </a>
+                            </div>
+                        `;
+                    }
+                }
+            }
+
+            function openBook(idx) {
+                if (closeTimer) {
+                    clearTimeout(closeTimer);
+                    closeTimer = null;
+                }
+                const target = ((idx % BOOKS.length) + BOOKS.length) % BOOKS.length;
+                const book = BOOKS[target];
+                const sourceBtn = bookButtons[target];
+                const coverEl = sourceBtn ? sourceBtn.querySelector('.lib-cover') : null;
+
+                if (coverEl) {
+                    const r = coverEl.getBoundingClientRect();
+                    const dx = Math.round((r.left + r.width / 2) - (window.innerWidth / 2));
+                    const dy = Math.round((r.top + r.height / 2) - (window.innerHeight / 2));
+                    modal.style.setProperty('--open-dx', `${Math.max(-320, Math.min(320, dx))}px`);
+                    modal.style.setProperty('--open-dy', `${Math.max(-240, Math.min(240, dy))}px`);
+                    modal.style.setProperty('--open-dy-m', `${Math.max(-64, Math.min(64, Math.round(dy * 0.45)))}px`);
+                } else {
+                    modal.style.setProperty('--open-dx', '0px');
+                    modal.style.setProperty('--open-dy', '0px');
+                    modal.style.setProperty('--open-dy-m', '44px');
+                }
+
+                if (spreadFlapEl) spreadFlapEl.dataset.bookTheme = book.theme || 'navy';
+                if (flapNumEl) flapNumEl.textContent = `CASO ${book.num}`;
+                if (flapSectorEl) flapSectorEl.textContent = book.sector;
+                if (flapTitleEl) flapTitleEl.textContent = book.title;
+                if (flapImpactEl) flapImpactEl.textContent = book.impact;
+
+                if (sourceBtn) {
+                    sourceBtn.classList.add('is-opening');
+                    window.setTimeout(() => sourceBtn.classList.remove('is-opening'), 320);
+                }
+
+                renderModalBook(target);
+                modal.classList.remove('is-closing', 'is-open');
+                modal.hidden = false;
+                document.body.style.overflow = 'hidden';
+                if (spreadEl) spreadEl.scrollTop = 0;
+
+                // Force initial FLIP + 0deg closed cover state before animating open
+                void modal.offsetHeight;
+                requestAnimationFrame(() => {
+                    modal.classList.add('is-open');
+                });
+            }
+
+            function switchModalBook(nextIdx) {
+                if (turnTimer) clearTimeout(turnTimer);
+                if (spreadEl) {
+                    spreadEl.classList.add('is-turning');
+                    turnTimer = window.setTimeout(() => {
+                        renderModalBook(nextIdx);
+                        if (spreadEl) {
+                            spreadEl.scrollTop = 0;
+                            spreadEl.classList.remove('is-turning');
+                        }
+                    }, 130);
+                } else {
+                    renderModalBook(nextIdx);
+                }
+            }
+
+            function closeBook() {
+                if (modal.hidden) return;
+                unloadActiveVideo();
+                modal.classList.add('is-closing');
+                modal.classList.remove('is-open');
+                document.body.style.overflow = '';
+                closeTimer = window.setTimeout(() => {
+                    if (!modal.classList.contains('is-open')) {
+                        modal.hidden = true;
+                        modal.classList.remove('is-closing');
+                        openIdx = -1;
+                    }
+                    closeTimer = null;
+                }, 250);
+            }
+
+            bookButtons.forEach((btn, idx) => {
+                btn.addEventListener('click', () => {
+                    if (idx === selectedIdx) {
+                        openBook(idx);
+                    } else {
+                        selectBook(idx);
+                    }
+                });
+            });
+
+            ticks.forEach(tick => {
+                tick.addEventListener('click', () => {
+                    selectBook(Number(tick.dataset.bookTick));
+                });
+            });
+
+            if (prevBtn) prevBtn.addEventListener('click', () => selectBook(selectedIdx - 1));
+            if (nextBtn) nextBtn.addEventListener('click', () => selectBook(selectedIdx + 1));
+            if (openBtn) openBtn.addEventListener('click', () => openBook(selectedIdx));
+
+            if (closeMobileBtn) closeMobileBtn.addEventListener('click', closeBook);
+            if (closeDesktopBtn) closeDesktopBtn.addEventListener('click', closeBook);
+            if (modalPrevBtn) modalPrevBtn.addEventListener('click', () => switchModalBook(openIdx - 1));
+            if (modalNextBtn) modalNextBtn.addEventListener('click', () => switchModalBook(openIdx + 1));
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeBook();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (modal.hidden) return;
+                if (e.key === 'Escape') closeBook();
+                else if (e.key === 'ArrowLeft') switchModalBook(openIdx - 1);
+                else if (e.key === 'ArrowRight') switchModalBook(openIdx + 1);
+            });
+
+            section.addEventListener('keydown', (e) => {
+                if (!modal.hidden) return;
+                if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    selectBook(selectedIdx - 1);
+                } else if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    selectBook(selectedIdx + 1);
+                }
+            });
+
+            // Horizontal swipe on bookshelf without interfering with vertical scroll
+            let shelfSwipe = null;
+            shelf.addEventListener('pointerdown', (e) => {
+                shelfSwipe = { id: e.pointerId, x: e.clientX, y: e.clientY };
+            }, { passive: true });
+            shelf.addEventListener('pointerup', (e) => {
+                if (!shelfSwipe || e.pointerId !== shelfSwipe.id) return;
+                const dx = e.clientX - shelfSwipe.x;
+                const dy = e.clientY - shelfSwipe.y;
+                shelfSwipe = null;
+                if (Math.abs(dx) >= 36 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+                    if (dx < 0) selectBook(selectedIdx + 1);
+                    else selectBook(selectedIdx - 1);
+                }
+            }, { passive: true });
+            shelf.addEventListener('pointercancel', () => {
+                shelfSwipe = null;
+            }, { passive: true });
+
+            selectBook(3);
         })();
 
         // Guarantee reset to the very top on reload/load
