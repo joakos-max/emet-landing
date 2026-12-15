@@ -28,16 +28,20 @@
         window.scrollTo(0, 0);
     </script>
 
-    <!-- Google Fonts: Editorial Serif + Modern Clean Sans -->
+    <!-- Google Fonts: Editorial Serif + Architectural Geometric Display + Modern Clean Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
     <!-- Compiled Production Tailwind CSS (Zero console warnings) -->
-    <link rel="stylesheet" href="styles.css?v=2">
+    <link rel="stylesheet" href="styles.css?v=3">
     <!-- Lucide Icons (Pinned production version) -->
     <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
     <style>
+        :root {
+            --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+            --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+        }
         body {
             background-color: #FAF7F2;
             color: #1D2238;
@@ -48,6 +52,13 @@
         h3.text-ink,
         h4.text-ink {
             color: #1F2C52;
+        }
+        /* Bespoke Architectural Eyebrow Typography (Replaces generic monospace) */
+        .font-mono.text-goldDark,
+        .font-mono.text-goldLight {
+            font-family: 'Jost', 'Plus Jakarta Sans', sans-serif;
+            letter-spacing: 0.15em;
+            font-weight: 600;
         }
         /* Custom gentle selection */
         ::selection {
@@ -111,63 +122,884 @@
             transition-delay: 0s;
         }
 
-        /* Custom Executive Range Sliders (EMET Diagnostic Tool) */
-        .emet-range {
-            -webkit-appearance: none;
-            appearance: none;
+        /* =========================================================
+           MESA DE ARQUITECTURA OPERATIVA EMET (Interactive Configurator)
+           ========================================================= */
+        .arch-shell {
+            background: #FFFFFF;
+            border: 1px solid rgba(29, 34, 56, 0.09);
+            border-radius: 24px;
+            padding: 18px;
+            overflow: hidden;
+            box-shadow: 0 18px 45px -28px rgba(29, 34, 56, 0.18);
+        }
+        @media (min-width: 640px) {
+            .arch-shell {
+                padding: 32px;
+            }
+        }
+        @media (min-width: 1024px) {
+            .arch-shell {
+                padding: 40px;
+            }
+        }
+
+        .arch-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 28px;
+        }
+        @media (min-width: 1024px) {
+            .arch-grid {
+                grid-template-columns: 1.06fr 1fr;
+                gap: 36px;
+                align-items: stretch;
+            }
+        }
+
+        /* Left Column: Mo Rashidi-Inspired Fanned Swipe Deck */
+        .arch-deck-col {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+            background: radial-gradient(circle at 50% 42%, rgba(194, 155, 83, 0.12) 0%, rgba(243, 237, 226, 0.42) 50%, transparent 74%);
+            border-radius: 20px;
+        }
+
+        .arch-deck-stage {
+            position: relative;
             width: 100%;
-            height: 7px;
-            background: #E8E2D9;
-            border-radius: 9999px;
-            outline: none;
+            padding: 12px 2px 16px 14px;
+        }
+        @media (min-width: 480px) {
+            .arch-deck-stage {
+                padding: 16px 4px 20px 26px;
+            }
+        }
+
+        .arch-deck-stack {
+            position: relative;
+            display: grid;
+            width: 100%;
+        }
+
+        .arch-deck-card {
+            grid-area: 1 / 1;
+            position: relative;
+            overflow: hidden;
+            border-radius: 24px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+            user-select: none;
+            touch-action: pan-y;
+            transform-origin: 50% 60%;
+            transition: transform 380ms var(--ease-out), opacity 320ms var(--ease-out), background-color 260ms ease, border-color 260ms ease, box-shadow 260ms ease;
+        }
+        .arch-deck-card > * {
+            transition: opacity 180ms var(--ease-out);
+        }
+        .arch-deck-card[data-slot="1"] > *,
+        .arch-deck-card[data-slot="2"] > * {
+            opacity: 0;
+            pointer-events: none;
+        }
+        @media (min-width: 480px) {
+            .arch-deck-card {
+                padding: 22px;
+            }
+        }
+
+        .arch-deck-card[data-slot="0"] {
+            z-index: 30;
+            opacity: 1;
+            background: #FFFFFF;
+            border: 1.5px solid rgba(194, 155, 83, 0.44);
+            box-shadow: 0 24px 48px -18px rgba(29, 34, 56, 0.20), 0 0 0 1px rgba(194, 155, 83, 0.12);
+            transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+            cursor: grab;
+        }
+        .arch-deck-card[data-slot="1"] {
+            z-index: 20;
+            opacity: 0.94;
+            background: #F6F1E8;
+            border: 1px solid rgba(29, 34, 56, 0.12);
+            box-shadow: 0 16px 32px -18px rgba(29, 34, 56, 0.14);
+            transform: translate3d(-10px, 8px, 0) rotate(-3deg) scale(0.96);
             cursor: pointer;
-            transition: background 0.2s ease;
         }
-        .emet-range:focus-visible {
-            box-shadow: 0 0 0 3px rgba(194, 155, 83, 0.35);
+        .arch-deck-card[data-slot="2"] {
+            z-index: 10;
+            opacity: 0.76;
+            background: #ECE4D6;
+            border: 1px solid rgba(29, 34, 56, 0.10);
+            box-shadow: 0 10px 24px -16px rgba(29, 34, 56, 0.10);
+            transform: translate3d(-18px, 14px, 0) rotate(-5.5deg) scale(0.92);
+            cursor: pointer;
         }
-        .emet-range::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
+        @media (min-width: 480px) {
+            .arch-deck-card[data-slot="1"] {
+                transform: translate3d(-18px, 10px, 0) rotate(-4.2deg) scale(0.955);
+            }
+            .arch-deck-card[data-slot="2"] {
+                transform: translate3d(-32px, 18px, 0) rotate(-8deg) scale(0.91);
+            }
+        }
+        .arch-deck-card[data-slot="1"] .arch-card-body,
+        .arch-deck-card[data-slot="2"] .arch-card-body,
+        .arch-deck-card[data-slot="1"] .arch-card-foot,
+        .arch-deck-card[data-slot="2"] .arch-card-foot {
+            pointer-events: none;
+        }
+
+        .arch-deck-card.is-dragging {
+            transition: none !important;
+            cursor: grabbing;
+        }
+        .arch-deck-card.is-exiting-right {
+            z-index: 40 !important;
+            pointer-events: none;
+            transition: transform 340ms var(--ease-out), opacity 280ms var(--ease-out) !important;
+            transform: translate3d(115%, -16px, 0) rotate(13deg) scale(0.96) !important;
+            opacity: 0 !important;
+        }
+        .arch-deck-card.is-exiting-left {
+            z-index: 40 !important;
+            pointer-events: none;
+            transition: transform 340ms var(--ease-out), opacity 280ms var(--ease-out) !important;
+            transform: translate3d(-115%, -16px, 0) rotate(-13deg) scale(0.96) !important;
+            opacity: 0 !important;
+        }
+        .arch-deck-card.is-tucking {
+            transition: none !important;
+            opacity: 0 !important;
+        }
+
+        .arch-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .arch-card-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .arch-card-badge-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 10px;
+            background: rgba(194, 155, 83, 0.14);
+            color: #9E7A34;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .arch-step-num {
+            font-family: 'Jost', 'Plus Jakarta Sans', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #9E7A34;
+        }
+        .arch-card-next {
+            width: 34px;
+            height: 34px;
+            border-radius: 999px;
+            background: #FAF7F2;
+            border: 1px solid rgba(29, 34, 56, 0.12);
+            color: #1F2C52;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms var(--ease-out);
+        }
+        .arch-card-next:active {
+            transform: scale(0.95);
+        }
+        .arch-card-next:focus-visible {
+            outline: 2px solid #C29B53;
+            outline-offset: 2px;
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .arch-card-next:hover {
+                background: #1D2238;
+                color: #C29B53;
+                border-color: #1D2238;
+            }
+        }
+
+        .arch-card-heading {
+            padding-top: 2px;
+        }
+        .arch-step-title {
+            font-size: 19px;
+            font-weight: 800;
+            color: #1F2C52;
+            line-height: 1.2;
+            letter-spacing: -0.015em;
+        }
+        @media (min-width: 640px) {
+            .arch-step-title {
+                font-size: 21px;
+            }
+        }
+        .arch-card-sub {
+            font-size: 12px;
+            color: #4B5B76;
+            margin-top: 3px;
+            line-height: 1.4;
+        }
+
+        .arch-card-body {
+            background: #FAF7F2;
+            border: 1px solid rgba(29, 34, 56, 0.08);
+            border-radius: 18px;
+            padding: 10px;
+        }
+
+        .arch-options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+        @media (min-width: 420px) {
+            .arch-options-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .arch-team-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .arch-option {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 11px 30px 11px 11px;
+            background: #FFFFFF;
+            border: 1.5px solid rgba(29, 34, 56, 0.1);
+            border-radius: 14px;
+            text-align: left;
+            cursor: pointer;
+            transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease, transform 180ms var(--ease-out);
+        }
+        .arch-option:active {
+            transform: scale(0.985);
+        }
+        .arch-option:focus-visible {
+            outline: 2px solid #C29B53;
+            outline-offset: 2px;
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .arch-option:hover {
+                transform: translateY(-2px);
+                border-color: rgba(194, 155, 83, 0.6);
+            }
+        }
+        .arch-option.is-active {
+            background: #FFFFFF;
+            border-color: #C29B53;
+            box-shadow: 0 10px 24px -12px rgba(29, 34, 56, 0.22), 0 0 0 1px rgba(194, 155, 83, 0.28);
+        }
+
+        .arch-option-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: rgba(29, 34, 56, 0.06);
+            color: #1F2C52;
+            transition: background-color 180ms ease, color 180ms ease;
+        }
+        .arch-option.is-active .arch-option-icon {
             background: #1D2238;
-            border: 2.5px solid #C29B53;
-            box-shadow: 0 4px 10px rgba(29, 34, 56, 0.25);
+            color: #C29B53;
+        }
+
+        .arch-option-label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #1F2C52;
+            line-height: 1.25;
+        }
+        .arch-option-sub {
+            display: block;
+            font-size: 10.5px;
+            color: #4B5B76;
+            margin-top: 2px;
+            line-height: 1.3;
+        }
+
+        .arch-option-check {
+            position: absolute;
+            top: 9px;
+            right: 9px;
+            width: 17px;
+            height: 17px;
+            border-radius: 999px;
+            background: #C29B53;
+            color: #1D2238;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: scale(0.85);
+            transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+            pointer-events: none;
+        }
+        .arch-option.is-active .arch-option-check {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .arch-card-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-top: 2px;
+        }
+        .arch-card-pill {
+            font-family: 'Jost', 'Plus Jakarta Sans', sans-serif;
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #F3EDE2;
+            border: 1px solid rgba(194, 155, 83, 0.35);
+            color: #1F2C52;
+        }
+        .arch-card-hint {
+            font-size: 11px;
+            color: #4B5B76;
+            font-weight: 500;
+        }
+
+        /* Deck Stepper Bar */
+        .arch-deck-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .arch-deck-pills {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .arch-deck-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 11px;
+            border-radius: 999px;
+            background: #FAF7F2;
+            border: 1px solid rgba(29, 34, 56, 0.12);
+            font-family: 'Jost', 'Plus Jakarta Sans', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #4B5B76;
             cursor: pointer;
-            transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), background 0.15s ease;
+            transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
         }
-        .emet-range::-webkit-slider-thumb:hover {
-            transform: scale(1.18);
-            background: #1F2C52;
+        .arch-deck-pill.is-active {
+            background: #1D2238;
+            border-color: #1D2238;
+            color: #DFC080;
         }
-        .emet-range::-webkit-slider-thumb:active {
-            transform: scale(1.08);
+        .arch-deck-pill:focus-visible {
+            outline: 2px solid #C29B53;
+            outline-offset: 2px;
+        }
+        .arch-deck-pill-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(194, 155, 83, 0.45);
+        }
+        .arch-deck-pill.is-done .arch-deck-pill-dot,
+        .arch-deck-pill.is-active .arch-deck-pill-dot {
             background: #C29B53;
         }
-        .emet-range::-moz-range-thumb {
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            background: #1D2238;
-            border: 2.5px solid #C29B53;
-            box-shadow: 0 4px 10px rgba(29, 34, 56, 0.25);
+
+        .arch-deck-arrows {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .arch-deck-arrow-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 999px;
+            background: #FAF7F2;
+            border: 1px solid rgba(29, 34, 56, 0.14);
+            color: #1F2C52;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             cursor: pointer;
-            transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), background 0.15s ease;
+            transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms var(--ease-out);
         }
-        .emet-range::-moz-range-thumb:hover {
-            transform: scale(1.18);
-            background: #1F2C52;
+        .arch-deck-arrow-btn:active {
+            transform: scale(0.95);
         }
-        .emet-range::-moz-range-thumb:active {
-            transform: scale(1.08);
+        @media (hover: hover) and (pointer: fine) {
+            .arch-deck-arrow-btn:hover {
+                background: #1D2238;
+                color: #C29B53;
+                border-color: #1D2238;
+            }
+        }
+
+        /* Mobile Unified 4-Stage Bar & Auto-Reveal View */
+        .arch-mobile-bar {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+        .arch-mobile-tab {
+            font-family: 'Jost', 'Plus Jakarta Sans', sans-serif;
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            padding: 8px 4px;
+            border-radius: 12px;
+            background: #FAF7F2;
+            border: 1px solid rgba(29, 34, 56, 0.12);
+            color: #4B5B76;
+            text-align: center;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+        }
+        .arch-mobile-tab:focus-visible {
+            outline: 2px solid #C29B53;
+            outline-offset: 2px;
+        }
+        .arch-mobile-tab.is-active {
+            background: #1D2238;
+            border-color: #1D2238;
+            color: #DFC080;
+        }
+        .arch-mobile-tab--result.is-active {
             background: #C29B53;
+            border-color: #C29B53;
+            color: #1D2238;
         }
-        .emet-range::-moz-range-track {
-            background: #E8E2D9;
-            height: 7px;
-            border-radius: 9999px;
+        .arch-mobile-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            font-family: 'Jost', 'Plus Jakarta Sans', sans-serif;
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #FAF7F2;
+            cursor: pointer;
+            transition: background-color 180ms ease, border-color 180ms ease;
+        }
+        .arch-mobile-back:focus-visible {
+            outline: 2px solid #C29B53;
+            outline-offset: 2px;
+        }
+        @keyframes archMobileReveal {
+            from {
+                opacity: 0;
+                transform: translateY(12px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .arch-blueprint.is-mobile-entering {
+            animation: archMobileReveal 280ms var(--ease-out) both;
+        }
+        @media (max-width: 1023px) {
+            .arch-shell[data-mobile-view="deck"] #arch-blueprint {
+                display: none;
+            }
+            .arch-shell[data-mobile-view="result"] .arch-deck-col {
+                display: none;
+            }
+            .arch-deck-nav {
+                display: none;
+            }
+        }
+        @media (min-width: 1024px) {
+            .arch-mobile-bar,
+            .arch-mobile-back {
+                display: none;
+            }
+        }
+
+        .arch-blueprint.is-ready-pulse {
+            box-shadow: 0 24px 50px -20px rgba(19, 24, 43, 0.55), 0 0 0 3px rgba(194, 155, 83, 0.55);
+        }
+
+        .arch-quote {
+            padding: 13px 15px;
+            border-radius: 14px;
+            background: #FAF7F2;
+            border: 1px solid rgba(194, 155, 83, 0.25);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Right: Live EMET Navy Blueprint Panel */
+        .arch-blueprint {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 22px;
+            border-radius: 20px;
+            background: linear-gradient(165deg, #1F2C52 0%, #1D2238 48%, #13182B 100%);
+            color: #FAF7F2;
+            border: 1px solid rgba(194, 155, 83, 0.34);
+            box-shadow: 0 24px 50px -20px rgba(19, 24, 43, 0.55);
+        }
+        @media (min-width: 640px) {
+            .arch-blueprint {
+                padding: 26px;
+            }
+        }
+        .arch-blueprint::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(194, 155, 83, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(194, 155, 83, 0.06) 1px, transparent 1px);
+            background-size: 26px 26px;
+            pointer-events: none;
+        }
+        .arch-blueprint-glow {
+            position: absolute;
+            top: -70px;
+            right: -70px;
+            width: 210px;
+            height: 210px;
+            border-radius: 999px;
+            background: radial-gradient(circle, rgba(194, 155, 83, 0.22) 0%, rgba(194, 155, 83, 0) 70%);
+            pointer-events: none;
+            transition: opacity 220ms ease;
+        }
+        .arch-blueprint.is-manual .arch-blueprint-glow {
+            opacity: 0.35;
+        }
+
+        .arch-bp-top {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .arch-bp-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(194, 155, 83, 0.14);
+            border: 1px solid rgba(194, 155, 83, 0.35);
+            font-family: 'Jost', 'Plus Jakarta Sans', sans-serif;
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #DFC080;
+            transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+        }
+        .arch-blueprint.is-manual .arch-bp-badge {
+            background: rgba(248, 113, 113, 0.14);
+            border-color: rgba(248, 113, 113, 0.35);
+            color: #FCA5A5;
+        }
+
+        /* Hoy (manual) vs Con EMET Switch */
+        .arch-mode-switch {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            background: rgba(10, 14, 28, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 999px;
+            padding: 3px;
+            min-width: 196px;
+        }
+        .arch-mode-pill {
+            position: absolute;
+            top: 3px;
+            bottom: 3px;
+            left: 3px;
+            width: calc((100% - 6px) / 2);
+            border-radius: 999px;
+            background: #C29B53;
+            transform: translateX(100%);
+            transition: transform 220ms var(--ease-out), background-color 200ms ease;
+            pointer-events: none;
+        }
+        .arch-blueprint.is-manual .arch-mode-pill {
+            transform: translateX(0%);
+            background: rgba(248, 113, 113, 0.88);
+        }
+        .arch-mode-btn {
+            position: relative;
+            z-index: 1;
+            border: 0;
+            background: transparent;
+            padding: 5px 10px;
+            font-family: 'Jost', 'Plus Jakarta Sans', sans-serif;
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            color: rgba(250, 247, 242, 0.72);
+            cursor: pointer;
+            border-radius: 999px;
+            transition: color 180ms ease;
+            text-align: center;
+            white-space: nowrap;
+        }
+        .arch-mode-btn:focus-visible {
+            outline: 2px solid #C29B53;
+            outline-offset: 1px;
+        }
+        .arch-mode-btn.is-active {
+            color: #1D2238;
+        }
+
+        .arch-bp-head {
+            position: relative;
+            z-index: 1;
+        }
+        .arch-bp-title {
+            font-size: 19px;
+            font-weight: 800;
+            color: #FFFFFF;
+            letter-spacing: -0.01em;
+            line-height: 1.25;
+        }
+        .arch-bp-summary {
+            font-size: 12.5px;
+            color: rgba(250, 247, 242, 0.76);
+            margin-top: 4px;
+            line-height: 1.45;
+        }
+
+        /* 3-Node Live Flow Diagram */
+        .arch-flow-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            transition: opacity 180ms var(--ease-out), transform 200ms var(--ease-out);
+        }
+        .arch-flow-content.is-switching {
+            opacity: 0.35;
+            transform: translateY(4px);
+        }
+
+        .arch-node {
+            padding: 12px 14px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.045);
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            transition: border-color 200ms ease, background-color 200ms ease, box-shadow 200ms ease;
+        }
+        .arch-node--core {
+            border-color: rgba(194, 155, 83, 0.65);
+            background: rgba(194, 155, 83, 0.09);
+            box-shadow: 0 10px 26px -14px rgba(194, 155, 83, 0.45);
+        }
+        .arch-blueprint.is-manual .arch-node--core {
+            border-color: rgba(248, 113, 113, 0.48);
+            background: rgba(248, 113, 113, 0.07);
+            box-shadow: none;
+        }
+        .arch-node-kicker {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-family: 'Jost', 'Plus Jakarta Sans', sans-serif;
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: rgba(223, 192, 128, 0.9);
+            margin-bottom: 4px;
+        }
+        .arch-blueprint.is-manual .arch-node--core .arch-node-kicker {
+            color: #FCA5A5;
+        }
+        .arch-node-title {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #FFFFFF;
+            line-height: 1.3;
+        }
+        .arch-node-desc {
+            font-size: 11.5px;
+            color: rgba(250, 247, 242, 0.72);
+            margin-top: 2px;
+            line-height: 1.4;
+        }
+
+        .arch-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+        .arch-chip {
+            font-family: 'Jost', 'Plus Jakarta Sans', sans-serif;
+            font-size: 10.5px;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(29, 34, 56, 0.72);
+            border: 1px solid rgba(194, 155, 83, 0.35);
+            color: #F3E4C2;
+        }
+        .arch-blueprint.is-manual .arch-chip {
+            border-color: rgba(248, 113, 113, 0.35);
+            color: #FECACA;
+        }
+
+        .arch-connector-wrap {
+            display: flex;
+            justify-content: center;
+            height: 24px;
+        }
+        .arch-connector-track {
+            stroke: rgba(255, 255, 255, 0.16);
+            stroke-width: 1.5;
+        }
+        .arch-connector-pulse {
+            stroke: #C29B53;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-dasharray: 6 14;
+            animation: archFlowPulse 1.4s linear infinite;
+            transition: stroke 200ms ease;
+        }
+        .arch-blueprint.is-manual .arch-connector-pulse {
+            stroke: rgba(248, 113, 113, 0.7);
+            stroke-dasharray: 4 18;
+            animation-duration: 3.2s;
+        }
+        @keyframes archFlowPulse {
+            from { stroke-dashoffset: 20; }
+            to { stroke-dashoffset: 0; }
+        }
+
+        .arch-impact {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 14px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+        }
+        .arch-impact-num {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-variant-numeric: tabular-nums;
+            font-size: 28px;
+            font-weight: 800;
+            color: #FFFFFF;
+            line-height: 1;
+        }
+        .arch-impact-unit {
+            font-size: 12px;
+            font-weight: 700;
+            color: #C29B53;
+            margin-left: 4px;
+        }
+        .arch-blueprint.is-manual .arch-impact-unit {
+            color: #FCA5A5;
+        }
+
+        .arch-cta {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 15px 18px;
+            border-radius: 14px;
+            background: #C29B53;
+            color: #1D2238;
+            font-size: 13.5px;
+            font-weight: 800;
+            text-decoration: none;
+            box-shadow: 0 14px 28px -12px rgba(194, 155, 83, 0.45);
+            transition: background-color 180ms ease, transform 180ms var(--ease-out);
+        }
+        .arch-cta:active {
+            transform: scale(0.99);
+        }
+        .arch-cta:focus-visible {
+            outline: 2px solid #FAF7F2;
+            outline-offset: 2px;
+        }
+        .arch-cta-arrow {
+            transition: transform 180ms var(--ease-out);
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .arch-cta:hover {
+                background: #D1AB64;
+            }
+            .arch-cta:hover .arch-cta-arrow {
+                transform: translateX(3px);
+            }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -175,6 +1007,29 @@
                 opacity: 1 !important;
                 transform: none !important;
                 transition: none !important;
+            }
+            .arch-connector-pulse,
+            .arch-blueprint.is-mobile-entering {
+                animation: none !important;
+            }
+            .arch-option,
+            .arch-option-check,
+            .arch-deck-card,
+            .arch-card-next,
+            .arch-deck-pill,
+            .arch-deck-arrow-btn,
+            .arch-mode-pill,
+            .arch-flow-content,
+            .arch-cta,
+            .arch-cta-arrow {
+                transition-property: opacity, color, background-color, border-color !important;
+                transition-duration: 150ms !important;
+            }
+            .arch-deck-card[data-slot="1"],
+            .arch-deck-card[data-slot="2"] {
+                transform: none !important;
+                opacity: 0 !important;
+                pointer-events: none !important;
             }
         }
     </style>
@@ -809,227 +1664,345 @@
         </div>
     </section>
 
-    <!-- LIVE EXECUTIVE SIMULATOR: Calculadora de Retorno & Ahorro Operativo -->
+    <!-- MESA DE ARQUITECTURA OPERATIVA EMET -->
     <section id="simulador" class="py-28 lg:py-32">
         <div class="max-w-6xl mx-auto px-6 space-y-12">
-            
+
             <div class="text-center space-y-3 reveal">
-                <span class="text-xs font-mono font-bold tracking-wider uppercase text-goldDark">CALCULADORA DE RETORNO Y AHORRO OPERATIVO</span>
+                <span class="text-xs font-mono font-bold tracking-wider uppercase text-goldDark">MESA DE ARQUITECTURA OPERATIVA</span>
                 <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink tracking-tight">
-                    ¿Cuánto dinero y tiempo se le escapa hoy a tu negocio?
+                    ¿Qué sistema necesita hoy tu negocio?
                 </h2>
                 <p class="text-sm sm:text-base text-inkMuted max-w-2xl mx-auto leading-relaxed">
-                    Pon a prueba tus números del día a día. Descubre cuánto te cuesta seguir operando con procesos manuales y hojas de cálculo dispersas, y cuánto capital recuperarías al implementar un sistema a medida.
+                    Arma tu escenario en 3 clics y mira en vivo cómo trabajaría tu empresa con un sistema EMET hecho a tu medida.
                 </p>
             </div>
 
-            <!-- The Tactile Diagnostic Hub -->
-            <div class="bg-white rounded-3xl p-6 sm:p-10 lg:p-12 border border-line shadow-sm reveal">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-                    
-                    <!-- Left: Operational Controls (7 Cols) -->
-                    <div class="lg:col-span-7 flex flex-col justify-between space-y-6">
-                        <div class="space-y-6">
-                            <div class="border-b border-line pb-4 flex items-center justify-between">
-                                <div>
-                                    <h3 class="text-base sm:text-lg font-bold text-ink">Variables de tu Operación Actual</h3>
-                                    <p class="text-xs text-inkMuted">Ajusta los 3 controles a la realidad diaria de tu negocio:</p>
-                                </div>
-                                <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-canvasSubtle border border-line text-[11px] font-mono text-inkMuted font-medium">
-                                    <i data-lucide="sliders" class="w-3.5 h-3.5 text-goldDark"></i>
-                                    <span>Ajuste en vivo</span>
-                                </span>
-                            </div>
+            <div id="arch-shell" class="arch-shell reveal" data-mobile-view="deck">
+                <div class="arch-mobile-bar" role="tablist" aria-label="Pasos del configurador">
+                    <button type="button" class="arch-mobile-tab is-active" data-mobile-step="0" aria-selected="true">01 Rubro</button>
+                    <button type="button" class="arch-mobile-tab" data-mobile-step="1" aria-selected="false">02 Dolor</button>
+                    <button type="button" class="arch-mobile-tab" data-mobile-step="2" aria-selected="false">03 Equipo</button>
+                    <button type="button" class="arch-mobile-tab arch-mobile-tab--result" data-mobile-step="result" aria-selected="false">✦ Plano</button>
+                </div>
 
-                            <!-- Slider 1: Operational Repetitive Hours -->
-                            <div class="space-y-3 p-4 sm:p-5 rounded-2xl bg-canvas border border-line">
-                                <div class="flex items-center justify-between">
-                                    <label for="slider-whatsapp" class="text-xs sm:text-sm font-bold text-ink flex items-center gap-2">
-                                        <i data-lucide="clock" class="w-4 h-4 text-emerald-600"></i>
-                                        <span>Horas al día en atención a clientes y tareas repetitivas</span>
-                                    </label>
-                                    <span id="val-whatsapp" class="px-3 py-1 rounded-lg bg-white border border-line font-mono text-xs font-bold text-ink shrink-0">
-                                        3.0 h / día
-                                    </span>
-                                </div>
-                                <input type="range" id="slider-whatsapp" class="emet-range" min="1" max="8" step="0.5" value="3" aria-label="Horas al día en tareas manuales">
-                                <div class="flex justify-between text-[11px] text-inkMuted">
-                                    <span>1 h (Baja carga manual)</span>
-                                    <span class="hidden sm:inline text-[10px] font-mono text-inkMuted/70">Responder precios, validar pagos, cargar datos y despachos</span>
-                                    <span>8 h (Jornada entera atrapado)</span>
-                                </div>
-                            </div>
+                <div class="arch-grid">
 
-                            <!-- Slider 2: Manual Quotes -->
-                            <div class="space-y-3 p-4 sm:p-5 rounded-2xl bg-canvas border border-line">
-                                <div class="flex items-center justify-between">
-                                    <label for="slider-quotes" class="text-xs sm:text-sm font-bold text-ink flex items-center gap-2">
-                                        <i data-lucide="file-spreadsheet" class="w-4 h-4 text-goldDark"></i>
-                                        <span>Cotizaciones o presupuestos armados por semana</span>
-                                    </label>
-                                    <span id="val-quotes" class="px-3 py-1 rounded-lg bg-white border border-line font-mono text-xs font-bold text-ink shrink-0">
-                                        15 cotiz / sem
-                                    </span>
-                                </div>
-                                <input type="range" id="slider-quotes" class="emet-range" min="5" max="60" step="5" value="15" aria-label="Cotizaciones semanales">
-                                <div class="flex justify-between text-[11px] text-inkMuted">
-                                    <span>5 presupuestos</span>
-                                    <span class="hidden sm:inline text-[10px] font-mono text-inkMuted/70">~20 min por cotización en Excel o libreta</span>
-                                    <span>60 presupuestos</span>
-                                </div>
-                            </div>
+                    <!-- Left: Mo Rashidi-Inspired 3-Card Fanned Swipe Deck -->
+                    <div class="arch-deck-col">
 
-                            <!-- Slider 3: Hourly Value -->
-                            <div class="space-y-3 p-4 sm:p-5 rounded-2xl bg-canvas border border-line">
-                                <div class="flex items-center justify-between">
-                                    <label for="slider-rate" class="text-xs sm:text-sm font-bold text-ink flex items-center gap-2">
-                                        <i data-lucide="dollar-sign" class="w-4 h-4 text-gold"></i>
-                                        <span>Valor estimado de la hora (tuya o de tu equipo)</span>
-                                    </label>
-                                    <span id="val-rate" class="px-3 py-1 rounded-lg bg-white border border-line font-mono text-xs font-bold text-ink shrink-0">
-                                        $15 USD / h
-                                    </span>
-                                </div>
-                                <input type="range" id="slider-rate" class="emet-range" min="5" max="60" step="5" value="15" aria-label="Valor estimado por hora">
-                                <div class="flex justify-between text-[11px] text-inkMuted">
-                                    <span>$5 USD/h</span>
-                                    <span class="hidden sm:inline text-[10px] font-mono text-inkMuted/70">Salario operativo o valor de tu hora gerencial</span>
-                                    <span>$60 USD/h</span>
-                                </div>
+                        <div class="arch-deck-stage">
+                            <div id="arch-deck-stack" class="arch-deck-stack">
+
+                                <!-- Card 0: Step 1 - Business Type -->
+                                <article class="arch-deck-card" data-deck-card="0" data-slot="0" aria-label="Paso 1: Tu rubro">
+                                    <div class="arch-card-top">
+                                        <span class="arch-card-kicker">
+                                            <span class="arch-card-badge-icon"><i data-lucide="compass" class="w-4 h-4"></i></span>
+                                            <span class="arch-step-num">Paso 01 · Tu rubro</span>
+                                        </span>
+                                        <button type="button" class="arch-card-next" data-deck-next-btn aria-label="Pasar al paso 2">
+                                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                                        </button>
+                                    </div>
+
+                                    <div class="arch-card-heading">
+                                        <h3 class="arch-step-title">¿Qué tipo de negocio tienes?</h3>
+                                        <p class="arch-card-sub">Elige tu rubro para avanzar automáticamente al siguiente paso.</p>
+                                    </div>
+
+                                    <div class="arch-card-body">
+                                        <div class="arch-options-grid" role="radiogroup" aria-label="Tipo de negocio">
+                                            <button type="button" class="arch-option is-active" data-arch-group="business" data-arch-value="tienda" aria-pressed="true">
+                                                <span class="arch-option-icon"><i data-lucide="shopping-bag" class="w-4 h-4"></i></span>
+                                                <span>
+                                                    <span class="arch-option-label">Comercio / Tienda</span>
+                                                    <span class="arch-option-sub">Catálogo, stock y ventas</span>
+                                                </span>
+                                                <span class="arch-option-check" aria-hidden="true"><i data-lucide="check" class="w-3 h-3"></i></span>
+                                            </button>
+                                            <button type="button" class="arch-option" data-arch-group="business" data-arch-value="distribuidora" aria-pressed="false">
+                                                <span class="arch-option-icon"><i data-lucide="boxes" class="w-4 h-4"></i></span>
+                                                <span>
+                                                    <span class="arch-option-label">Distribuidora</span>
+                                                    <span class="arch-option-sub">Mayorista, rutas y despacho</span>
+                                                </span>
+                                                <span class="arch-option-check" aria-hidden="true"><i data-lucide="check" class="w-3 h-3"></i></span>
+                                            </button>
+                                            <button type="button" class="arch-option" data-arch-group="business" data-arch-value="seguros" aria-pressed="false">
+                                                <span class="arch-option-icon"><i data-lucide="shield" class="w-4 h-4"></i></span>
+                                                <span>
+                                                    <span class="arch-option-label">Correduría / Seguros</span>
+                                                    <span class="arch-option-sub">Pólizas y cobranzas</span>
+                                                </span>
+                                                <span class="arch-option-check" aria-hidden="true"><i data-lucide="check" class="w-3 h-3"></i></span>
+                                            </button>
+                                            <button type="button" class="arch-option" data-arch-group="business" data-arch-value="servicios" aria-pressed="false">
+                                                <span class="arch-option-icon"><i data-lucide="stethoscope" class="w-4 h-4"></i></span>
+                                                <span>
+                                                    <span class="arch-option-label">Servicios / Clínica</span>
+                                                    <span class="arch-option-sub">Citas y presupuestos</span>
+                                                </span>
+                                                <span class="arch-option-check" aria-hidden="true"><i data-lucide="check" class="w-3 h-3"></i></span>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="arch-card-foot">
+                                        <span id="arch-card-pill-0" class="arch-card-pill">Comercio / Tienda</span>
+                                        <span class="arch-card-hint">Elige o desliza →</span>
+                                    </div>
+                                </article>
+
+                                <!-- Card 1: Step 2 - Main Bottleneck -->
+                                <article class="arch-deck-card" data-deck-card="1" data-slot="1" aria-label="Paso 2: Cuello de botella" aria-hidden="true">
+                                    <div class="arch-card-top">
+                                        <span class="arch-card-kicker">
+                                            <span class="arch-card-badge-icon"><i data-lucide="flame" class="w-4 h-4"></i></span>
+                                            <span class="arch-step-num">Paso 02 · Cuello de botella</span>
+                                        </span>
+                                        <button type="button" class="arch-card-next" data-deck-next-btn aria-label="Pasar al paso 3">
+                                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                                        </button>
+                                    </div>
+
+                                    <div class="arch-card-heading">
+                                        <h3 class="arch-step-title">¿Dónde se te va más el día hoy?</h3>
+                                        <p class="arch-card-sub">Selecciona tu principal freno operativo para armar el motor ideal.</p>
+                                    </div>
+
+                                    <div class="arch-card-body">
+                                        <div class="arch-options-grid" role="radiogroup" aria-label="Mayor cuello de botella">
+                                            <button type="button" class="arch-option is-active" data-arch-group="bottleneck" data-arch-value="whatsapp" aria-pressed="true">
+                                                <span class="arch-option-icon"><i data-lucide="message-square" class="w-4 h-4"></i></span>
+                                                <span>
+                                                    <span class="arch-option-label">WhatsApp saturado</span>
+                                                    <span class="arch-option-sub">Mismas preguntas todo el día</span>
+                                                </span>
+                                                <span class="arch-option-check" aria-hidden="true"><i data-lucide="check" class="w-3 h-3"></i></span>
+                                            </button>
+                                            <button type="button" class="arch-option" data-arch-group="bottleneck" data-arch-value="cotizaciones" aria-pressed="false">
+                                                <span class="arch-option-icon"><i data-lucide="file-text" class="w-4 h-4"></i></span>
+                                                <span>
+                                                    <span class="arch-option-label">Cotizaciones lentas</span>
+                                                    <span class="arch-option-sub">Armar precios y PDFs a mano</span>
+                                                </span>
+                                                <span class="arch-option-check" aria-hidden="true"><i data-lucide="check" class="w-3 h-3"></i></span>
+                                            </button>
+                                            <button type="button" class="arch-option" data-arch-group="bottleneck" data-arch-value="pedidos" aria-pressed="false">
+                                                <span class="arch-option-icon"><i data-lucide="clipboard-list" class="w-4 h-4"></i></span>
+                                                <span>
+                                                    <span class="arch-option-label">Pedidos y cobros</span>
+                                                    <span class="arch-option-sub">Pagos, entregas y seguimiento</span>
+                                                </span>
+                                                <span class="arch-option-check" aria-hidden="true"><i data-lucide="check" class="w-3 h-3"></i></span>
+                                            </button>
+                                            <button type="button" class="arch-option" data-arch-group="bottleneck" data-arch-value="excel" aria-pressed="false">
+                                                <span class="arch-option-icon"><i data-lucide="table" class="w-4 h-4"></i></span>
+                                                <span>
+                                                    <span class="arch-option-label">Todo en Excel</span>
+                                                    <span class="arch-option-sub">Hojas sueltas, notas y errores</span>
+                                                </span>
+                                                <span class="arch-option-check" aria-hidden="true"><i data-lucide="check" class="w-3 h-3"></i></span>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="arch-card-foot">
+                                        <span id="arch-card-pill-1" class="arch-card-pill">WhatsApp saturado</span>
+                                        <span class="arch-card-hint">Elige o desliza →</span>
+                                    </div>
+                                </article>
+
+                                <!-- Card 2: Step 3 - Team Size -->
+                                <article class="arch-deck-card" data-deck-card="2" data-slot="2" aria-label="Paso 3: Tu equipo" aria-hidden="true">
+                                    <div class="arch-card-top">
+                                        <span class="arch-card-kicker">
+                                            <span class="arch-card-badge-icon"><i data-lucide="users" class="w-4 h-4"></i></span>
+                                            <span class="arch-step-num">Paso 03 · Tu equipo</span>
+                                        </span>
+                                        <button type="button" class="arch-card-next" data-deck-next-btn aria-label="Volver al paso 1">
+                                            <i data-lucide="rotate-cw" class="w-4 h-4"></i>
+                                        </button>
+                                    </div>
+
+                                    <div class="arch-card-heading">
+                                        <h3 class="arch-step-title">¿Quién lleva esta operación hoy?</h3>
+                                        <p class="arch-card-sub">Ajusta la escala del equipo para calibrar tus horas recuperadas.</p>
+                                    </div>
+
+                                    <div class="arch-card-body">
+                                        <div class="arch-team-list" role="radiogroup" aria-label="Tamaño del equipo">
+                                            <button type="button" class="arch-option" data-arch-group="team" data-arch-value="solo" aria-pressed="false">
+                                                <span class="arch-option-icon"><i data-lucide="user" class="w-4 h-4"></i></span>
+                                                <span>
+                                                    <span class="arch-option-label">Solo yo</span>
+                                                    <span class="arch-option-sub">Llevo ventas, chats, cobros y entregas personalmente</span>
+                                                </span>
+                                                <span class="arch-option-check" aria-hidden="true"><i data-lucide="check" class="w-3 h-3"></i></span>
+                                            </button>
+                                            <button type="button" class="arch-option is-active" data-arch-group="team" data-arch-value="pequeno" aria-pressed="true">
+                                                <span class="arch-option-icon"><i data-lucide="users" class="w-4 h-4"></i></span>
+                                                <span>
+                                                    <span class="arch-option-label">2 a 5 personas</span>
+                                                    <span class="arch-option-sub">Equipo compacto que necesita orden sin depender de ti</span>
+                                                </span>
+                                                <span class="arch-option-check" aria-hidden="true"><i data-lucide="check" class="w-3 h-3"></i></span>
+                                            </button>
+                                            <button type="button" class="arch-option" data-arch-group="team" data-arch-value="mediano" aria-pressed="false">
+                                                <span class="arch-option-icon"><i data-lucide="building-2" class="w-4 h-4"></i></span>
+                                                <span>
+                                                    <span class="arch-option-label">6 o más personas</span>
+                                                    <span class="arch-option-sub">Operación con varias áreas, vendedores o sucursales</span>
+                                                </span>
+                                                <span class="arch-option-check" aria-hidden="true"><i data-lucide="check" class="w-3 h-3"></i></span>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="arch-card-foot">
+                                        <span id="arch-card-pill-2" class="arch-card-pill">2 a 5 personas</span>
+                                        <span class="arch-card-hint">Último paso →</span>
+                                    </div>
+                                </article>
+
                             </div>
                         </div>
 
-                        <!-- Editorial Reflection: El Verdadero Valor del Tiempo -->
-                        <div class="p-6 sm:p-7 rounded-2xl bg-gradient-to-br from-canvasSubtle/90 via-canvas to-canvasSubtle/60 border border-gold/25 shadow-sm relative overflow-hidden space-y-4">
-                            <!-- Subtle Ambient Gold Line on Top -->
-                            <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-gold/40 to-transparent"></div>
-
-                            <div class="flex items-center justify-between">
-                                <span class="text-[10px] font-mono uppercase tracking-widest text-goldDark font-bold flex items-center gap-1.5">
-                                    <i data-lucide="heart" class="w-3.5 h-3.5 text-gold"></i>
-                                    <span>LO QUE DE VERDAD IMPORTA</span>
-                                </span>
-                                <span class="text-xs font-serif italic text-goldDark">Tu vida real</span>
+                        <!-- Deck Navigation Bar -->
+                        <div class="arch-deck-nav">
+                            <div class="arch-deck-pills" role="tablist" aria-label="Pasos del configurador">
+                                <button type="button" class="arch-deck-pill is-active is-done" data-deck-jump="0" aria-selected="true">
+                                    <span class="arch-deck-pill-dot" aria-hidden="true"></span>
+                                    <span>01 · Rubro</span>
+                                </button>
+                                <button type="button" class="arch-deck-pill" data-deck-jump="1" aria-selected="false">
+                                    <span class="arch-deck-pill-dot" aria-hidden="true"></span>
+                                    <span>02 · Dolor</span>
+                                </button>
+                                <button type="button" class="arch-deck-pill" data-deck-jump="2" aria-selected="false">
+                                    <span class="arch-deck-pill-dot" aria-hidden="true"></span>
+                                    <span>03 · Equipo</span>
+                                </button>
                             </div>
+                            <div class="arch-deck-arrows">
+                                <button type="button" id="arch-deck-prev" class="arch-deck-arrow-btn" aria-label="Tarjeta anterior">
+                                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                                </button>
+                                <button type="button" id="arch-deck-next" class="arch-deck-arrow-btn" aria-label="Siguiente tarjeta">
+                                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
 
-                            <blockquote class="text-xl sm:text-2xl font-serif italic text-ink leading-snug">
-                                “No creaste un negocio para perder tu vida en él, sino para tener la libertad de vivirla.”
-                            </blockquote>
-
-                            <p class="text-xs sm:text-sm text-inkMuted leading-relaxed">
-                                Tu tiempo no le pertenece a la rutina mecánica. Le pertenece a ver crecer a tus hijos, compartir con quienes amas, retomar las pasiones que dejaste en pausa y volver a conectar con tu propia esencia. Un sistema no existe para producir más, sino para devolverte a tu vida.
+                        <!-- Quiet Human Anchor -->
+                        <div class="arch-quote">
+                            <span class="w-2 h-2 rounded-full bg-gold shrink-0"></span>
+                            <p class="text-sm sm:text-base font-serif italic text-ink leading-snug">
+                                “Un sistema no existe para producir más, sino para devolverte a tu vida.”
                             </p>
-
-                            <div class="pt-2 flex items-center gap-3 border-t border-lineStrong/30 text-xs text-ink font-medium">
-                                <span class="w-2 h-2 rounded-full bg-gold shrink-0"></span>
-                                <span>Recupera tu tiempo. Lo que eres está fuera de la pantalla.</span>
-                            </div>
                         </div>
 
-                        <!-- Micro Trust Banner -->
-                        <div class="p-4 rounded-2xl bg-canvasSubtle/60 border border-line flex items-start gap-3 text-xs text-inkMuted">
-                            <i data-lucide="shield-check" class="w-4 h-4 text-goldDark shrink-0 mt-0.5"></i>
-                            <span>
-                                <strong>Cálculo honesto y calibrado:</strong> Considera 22 días hábiles al mes y un promedio de 20 minutos de fricción por cotización manual armada desde cero.
-                            </span>
-                        </div>
                     </div>
 
-                    <!-- Right: Executive Diagnosis Card (5 Cols) -->
-                    <div class="lg:col-span-5 bg-gradient-to-b from-[#141B28] via-[#101622] to-[#0A0E17] text-canvas rounded-3xl p-6 sm:p-8 border border-gold/30 shadow-2xl flex flex-col justify-between relative overflow-hidden space-y-6">
-                        <!-- Ambient Radial Glow -->
-                        <div class="absolute -top-20 -right-20 w-44 h-44 bg-gold/15 rounded-full blur-3xl pointer-events-none"></div>
+                    <!-- Right: Live EMET Navy Blueprint Panel -->
+                    <div id="arch-blueprint" class="arch-blueprint">
+                        <div class="arch-blueprint-glow" aria-hidden="true"></div>
 
-                        <!-- Top Header -->
-                        <div class="flex items-center justify-between border-b border-white/10 pb-4 relative z-10">
-                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-500/15 border border-red-500/30 text-[10px] font-mono font-bold tracking-wider uppercase text-red-300">
-                                <span class="w-1.5 h-1.5 rounded-full bg-red-400"></span>
-                                <span>DIAGNÓSTICO DE FUGA OPERATIVA</span>
-                            </span>
-                            <span class="inline-flex items-center gap-1.5 text-[11px] font-mono text-gray-400">
-                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                                <span>En vivo</span>
-                            </span>
-                        </div>
+                        <!-- Top Bar: Badge + Mobile Back + Hoy/Con EMET Switch -->
+                        <div class="arch-bp-top">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <button type="button" id="arch-mobile-back" class="arch-mobile-back" aria-label="Volver a editar pasos">← Editar</button>
+                                <span id="arch-bp-badge" class="arch-bp-badge">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+                                    <span id="arch-bp-badge-text">PLANO EN VIVO · CON EMET</span>
+                                </span>
+                            </div>
 
-                        <!-- Anti-Confusion Warning Callout -->
-                        <div class="p-3.5 rounded-xl bg-gold/10 border border-gold/30 flex items-start gap-3 text-xs text-amber-200/90 leading-relaxed relative z-10">
-                            <i data-lucide="info" class="w-4 h-4 text-gold shrink-0 mt-0.5"></i>
-                            <div>
-                                <span class="text-gold font-bold block mb-0.5 text-[10px] uppercase tracking-wider font-mono">Aclaratoria Importante</span>
-                                Este cálculo <strong class="text-white underline">NO es la tarifa de EMET</strong>. Es el dinero y tiempo que tu empresa <u>ya está perdiendo hoy</u> por no tener procesos automatizados.
+                            <div class="arch-mode-switch" role="radiogroup" aria-label="Comparativa de operación">
+                                <span class="arch-mode-pill" aria-hidden="true"></span>
+                                <button type="button" class="arch-mode-btn" data-arch-mode="manual" aria-pressed="false">Hoy (manual)</button>
+                                <button type="button" class="arch-mode-btn is-active" data-arch-mode="emet" aria-pressed="true">Con EMET</button>
                             </div>
                         </div>
 
-                        <!-- Main Metrics Group -->
-                        <div class="space-y-5 relative z-10">
-                            <!-- Metric 1: Hours Lost (Primary Human Metric) -->
-                            <div class="space-y-1">
-                                <span class="text-xs font-medium text-gray-400">Tiempo mensual absorbido en tareas mecánicas:</span>
-                                <div class="flex items-baseline gap-2">
-                                    <span id="res-hours" class="text-4xl sm:text-5xl font-extrabold font-mono tracking-tight text-white">88</span>
-                                    <span class="text-base sm:text-lg font-bold text-gold">horas / mes</span>
+                        <!-- Architecture Title & Summary -->
+                        <div class="arch-bp-head">
+                            <h3 id="arch-bp-title" class="arch-bp-title">Catálogo Interactivo + Bot WhatsApp IA</h3>
+                            <p id="arch-bp-summary" class="arch-bp-summary">Tu cliente consulta precios al día, elige variantes y envía su pedido organizado sin esperar respuesta manual.</p>
+                        </div>
+
+                        <!-- 3-Node Live Flow Diagram -->
+                        <div id="arch-flow-content" class="arch-flow-content">
+                            <!-- Node 1: Input -->
+                            <div class="arch-node">
+                                <div class="arch-node-kicker">
+                                    <span id="arch-entry-kicker">01 · ENTRADA DEL CLIENTE</span>
                                 </div>
-                                <div class="text-xs text-gray-300 font-mono flex items-center gap-1.5 pt-0.5">
-                                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-gold"></i>
-                                    <span>Equivale a <strong id="res-days" class="text-white font-bold">11.0</strong> jornadas laborales enteras perdidas al mes</span>
+                                <div id="arch-entry-title" class="arch-node-title">Consulta por WhatsApp o enlace de catálogo</div>
+                                <div id="arch-entry-desc" class="arch-node-desc">Pregunta disponibilidad, precios en USD/Bs. o envía su lista de compra.</div>
+                            </div>
+
+                            <!-- Animated Connector 1 -->
+                            <div class="arch-connector-wrap" aria-hidden="true">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <line x1="12" y1="0" x2="12" y2="24" class="arch-connector-track"></line>
+                                    <line x1="12" y1="0" x2="12" y2="24" class="arch-connector-pulse"></line>
+                                </svg>
+                            </div>
+
+                            <!-- Node 2: Core System / Manual Friction -->
+                            <div class="arch-node arch-node--core">
+                                <div class="arch-node-kicker">
+                                    <span id="arch-core-kicker">02 · MOTOR EMET A MEDIDA</span>
+                                    <span id="arch-core-tag">Pago único</span>
+                                </div>
+                                <div id="arch-core-title" class="arch-node-title">Bot IA + Catálogo sincronizado USD/VES</div>
+                                <div id="arch-core-chips" class="arch-chips">
+                                    <span class="arch-chip">Respuestas en segundos</span>
+                                    <span class="arch-chip">Tasa BCV en vivo</span>
                                 </div>
                             </div>
 
-                            <!-- Metric 2: Financial Fuga vs Potential Savings (Split Comparison) -->
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                                <!-- Card A: Fuga Actual -->
-                                <div class="p-3.5 rounded-xl bg-white/[0.04] border border-red-500/20 space-y-1">
-                                    <span class="text-[10px] font-mono uppercase tracking-wider text-red-400 font-bold flex items-center gap-1.5">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-red-400"></span> Fuga en sueldos:
-                                    </span>
-                                    <div class="text-2xl font-extrabold font-mono text-white" id="res-money">$1,320 <span class="text-xs text-gray-400 font-sans font-normal">USD/mes</span></div>
-                                    <div class="text-[10px] text-gray-400 font-mono" id="res-money-year">≈ $15,840 USD al año</div>
-                                </div>
-
-                                <!-- Card B: Potencial de Ahorro -->
-                                <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 space-y-1">
-                                    <span class="text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold flex items-center gap-1.5">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Ahorro con EMET:
-                                    </span>
-                                    <div class="text-2xl font-extrabold font-mono text-emerald-400" id="res-savings">~$924 <span class="text-xs text-emerald-300 font-sans font-normal">USD/mes</span></div>
-                                    <div class="text-[10px] text-emerald-300/80 font-mono">Recuperas hasta el 70%</div>
-                                </div>
+                            <!-- Animated Connector 2 -->
+                            <div class="arch-connector-wrap" aria-hidden="true">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <line x1="12" y1="0" x2="12" y2="24" class="arch-connector-track"></line>
+                                    <line x1="12" y1="0" x2="12" y2="24" class="arch-connector-pulse"></line>
+                                </svg>
                             </div>
 
-                            <!-- EMET Model Transparency Pill -->
-                            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-                                <div class="flex items-center gap-2 text-gray-300">
-                                    <i data-lucide="shield-check" class="w-4 h-4 text-gold shrink-0"></i>
-                                    <span><strong>Transparencia EMET:</strong> Webs y CRMs a pago único. Bots de WhatsApp: <u>$30–$50/mes</u> tras instalar.</span>
+                            <!-- Node 3: Outcome -->
+                            <div class="arch-node">
+                                <div class="arch-node-kicker">
+                                    <span id="arch-result-kicker">03 · RESULTADO EN TU DÍA</span>
+                                    <span id="arch-result-badge">Ordenado</span>
                                 </div>
-                                <span class="text-[10px] font-mono text-gold border border-gold/30 px-2 py-0.5 rounded-full bg-gold/5 shrink-0 self-start sm:self-auto">Cero letras chiquitas</span>
-                            </div>
-
-                            <!-- Diagnostic Insight -->
-                            <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-1.5">
-                                <div class="text-[11px] font-mono uppercase tracking-wider text-gold font-bold flex items-center gap-1.5">
-                                    <i data-lucide="zap" class="w-3.5 h-3.5"></i>
-                                    <span>Veredicto Operativo:</span>
-                                </div>
-                                <p id="res-diagnosis" class="text-xs text-gray-200 leading-relaxed font-sans">
-                                    Tu mayor fuga está en la atención repetitiva y el procesamiento manual de pedidos. Un Sistema Operativo a Medida de EMET automatizará la toma de requerimientos, validación y flujos de trabajo, liberando más del 70% de este tiempo.
-                                </p>
+                                <div id="arch-result-title" class="arch-node-title">Pedido listo para cobrar y despachar</div>
+                                <div id="arch-result-desc" class="arch-node-desc">Sin responder 40 veces lo mismo ni sacar cuentas manuales.</div>
                             </div>
                         </div>
 
-                        <!-- CTA Button & Footnote -->
-                        <div class="space-y-2.5 pt-2 relative z-10">
-                            <a id="btn-calc-whatsapp" 
-                               href="#" 
-                               target="_blank" rel="noopener noreferrer" 
-                               class="w-full py-4 px-5 rounded-xl bg-gold hover:bg-goldDark text-ink font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all duration-200 shadow-xl hover:shadow-gold/20 active:scale-[0.99] text-center group">
+                        <!-- Impact Metric + Smart WhatsApp CTA -->
+                        <div class="space-y-3 relative z-10">
+                            <div class="arch-impact">
+                                <div>
+                                    <div id="arch-impact-label" class="text-[11px] font-mono uppercase tracking-wider text-gray-300">Tiempo libre recuperado:</div>
+                                    <div id="arch-days-equiv" class="text-xs text-gray-300 mt-0.5">≈ 1.8 jornadas laborales libres a la semana</div>
+                                </div>
+                                <div class="text-right shrink-0">
+                                    <span id="arch-hours-num" class="arch-impact-num">14</span><span id="arch-hours-unit" class="arch-impact-unit">h / sem</span>
+                                </div>
+                            </div>
+
+                            <a id="arch-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="arch-cta">
                                 <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i>
-                                <span>Recuperar estas horas con EMET</span>
-                                <i data-lucide="arrow-right" class="w-4 h-4 shrink-0 group-hover:translate-x-1 transition-transform"></i>
+                                <span>Construir esta arquitectura con Joaquín</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 shrink-0 arch-cta-arrow"></i>
                             </a>
-                            <p class="text-[10px] text-center text-gray-400 font-mono">
-                                Conversación de 15 minutos con Joaquín Sumalla • Cero compromiso · Estimación ilustrativa referencial
+
+                            <p class="text-[10px] text-center text-gray-300/80 font-mono">
+                                Reunión de 15 min · Tu diagnóstico se envía pre-cargado por WhatsApp
                             </p>
                         </div>
                     </div>
@@ -1602,11 +2575,11 @@
                 </div>
                 <div class="space-y-1.5">
                     <h4 class="font-bold text-ink text-sm">2. Política de Privacidad y Cero Rastreo</h4>
-                    <p>Esta página informativa <strong>no utiliza cookies de rastreo publicitario</strong> ni recopila o almacena datos personales en servidores propios. El Simulador de Fugas Operativas procesa sus cálculos 100% en el navegador local de su dispositivo. Si decide contactarnos voluntariamente por WhatsApp, la comunicación se rige por las políticas de privacidad de WhatsApp LLC / Meta Platforms y se emplea exclusivamente para atender su consulta comercial.</p>
+                    <p>Esta página informativa <strong>no utiliza cookies de rastreo publicitario</strong> ni recopila o almacena datos personales en servidores propios. El Configurador de Arquitectura Operativa funciona 100% en el navegador local de su dispositivo. Si decide contactarnos voluntariamente por WhatsApp, la comunicación se rige por las políticas de privacidad de WhatsApp LLC / Meta Platforms y se emplea exclusivamente para atender su consulta comercial.</p>
                 </div>
                 <div class="space-y-1.5">
-                    <h4 class="font-bold text-ink text-sm">3. Descargo de Responsabilidad (Simulador y Casos)</h4>
-                    <p>Los cálculos del Simulador de Fugas y los ahorros porcentuales u horarios mostrados son <strong>estimaciones ilustrativas y referenciales</strong> basadas en los valores introducidos por el visitante; no constituyen garantía contractual de resultados financieros. Cada proyecto se rige por el alcance técnico, presupuesto y condiciones acordadas en su propuesta formal individual.</p>
+                    <h4 class="font-bold text-ink text-sm">3. Descargo de Responsabilidad (Configurador y Casos)</h4>
+                    <p>Las estimaciones horarias y configuraciones sugeridas en la Mesa de Arquitectura Operativa son <strong>ilustrativas y referenciales</strong> basadas en las opciones seleccionadas por el visitante; no constituyen garantía contractual. Cada proyecto se rige por el alcance técnico, presupuesto y condiciones acordadas en su propuesta formal individual.</p>
                 </div>
                 <div class="space-y-1.5">
                     <h4 class="font-bold text-ink text-sm">4. Propiedad Intelectual y Marcas de Terceros</h4>
@@ -1640,94 +2613,847 @@
         lucide.createIcons();
 
         // ==========================================
-        // EMET OPERATIONAL WASTE CALCULATOR ENGINE
+        // EMET LIVE ARCHITECTURE CONFIGURATOR ENGINE
         // ==========================================
-        function updateSliderFill(slider) {
-            if (!slider) return;
-            const min = parseFloat(slider.min) || 0;
-            const max = parseFloat(slider.max) || 100;
-            const val = parseFloat(slider.value) || 0;
-            const percentage = ((val - min) / (max - min)) * 100;
-            slider.style.background = `linear-gradient(to right, #C29B53 0%, #C29B53 ${percentage}%, #E8E2D9 ${percentage}%, #E8E2D9 100%)`;
-        }
+        const archState = {
+            business: 'tienda',
+            bottleneck: 'whatsapp',
+            team: 'pequeno',
+            mode: 'emet'
+        };
 
-        function calculateWaste() {
-            const sliderWA = document.getElementById('slider-whatsapp');
-            const sliderQ = document.getElementById('slider-quotes');
-            const sliderR = document.getElementById('slider-rate');
+        const TEAM_META = {
+            solo: { label: 'Solo yo', mult: 1.0 },
+            pequeno: { label: 'Equipo de 2 a 5 personas', mult: 1.6 },
+            mediano: { label: 'Equipo de 6+ personas', mult: 2.3 }
+        };
 
-            if (!sliderWA || !sliderQ || !sliderR) return;
+        const BUSINESS_LABELS = {
+            tienda: 'Comercio / Tienda',
+            distribuidora: 'Distribuidora',
+            seguros: 'Correduría / Seguros',
+            servicios: 'Servicios / Clínica'
+        };
 
-            updateSliderFill(sliderWA);
-            updateSliderFill(sliderQ);
-            updateSliderFill(sliderR);
+        const BOTTLENECK_LABELS = {
+            whatsapp: 'WhatsApp saturado',
+            cotizaciones: 'Cotizaciones lentas',
+            pedidos: 'Pedidos y cobros regados',
+            excel: 'Todo en Excel o libretas'
+        };
 
-            const hoursWADay = parseFloat(sliderWA.value) || 0;
-            const quotesWeek = parseInt(sliderQ.value, 10) || 0;
-            const hourlyRate = parseInt(sliderR.value, 10) || 0;
+        const ARCH_BLUEPRINTS = {
+            'tienda:whatsapp': {
+                systemName: 'Catálogo Interactivo + Bot WhatsApp IA',
+                badge: 'SISTEMA + BOT IA',
+                summary: 'Tu cliente consulta precios al día, elige variantes y envía su pedido organizado sin esperar respuesta manual.',
+                entryTitle: 'Consulta por WhatsApp o enlace de catálogo',
+                entryDesc: 'Pregunta disponibilidad, tallas o precios en USD/Bs. desde Instagram o WhatsApp.',
+                coreEmetTitle: 'Bot IA + Catálogo sincronizado USD/VES',
+                coreEmetChips: ['Respuestas en segundos', 'Tasa BCV en vivo'],
+                coreManualTitle: 'Chats repetitivos respondidos uno a uno',
+                coreManualChips: ['18+ mensajes sin leer', 'Precios copiados a mano'],
+                resultEmetTitle: 'Pedido listo para cobrar y despachar',
+                resultEmetDesc: 'Recibes la orden cerrada con método de pago y stock descontado.',
+                resultEmetBadge: 'Ordenado',
+                resultManualTitle: 'Clientes enfriados por demora al responder',
+                resultManualDesc: 'Ventas perdidas fuera de horario y agotamiento diario en el teléfono.',
+                resultManualBadge: 'Fricción',
+                baseHours: 9
+            },
+            'tienda:cotizaciones': {
+                systemName: 'Catálogo Cotizador + Panel Móvil de Precios',
+                badge: 'PAGO ÚNICO · A MEDIDA',
+                summary: 'Cambias márgenes o precios en 10 segundos desde el celular y el cliente genera su presupuesto listo al instante.',
+                entryTitle: 'Solicitud de presupuesto o combo de productos',
+                entryDesc: 'Cliente pide lista de precios por cantidad o detalle de entrega.',
+                coreEmetTitle: 'Cotizador web con variantes y tasa automática',
+                coreEmetChips: ['PDF en 30 seg', 'Precios sincronizados'],
+                coreManualTitle: 'Armado de listas en notas o Excel desactualizado',
+                coreManualChips: ['25 min por cotización', 'Riesgo de precio viejo'],
+                resultEmetTitle: 'Presupuesto formal enviado y listo para aprobar',
+                resultEmetDesc: 'Imagen ejecutiva y cálculo exacto en USD y Bolívares sin errores.',
+                resultEmetBadge: 'Sin errores',
+                resultManualTitle: 'Cotizaciones demoradas hasta el día siguiente',
+                resultManualDesc: 'El comprador termina resolviendo con quien le cotizó primero.',
+                resultManualBadge: 'Lento',
+                baseHours: 8
+            },
+            'tienda:pedidos': {
+                systemName: 'Panel de Pedidos, Pagos y Despachos',
+                badge: 'PAGO ÚNICO · A MEDIDA',
+                summary: 'Centraliza comprobantes de Pago Móvil/Zelle, estatus de entrega e inventario real en una sola pantalla.',
+                entryTitle: 'Comprobante de pago y orden de compra',
+                entryDesc: 'El cliente reporta su transferencia o Pago Móvil y confirma dirección.',
+                coreEmetTitle: 'Flujo de pedidos: Por validar → Aprobado → Enviado',
+                coreEmetChips: ['Conciliación rápida', 'Stock en vivo'],
+                coreManualTitle: 'Capturas de pago perdidas entre chats',
+                coreManualChips: ['Doble verificación manual', 'Despachos cruzados'],
+                resultEmetTitle: 'Caja cuadrada y entregas sin olvidos',
+                resultEmetDesc: 'Sabes exactamente qué está pago, qué sale hoy y qué falta por cobrar.',
+                resultEmetBadge: 'En control',
+                resultManualTitle: 'Cierres de caja tardíos y reclamos evitables',
+                resultManualDesc: 'Horas revisando estados de cuenta contra conversaciones viejas.',
+                resultManualBadge: 'Desorden',
+                baseHours: 10
+            },
+            'tienda:excel': {
+                systemName: 'Sistema Comercial Todo-en-Uno (Web + Panel)',
+                badge: 'PAGO ÚNICO · $0 MENSUAL',
+                summary: 'Unifica inventario, ventas, clientes y ganancias diarias en una app propia accesible desde tu celular.',
+                entryTitle: 'Movimientos diarios de tienda e inventario',
+                entryDesc: 'Entradas de mercancía, ventas en caja, pedidos online y cambios de tasa.',
+                coreEmetTitle: 'Base de datos central con panel gerencial móvil',
+                coreEmetChips: ['Inventario real', 'Márgenes y liquidez'],
+                coreManualTitle: 'Tres archivos de Excel y libretas paralelas',
+                coreManualChips: ['Datos duplicados', 'Cero visibilidad real'],
+                resultEmetTitle: 'Negocio legible en 10 segundos desde cualquier lugar',
+                resultEmetDesc: 'Consultas utilidad neta, stock crítico y ventas sin depender de nadie.',
+                resultEmetBadge: 'Claridad',
+                resultManualTitle: 'Decisiones a ciegas al cierre de cada semana',
+                resultManualDesc: 'Te enteras tarde cuando un producto se agotó o bajó el margen.',
+                resultManualBadge: 'Ceguera',
+                baseHours: 11
+            },
+            'distribuidora:whatsapp': {
+                systemName: 'Bot de Pedidos B2B + Catálogo Mayorista',
+                badge: 'SISTEMA + BOT IA',
+                summary: 'Tus comercios clientes hacen reposiciones rápidas por WhatsApp con precios por volumen y validación inmediata.',
+                entryTitle: 'Comercio o vendedor solicita reposición mayorista',
+                entryDesc: 'Pide bultos, disponibilidad por almacén y condiciones de despacho.',
+                coreEmetTitle: 'Bot B2B conectado a listas mayoristas y stock',
+                coreEmetChips: ['Pedidos 24/7', 'Escalas por volumen'],
+                coreManualTitle: 'Vendedores atascados transcribiendo audios',
+                coreManualChips: ['Errores en códigos/cajas', 'Cuello de botella diario'],
+                resultEmetTitle: 'Orden mayorista lista para picking y facturación',
+                resultEmetDesc: 'Menos llamadas repetitivas y pedidos cargados sin errores de dedo.',
+                resultEmetBadge: 'Automatizado',
+                resultManualTitle: 'Pedidos tarde para la ruta del día',
+                resultManualDesc: 'Camiones demorados esperando que alguien pase los chats al sistema.',
+                resultManualBadge: 'Retraso',
+                baseHours: 11
+            },
+            'distribuidora:cotizaciones': {
+                systemName: 'Cotizador Mayorista 30s Multimoneda',
+                badge: 'PAGO ÚNICO · A MEDIDA',
+                summary: 'Genera presupuestos formales en PDF con escalas de descuento, anticipos y tasa BCV en segundos.',
+                entryTitle: 'Solicitud de cotización de varios ítems y bultos',
+                entryDesc: 'Cliente corporativo pide proforma formal para aprobar compra.',
+                coreEmetTitle: 'Generador instantáneo de proformas PDF con márgenes',
+                coreEmetChips: ['PDF en 30 seg', 'Anticipos y BCV'],
+                coreManualTitle: 'Calculadoras + plantillas de Excel armadas a mano',
+                coreManualChips: ['20–30 min por proforma', 'Fórmulas rotas'],
+                resultEmetTitle: 'Propuesta formal en manos del comprador al instante',
+                resultEmetDesc: 'Aceleras cierres mayoristas con presentación impecable.',
+                resultEmetBadge: 'Velocidad',
+                resultManualTitle: 'Demoras que frenan cierres de compras grandes',
+                resultManualDesc: 'El equipo comercial pasa más tiempo editando tablas que vendiendo.',
+                resultManualBadge: 'Freno',
+                baseHours: 10
+            },
+            'distribuidora:pedidos': {
+                systemName: 'Control Operativo Multialmacén y Cobranzas',
+                badge: 'PAGO ÚNICO · $0 MENSUAL',
+                summary: 'Trazabilidad completa desde que se aparta la mercancía hasta que se despacha y concilia el pago.',
+                entryTitle: 'Orden aprobada para despacho y cobranza',
+                entryDesc: 'Control de rutas, entregas parciales, abonos y saldos pendientes.',
+                coreEmetTitle: 'Tablero de trazabilidad: Apartado → Despacho → Cobro',
+                coreEmetChips: ['Multialmacén', 'Cuentas por cobrar'],
+                coreManualTitle: 'Notas de entrega en papel y abonos en chats',
+                coreManualChips: ['Facturas vencidas sin alerta', 'Mercancía embolatada'],
+                resultEmetTitle: 'Cero fugas en despachos ni cuentas por cobrar',
+                resultEmetDesc: 'Sabes al minuto quién debe, qué salió y qué almacén repone.',
+                resultEmetBadge: 'Trazable',
+                resultManualTitle: 'Dinero atrapado en la calle por falta de seguimiento',
+                resultManualDesc: 'Descubres diferencias de inventario semanas después.',
+                resultManualBadge: 'Fugas',
+                baseHours: 12
+            },
+            'distribuidora:excel': {
+                systemName: 'ERP Ligero a Medida para Distribuidora',
+                badge: 'PAGO ÚNICO · A MEDIDA',
+                summary: 'Reemplaza hojas sueltas con un núcleo propio de inventario, vendedores, comisiones y cierres.',
+                entryTitle: 'Operación diaria de compras, ventas y rutas',
+                entryDesc: 'Movimientos de varios depósitos, vendedores y listas de clientes.',
+                coreEmetTitle: 'Sistema central propio sin licencias por usuario',
+                coreEmetChips: ['Roles por vendedor', 'Reportes en vivo'],
+                coreManualTitle: 'Múltiples Excel pesados que nadie puede abrir a la vez',
+                coreManualChips: ['Versiones "final_v4"', 'Consolidación manual'],
+                resultEmetTitle: 'Control total en tiempo real para dirección y almacén',
+                resultEmetDesc: 'Tu equipo trabaja en una sola fuente de verdad sin cuotas mensuales.',
+                resultEmetBadge: 'Unificado',
+                resultManualTitle: 'Horas semanales perdidas cruzando planillas',
+                resultManualDesc: 'Dependencia total de una persona para entender los números.',
+                resultManualBadge: 'Caos',
+                baseHours: 13
+            },
+            'seguros:whatsapp': {
+                systemName: 'Bot de Atención + Portal de Trámites para Asegurados',
+                badge: 'SISTEMA + BOT IA',
+                summary: 'Responde dudas de cobertura, recibe documentos de siniestros y canaliza renovaciones automáticamente.',
+                entryTitle: 'Asegurado escribe por reembolso, carta aval o renovación',
+                entryDesc: 'Pregunta estatus de trámite o solicita su cuadro póliza por WhatsApp.',
+                coreEmetTitle: 'Asistente IA + Portal privado de asegurados',
+                coreEmetChips: ['Triaje de siniestros', 'Expediente a mano'],
+                coreManualTitle: 'Búsqueda manual de PDFs en carpetas de correo',
+                coreManualChips: ['Interrupciones constantes', 'Respuestas tardías'],
+                resultEmetTitle: 'Cliente atendido con calma y caso registrado',
+                resultEmetDesc: 'Los trámites entran ordenados por asegurado sin saturar tu teléfono.',
+                resultEmetBadge: 'Serenidad',
+                resultManualTitle: 'Asesores apagando fuegos todo el día',
+                resultManualDesc: 'Pérdida de tiempo valioso buscando anexos entre cientos de correos.',
+                resultManualBadge: 'Saturado',
+                baseHours: 10
+            },
+            'seguros:cotizaciones': {
+                systemName: 'Extractor de Carátulas IA + Comparador de Pólizas',
+                badge: 'PAGO ÚNICO · SUITE SEGUROS',
+                summary: 'Lee carátulas PDF con IA en segundos y arma cuadros comparativos ejecutivos listos para cerrar.',
+                entryTitle: 'Prospecto o renovación pide comparar aseguradoras',
+                entryDesc: 'Recibes cotizaciones PDF distintas de varias compañías de seguros.',
+                coreEmetTitle: 'Lectura IA de carátulas (4s) + Comparador visual',
+                coreEmetChips: ['VE SUDEASEG / USA', 'PDF ejecutivo'],
+                coreManualTitle: 'Transcribir coberturas y deducibles a mano en Excel',
+                coreManualChips: ['45 min por comparativa', 'Cansancio visual'],
+                resultEmetTitle: 'Comparativa clara entregada en minutos al cliente',
+                resultEmetDesc: 'Proyectas nivel institucional y cierras pólizas mucho más rápido.',
+                resultEmetBadge: 'Impecable',
+                resultManualTitle: 'Demoras de días en enviar opciones al prospecto',
+                resultManualDesc: 'Cuello de botella cada vez que llegan múltiples solicitudes juntas.',
+                resultManualBadge: 'Lento',
+                baseHours: 12
+            },
+            'seguros:pedidos': {
+                systemName: 'Suite de Cobranzas, Renovaciones y Comisiones',
+                badge: 'PAGO ÚNICO · $0 POR USUARIO',
+                summary: 'Alertas tempranas de vencimiento, conciliación con aseguradoras y cálculo automático de comisiones.',
+                entryTitle: 'Cuotas por vencer, pagos y estados de cuenta',
+                entryDesc: 'Pólizas anuales, fraccionadas y liquidaciones de varias aseguradoras.',
+                coreEmetTitle: 'Motor de renovaciones + Conciliación BCV/USD',
+                coreEmetChips: ['Alertas de cobro', 'Nómina de asesores'],
+                coreManualTitle: 'Vencimientos revisados en calendario o Excel manual',
+                coreManualChips: ['Pólizas caídas sin aviso', 'Cálculo lento de comisiones'],
+                resultEmetTitle: 'Cero fugas de cartera ni comisiones sin conciliar',
+                resultEmetDesc: 'Renovaciones al día y claridad total por sucursal y asesor.',
+                resultEmetBadge: 'Blindado',
+                resultManualTitle: 'Riesgo constante de perder primas por descuido',
+                resultManualDesc: 'Días enteros cada mes cuadrando liquidaciones manualmente.',
+                resultManualBadge: 'Riesgo',
+                baseHours: 13
+            },
+            'seguros:excel': {
+                systemName: 'CRM Integral para Correduría de Seguros',
+                badge: 'PAGO ÚNICO · SUITE PROBADA',
+                summary: 'Expedientes maestros PDF, historial de siniestros, portal para asesores y cartera dual en un solo lugar.',
+                entryTitle: 'Cartera de pólizas, asegurados y asesores',
+                entryDesc: 'Información dispersa entre correos, Drive, Excel y portales externos.',
+                coreEmetTitle: 'CRM especializado para corredurías (VE / USA)',
+                coreEmetChips: ['Expediente maestro', 'Multi-sucursal'],
+                coreManualTitle: 'Carpetas sueltas y hojas de cálculo desconectadas',
+                coreManualChips: ['Sin historial unificado', 'Dependencia operativa'],
+                resultEmetTitle: 'Correduría ordenada, escalable y auditable',
+                resultEmetDesc: 'Cada asesor ve lo suyo y la dirección controla toda la cartera.',
+                resultEmetBadge: 'Institucional',
+                resultManualTitle: 'Crecimiento frenado por desorden administrativo',
+                resultManualDesc: 'Más clientes significa más caos en lugar de mayor rentabilidad.',
+                resultManualBadge: 'Tope',
+                baseHours: 13
+            },
+            'servicios:whatsapp': {
+                systemName: 'Asistente de Citas + Pre-Calificación WhatsApp IA',
+                badge: 'SISTEMA + BOT IA',
+                summary: 'Atiende consultas, agenda horarios disponibles y recopila datos clave antes de la cita sin interrumpirte.',
+                entryTitle: 'Paciente o cliente escribe para pedir información o cita',
+                entryDesc: 'Consulta tarifas, ubicación, requisitos o disponibilidad de agenda.',
+                coreEmetTitle: 'Bot IA con agenda inteligente y recordatorios',
+                coreEmetChips: ['Agendamiento 24/7', 'Recordatorios automáticos'],
+                coreManualTitle: 'Recepción o tú mismo respondiendo entre sesiones',
+                coreManualChips: ['Citas olvidadas', 'Mensajes acumulados'],
+                resultEmetTitle: 'Agenda llena y puntual sin estar pegado al teléfono',
+                resultEmetDesc: 'Los clientes llegan informados y confirmados.',
+                resultEmetBadge: 'Fluido',
+                resultManualTitle: 'Huecos en agenda y estrés atendiendo tarde',
+                resultManualDesc: 'Tu tiempo de descanso se vuelve responder mensajes pendientes.',
+                resultManualBadge: 'Desgaste',
+                baseHours: 9
+            },
+            'servicios:cotizaciones': {
+                systemName: 'Cotizador de Servicios 30s + Envío PDF',
+                badge: 'PAGO ÚNICO · A MEDIDA',
+                summary: 'Arma presupuestos por etapas o especialidades en 30 segundos y envíalos con imagen profesional.',
+                entryTitle: 'Cliente solicita presupuesto de servicio o tratamiento',
+                entryDesc: 'Requiere desglose de alcances, honorarios y condiciones de pago.',
+                coreEmetTitle: 'Generador modular de propuestas y PDFs formales',
+                coreEmetChips: ['Plantillas dinámicas', 'Pago USD/Bs.'],
+                coreManualTitle: 'Copiar y editar documentos de Word cada vez',
+                coreManualChips: ['Errores de formato', 'Demora al cotizar'],
+                resultEmetTitle: 'Propuesta lista en el mismo momento de la reunión',
+                resultEmetDesc: 'Aprovechas el interés del cliente cuando está más caliente.',
+                resultEmetBadge: 'Profesional',
+                resultManualTitle: 'Propuestas enviadas días después cuando baja el interés',
+                resultManualDesc: 'Horas nocturnas redactando presupuestos uno por uno.',
+                resultManualBadge: 'Fricción',
+                baseHours: 8
+            },
+            'servicios:pedidos': {
+                systemName: 'Portal de Casos, Pagos y Seguimiento de Clientes',
+                badge: 'PAGO ÚNICO · A MEDIDA',
+                summary: 'Ordena expedientes activos, anticipos, entregas y próximos pasos en un tablero claro para tu equipo.',
+                entryTitle: 'Servicio contratado en curso o atención recurrente',
+                entryDesc: 'Seguimiento de avances, abonos, documentos y entregas por cliente.',
+                coreEmetTitle: 'Gestor de expedientes y control de pagos por hito',
+                coreEmetChips: ['Historial por cliente', 'Control de abonos'],
+                coreManualTitle: 'Notas sueltas y seguimiento de memoria en WhatsApp',
+                coreManualChips: ['Pendientes olvidados', 'Cobros sin rastreo'],
+                resultEmetTitle: 'Servicio impecable y cobranza al día',
+                resultEmetDesc: 'El cliente percibe orden total y tú sabes en qué etapa va cada caso.',
+                resultEmetBadge: 'Impecable',
+                resultManualTitle: 'Sensación constante de estar olvidando algún detalle',
+                resultManualDesc: 'Apagar incendios por falta de un tablero único de seguimiento.',
+                resultManualBadge: 'Estrés',
+                baseHours: 10
+            },
+            'servicios:excel': {
+                systemName: 'Sistema Operativo Interno para tu Firma o Clínica',
+                badge: 'PAGO ÚNICO · $0 MENSUAL',
+                summary: 'Centraliza pacientes o clientes, agenda, historiales, facturación interna y reportes en una plataforma propia.',
+                entryTitle: 'Operación completa de atención, equipo y caja',
+                entryDesc: 'Múltiples profesionales, citas, pagos y fichas de seguimiento.',
+                coreEmetTitle: 'Plataforma web privada diseñada a tu flujo real',
+                coreEmetChips: ['Cero cuotas por usuario', 'Accesible en móvil'],
+                coreManualTitle: 'Hojas de cálculo + carpetas físicas + chats internos',
+                coreManualChips: ['Información fragmentada', 'Cierres lentos'],
+                resultEmetTitle: 'Operación serena, ordenada y lista para crecer',
+                resultEmetDesc: 'Todo tu equipo opera bajo el mismo estándar sin depender de ti.',
+                resultEmetBadge: 'Orden total',
+                resultManualTitle: 'Tu presencia física sigue siendo el único motor',
+                resultManualDesc: 'Si te desconectas un día, la operación se frena.',
+                resultManualBadge: 'Atrapado',
+                baseHours: 11
+            }
+        };
 
-            // Live indicator labels
-            const valWA = document.getElementById('val-whatsapp');
-            const valQ = document.getElementById('val-quotes');
-            const valR = document.getElementById('val-rate');
+        let archSwitchTimer = null;
+        let archHoursRaf = null;
+        let currentDisplayedHours = 14;
 
-            if (valWA) valWA.innerText = `${hoursWADay.toFixed(1)} h / día`;
-            if (valQ) valQ.innerText = `${quotesWeek} cotiz / sem`;
-            if (valR) valR.innerText = `$${hourlyRate} USD / h`;
+        function animateHoursCounter(targetVal) {
+            const numEl = document.getElementById('arch-hours-num');
+            if (!numEl) return;
 
-            // Operational Math:
-            // 22 business days per month
-            const hoursWAMonth = Math.round(hoursWADay * 22);
-            // 20 minutes (0.333h) per manual quote in excel/notebook, 4.33 weeks per month
-            const hoursQuotesMonth = Math.round((quotesWeek * (20 / 60)) * 4.33);
-            const totalHoursMonth = hoursWAMonth + hoursQuotesMonth;
-            const workDaysLost = (totalHoursMonth / 8).toFixed(1);
-            const moneyMonth = totalHoursMonth * hourlyRate;
-            const moneyYear = moneyMonth * 12;
-            const savingsMonth = Math.round(moneyMonth * 0.70);
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (reduced) {
+                currentDisplayedHours = targetVal;
+                numEl.textContent = String(targetVal);
+                return;
+            }
 
-            // Update DOM metrics
-            const resHours = document.getElementById('res-hours');
-            const resDays = document.getElementById('res-days');
-            const resMoney = document.getElementById('res-money');
-            const resMoneyYear = document.getElementById('res-money-year');
-            const resSavings = document.getElementById('res-savings');
-            const resDiagnosis = document.getElementById('res-diagnosis');
-            const btnWA = document.getElementById('btn-calc-whatsapp');
+            if (archHoursRaf) {
+                cancelAnimationFrame(archHoursRaf);
+                archHoursRaf = null;
+            }
 
-            if (resHours) resHours.innerText = totalHoursMonth;
-            if (resDays) resDays.innerText = workDaysLost;
-            if (resMoney) resMoney.innerText = `$${moneyMonth.toLocaleString('en-US')}`;
-            if (resMoneyYear) resMoneyYear.innerText = `≈ $${moneyYear.toLocaleString('en-US')} USD al año`;
-            if (resSavings) resSavings.innerText = `~$${savingsMonth.toLocaleString('en-US')}`;
+            const startVal = currentDisplayedHours;
+            if (startVal === targetVal) {
+                numEl.textContent = String(targetVal);
+                return;
+            }
 
-            // Dynamic Diagnosis Insight
-            if (resDiagnosis) {
-                if (hoursWAMonth > hoursQuotesMonth) {
-                    resDiagnosis.innerHTML = `Tu principal fuga de tiempo está en la <strong>atención repetitiva y el procesamiento manual de pedidos</strong> (~${hoursWAMonth} h/mes). Un Sistema Operativo a Medida de EMET automatizará la toma de requerimientos, validación y conciliación, entregándote órdenes listas y organizadas.`;
+            const duration = 220;
+            const startTime = performance.now();
+
+            function tick(now) {
+                const elapsed = now - startTime;
+                const t = Math.min(elapsed / duration, 1);
+                const eased = 1 - Math.pow(1 - t, 3);
+                const val = Math.round(startVal + (targetVal - startVal) * eased);
+                currentDisplayedHours = val;
+                numEl.textContent = String(val);
+                if (t < 1) {
+                    archHoursRaf = requestAnimationFrame(tick);
                 } else {
-                    resDiagnosis.innerHTML = `Tu mayor fuga está en la <strong>elaboración manual de presupuestos</strong> (~${hoursQuotesMonth} h/mes). Un Cotizador Inteligente a Medida de EMET reducirá el cálculo de 20 minutos a menos de 30 segundos por cotización, eliminando errores de cálculo.`;
+                    currentDisplayedHours = targetVal;
+                    archHoursRaf = null;
                 }
             }
 
-            // WhatsApp dynamic direct link
-            if (btnWA) {
-                const messageText = `Hola Joaquín, hice el diagnóstico en el Simulador de EMET. Según mis números, mi negocio pierde aproximadamente ${totalHoursMonth} horas al mes (unos $${moneyMonth.toLocaleString('en-US')} USD en tareas manuales). Me gustaría agendar la reunión de 15 minutos para ver cómo detener esta fuga y recuperar ese tiempo.`;
-                btnWA.href = `https://wa.me/584242544045?text=${encodeURIComponent(messageText)}`;
+            archHoursRaf = requestAnimationFrame(tick);
+        }
+
+        function renderArchitecture(animateTransition = true) {
+            const key = `${archState.business}:${archState.bottleneck}`;
+            const bp = ARCH_BLUEPRINTS[key] || ARCH_BLUEPRINTS['tienda:whatsapp'];
+            const team = TEAM_META[archState.team] || TEAM_META.pequeno;
+            const isManual = archState.mode === 'manual';
+
+            const blueprintEl = document.getElementById('arch-blueprint');
+            const flowEl = document.getElementById('arch-flow-content');
+            if (!blueprintEl || !flowEl) return;
+
+            blueprintEl.classList.toggle('is-manual', isManual);
+
+            const applyContent = () => {
+                const badgeText = document.getElementById('arch-bp-badge-text');
+                const titleEl = document.getElementById('arch-bp-title');
+                const summaryEl = document.getElementById('arch-bp-summary');
+                const entryKicker = document.getElementById('arch-entry-kicker');
+                const entryTitle = document.getElementById('arch-entry-title');
+                const entryDesc = document.getElementById('arch-entry-desc');
+                const coreKicker = document.getElementById('arch-core-kicker');
+                const coreTag = document.getElementById('arch-core-tag');
+                const coreTitle = document.getElementById('arch-core-title');
+                const coreChips = document.getElementById('arch-core-chips');
+                const resultKicker = document.getElementById('arch-result-kicker');
+                const resultBadge = document.getElementById('arch-result-badge');
+                const resultTitle = document.getElementById('arch-result-title');
+                const resultDesc = document.getElementById('arch-result-desc');
+                const impactLabel = document.getElementById('arch-impact-label');
+                const daysEquiv = document.getElementById('arch-days-equiv');
+                const btnWA = document.getElementById('arch-whatsapp-btn');
+
+                if (badgeText) badgeText.textContent = isManual ? 'OPERACIÓN ACTUAL · SIN SISTEMA' : `PLANO EN VIVO · ${bp.badge}`;
+                if (titleEl) titleEl.textContent = isManual ? `Tu ${BUSINESS_LABELS[archState.business]} hoy en modo manual` : bp.systemName;
+                if (summaryEl) summaryEl.textContent = isManual ? `Así opera actualmente ${team.label.toLowerCase()} resolviendo "${BOTTLENECK_LABELS[archState.bottleneck].toLowerCase()}" a pulmón.` : bp.summary;
+
+                if (entryKicker) entryKicker.textContent = '01 · ENTRADA DEL CLIENTE';
+                if (entryTitle) entryTitle.textContent = bp.entryTitle;
+                if (entryDesc) entryDesc.textContent = bp.entryDesc;
+
+                if (coreKicker) coreKicker.textContent = isManual ? '02 · CUELLO DE BOTELLA ACTUAL' : '02 · MOTOR EMET A MEDIDA';
+                if (coreTag) coreTag.textContent = isManual ? 'Manual' : bp.badge;
+                if (coreTitle) coreTitle.textContent = isManual ? bp.coreManualTitle : bp.coreEmetTitle;
+                if (coreChips) {
+                    const chips = isManual ? bp.coreManualChips : bp.coreEmetChips;
+                    coreChips.replaceChildren(...chips.map(txt => {
+                        const span = document.createElement('span');
+                        span.className = 'arch-chip';
+                        span.textContent = txt;
+                        return span;
+                    }));
+                }
+
+                if (resultKicker) resultKicker.textContent = '03 · RESULTADO EN TU DÍA';
+                if (resultBadge) resultBadge.textContent = isManual ? bp.resultManualBadge : bp.resultEmetBadge;
+                if (resultTitle) resultTitle.textContent = isManual ? bp.resultManualTitle : bp.resultEmetTitle;
+                if (resultDesc) resultDesc.textContent = isManual ? bp.resultManualDesc : bp.resultEmetDesc;
+
+                const freedHours = Math.round(bp.baseHours * team.mult);
+                const trappedHours = Math.round(freedHours / 0.72);
+                const shownHours = isManual ? trappedHours : freedHours;
+                const workDays = (shownHours / 8).toFixed(1);
+
+                if (impactLabel) impactLabel.textContent = isManual ? 'Tiempo absorbido en rutina:' : 'Tiempo libre recuperado:';
+                if (daysEquiv) daysEquiv.textContent = isManual
+                    ? `≈ ${workDays} jornadas atrapadas a la semana`
+                    : `≈ ${workDays} jornadas laborales libres a la semana`;
+
+                animateHoursCounter(shownHours);
+
+                if (btnWA) {
+                    const msg = `Hola Joaquín, armé mi plano en la web de EMET:\n• Negocio: ${BUSINESS_LABELS[archState.business]}\n• Cuello de botella: ${BOTTLENECK_LABELS[archState.bottleneck]}\n• Equipo: ${team.label}\n• Arquitectura sugerida: ${bp.systemName} (~${freedHours} h/semana recuperadas).\nQuiero conversar 15 minutos para ver cómo implementarlo.`;
+                    btnWA.href = `https://wa.me/584242544045?text=${encodeURIComponent(msg)}`;
+                }
+            };
+
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (!animateTransition || reduced) {
+                flowEl.classList.remove('is-switching');
+                applyContent();
+                return;
             }
+
+            if (archSwitchTimer) {
+                clearTimeout(archSwitchTimer);
+                archSwitchTimer = null;
+            }
+            flowEl.classList.add('is-switching');
+            archSwitchTimer = setTimeout(() => {
+                applyContent();
+                flowEl.classList.remove('is-switching');
+                archSwitchTimer = null;
+            }, 110);
         }
 
-        // Initialize calculator listeners
-        const sliderWhatsAppEl = document.getElementById('slider-whatsapp');
-        const sliderQuotesEl = document.getElementById('slider-quotes');
-        const sliderRateEl = document.getElementById('slider-rate');
+        function initArchitectureConfigurator() {
+            const archShell = document.getElementById('arch-shell');
+            const optionBtns = document.querySelectorAll('[data-arch-group]');
+            const modeBtns = document.querySelectorAll('[data-arch-mode]');
+            const deckCards = Array.from(document.querySelectorAll('[data-deck-card]'));
+            const jumpPills = Array.from(document.querySelectorAll('[data-deck-jump]'));
+            const mobileTabs = Array.from(document.querySelectorAll('[data-mobile-step]'));
+            const mobileBackBtn = document.getElementById('arch-mobile-back');
+            const nextBtns = document.querySelectorAll('[data-deck-next-btn]');
+            const prevArrowBtn = document.getElementById('arch-deck-prev');
+            const nextArrowBtn = document.getElementById('arch-deck-next');
+            const blueprintEl = document.getElementById('arch-blueprint');
 
-        if (sliderWhatsAppEl && sliderQuotesEl && sliderRateEl) {
-            sliderWhatsAppEl.addEventListener('input', calculateWaste);
-            sliderQuotesEl.addEventListener('input', calculateWaste);
-            sliderRateEl.addEventListener('input', calculateWaste);
-            calculateWaste();
+            if (!optionBtns.length || !deckCards.length) return;
+
+            let activeCard = 0;
+            let mobileView = 'deck';
+            const visitedCards = new Set([0]);
+            let exitTimer = null;
+            let autoAdvanceTimer = null;
+            let pulseTimer = null;
+            let mobileEnterTimer = null;
+            let suppressClickUntil = 0;
+
+            const TEAM_PILL_LABELS = {
+                solo: 'Solo yo',
+                pequeno: '2 a 5 personas',
+                mediano: '6+ personas'
+            };
+
+            function isMobileLayout() {
+                return window.matchMedia('(max-width: 1023px)').matches;
+            }
+
+            function syncMobileTabs() {
+                mobileTabs.forEach(tab => {
+                    const step = tab.dataset.mobileStep;
+                    const active = mobileView === 'result'
+                        ? step === 'result'
+                        : step === String(activeCard);
+                    tab.classList.toggle('is-active', active);
+                    tab.setAttribute('aria-selected', active ? 'true' : 'false');
+                });
+            }
+
+            function setMobileView(view, animateReveal = false) {
+                mobileView = view;
+                if (archShell) {
+                    archShell.dataset.mobileView = view;
+                }
+                syncMobileTabs();
+
+                if (view === 'result' && blueprintEl && animateReveal) {
+                    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    if (!reduced) {
+                        if (mobileEnterTimer) clearTimeout(mobileEnterTimer);
+                        blueprintEl.classList.remove('is-mobile-entering');
+                        void blueprintEl.offsetWidth;
+                        blueprintEl.classList.add('is-mobile-entering');
+                        mobileEnterTimer = setTimeout(() => {
+                            blueprintEl.classList.remove('is-mobile-entering');
+                            mobileEnterTimer = null;
+                        }, 320);
+                    }
+                    if (archShell && isMobileLayout()) {
+                        const top = archShell.getBoundingClientRect().top;
+                        if (top < 72 || top > window.innerHeight * 0.45) {
+                            archShell.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+                        }
+                    }
+                }
+            }
+
+            function updateCardFootPills() {
+                const pill0 = document.getElementById('arch-card-pill-0');
+                const pill1 = document.getElementById('arch-card-pill-1');
+                const pill2 = document.getElementById('arch-card-pill-2');
+                if (pill0) pill0.textContent = BUSINESS_LABELS[archState.business] || '';
+                if (pill1) pill1.textContent = BOTTLENECK_LABELS[archState.bottleneck] || '';
+                if (pill2) pill2.textContent = TEAM_PILL_LABELS[archState.team] || '';
+            }
+
+            function cleanupExitingCards() {
+                if (exitTimer) {
+                    clearTimeout(exitTimer);
+                    exitTimer = null;
+                }
+                deckCards.forEach(card => {
+                    card.classList.remove('is-exiting-right', 'is-exiting-left', 'is-tucking', 'is-dragging');
+                    card.style.transform = '';
+                });
+            }
+
+            function layoutDeckCards(skipCard = null) {
+                const total = deckCards.length;
+                deckCards.forEach((card, idx) => {
+                    if (card === skipCard) return;
+                    const slot = (idx - activeCard + total) % total;
+                    card.dataset.slot = String(slot);
+                    card.setAttribute('aria-hidden', slot === 0 ? 'false' : 'true');
+                });
+
+                jumpPills.forEach((pill, idx) => {
+                    const isActive = idx === activeCard;
+                    pill.classList.toggle('is-active', isActive);
+                    pill.classList.toggle('is-done', visitedCards.has(idx));
+                    pill.setAttribute('aria-selected', isActive ? 'true' : 'false');
+                });
+
+                syncMobileTabs();
+            }
+
+            function swipeToResultMobile() {
+                if (autoAdvanceTimer) {
+                    clearTimeout(autoAdvanceTimer);
+                    autoAdvanceTimer = null;
+                }
+                const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                if (reduced) {
+                    cleanupExitingCards();
+                    setMobileView('result', true);
+                    return;
+                }
+                cleanupExitingCards();
+                const card2 = deckCards[2];
+                if (card2 && activeCard === 2) {
+                    card2.classList.add('is-exiting-right');
+                    exitTimer = setTimeout(() => {
+                        cleanupExitingCards();
+                        layoutDeckCards();
+                        setMobileView('result', true);
+                    }, 280);
+                } else {
+                    setMobileView('result', true);
+                }
+            }
+
+            function swipeToCard(targetIdx, direction = 'right') {
+                const total = deckCards.length;
+                const nextIdx = ((targetIdx % total) + total) % total;
+                if (nextIdx === activeCard) return;
+
+                if (autoAdvanceTimer) {
+                    clearTimeout(autoAdvanceTimer);
+                    autoAdvanceTimer = null;
+                }
+
+                const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                if (reduced) {
+                    cleanupExitingCards();
+                    activeCard = nextIdx;
+                    visitedCards.add(nextIdx);
+                    layoutDeckCards();
+                    return;
+                }
+
+                cleanupExitingCards();
+                const outgoingCard = deckCards[activeCard];
+                activeCard = nextIdx;
+                visitedCards.add(nextIdx);
+
+                // Bring next card forward smoothly while outgoing card flies out
+                layoutDeckCards(outgoingCard);
+                outgoingCard.setAttribute('aria-hidden', 'true');
+                outgoingCard.classList.add(direction === 'left' ? 'is-exiting-left' : 'is-exiting-right');
+
+                exitTimer = setTimeout(() => {
+                    outgoingCard.classList.remove('is-exiting-right', 'is-exiting-left');
+                    outgoingCard.classList.add('is-tucking');
+                    const backSlot = (deckCards.indexOf(outgoingCard) - activeCard + total) % total;
+                    outgoingCard.dataset.slot = String(backSlot);
+
+                    window.requestAnimationFrame(() => {
+                        window.requestAnimationFrame(() => {
+                            outgoingCard.classList.remove('is-tucking');
+                        });
+                    });
+                    exitTimer = null;
+                }, 310);
+            }
+
+            function pulseBlueprintReady() {
+                if (!blueprintEl) return;
+                if (pulseTimer) clearTimeout(pulseTimer);
+                blueprintEl.classList.add('is-ready-pulse');
+                pulseTimer = setTimeout(() => {
+                    blueprintEl.classList.remove('is-ready-pulse');
+                    pulseTimer = null;
+                }, 700);
+            }
+
+            // Option selection (auto-advances card 0 -> 1 -> 2 -> mobile blueprint)
+            optionBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (Date.now() < suppressClickUntil) return;
+
+                    const group = btn.dataset.archGroup;
+                    const value = btn.dataset.archValue;
+                    if (!group || !value) return;
+
+                    const changed = archState[group] !== value;
+                    archState[group] = value;
+
+                    document.querySelectorAll(`[data-arch-group="${group}"]`).forEach(sibling => {
+                        const active = sibling === btn;
+                        sibling.classList.toggle('is-active', active);
+                        sibling.setAttribute('aria-pressed', active ? 'true' : 'false');
+                    });
+
+                    updateCardFootPills();
+                    if (changed) {
+                        renderArchitecture(true);
+                    }
+
+                    if (group === 'business' && activeCard === 0) {
+                        if (autoAdvanceTimer) clearTimeout(autoAdvanceTimer);
+                        autoAdvanceTimer = setTimeout(() => swipeToCard(1, 'right'), 250);
+                    } else if (group === 'bottleneck' && activeCard === 1) {
+                        if (autoAdvanceTimer) clearTimeout(autoAdvanceTimer);
+                        autoAdvanceTimer = setTimeout(() => swipeToCard(2, 'right'), 250);
+                    } else if (group === 'team') {
+                        if (isMobileLayout()) {
+                            if (autoAdvanceTimer) clearTimeout(autoAdvanceTimer);
+                            autoAdvanceTimer = setTimeout(() => swipeToResultMobile(), 240);
+                        } else {
+                            pulseBlueprintReady();
+                        }
+                    }
+                });
+            });
+
+            // Mode switch: Hoy (manual) vs Con EMET
+            modeBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const mode = btn.dataset.archMode;
+                    if (!mode || archState.mode === mode) return;
+                    archState.mode = mode;
+
+                    modeBtns.forEach(sibling => {
+                        const active = sibling === btn;
+                        sibling.classList.toggle('is-active', active);
+                        sibling.setAttribute('aria-pressed', active ? 'true' : 'false');
+                    });
+
+                    renderArchitecture(true);
+                });
+            });
+
+            // Card top-right next buttons & deck stepper nav
+            nextBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (isMobileLayout() && activeCard === 2) {
+                        swipeToResultMobile();
+                    } else {
+                        swipeToCard(activeCard + 1, 'right');
+                    }
+                });
+            });
+
+            jumpPills.forEach(pill => {
+                pill.addEventListener('click', () => {
+                    const target = parseInt(pill.dataset.deckJump || '0', 10);
+                    if (target === activeCard) return;
+                    swipeToCard(target, target > activeCard ? 'right' : 'left');
+                });
+            });
+
+            mobileTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const step = tab.dataset.mobileStep;
+                    if (!step) return;
+                    if (step === 'result') {
+                        setMobileView('result', true);
+                        return;
+                    }
+                    const target = parseInt(step, 10);
+                    if (mobileView === 'result') {
+                        cleanupExitingCards();
+                        activeCard = target;
+                        visitedCards.add(target);
+                        layoutDeckCards();
+                        setMobileView('deck', false);
+                    } else if (target !== activeCard) {
+                        swipeToCard(target, target > activeCard ? 'right' : 'left');
+                    }
+                });
+            });
+
+            if (mobileBackBtn) {
+                mobileBackBtn.addEventListener('click', () => {
+                    cleanupExitingCards();
+                    layoutDeckCards();
+                    setMobileView('deck', false);
+                });
+            }
+
+            if (prevArrowBtn) {
+                prevArrowBtn.addEventListener('click', () => swipeToCard(activeCard - 1, 'left'));
+            }
+            if (nextArrowBtn) {
+                nextArrowBtn.addEventListener('click', () => swipeToCard(activeCard + 1, 'right'));
+            }
+
+            // Clicking peeking back card jumps to it; dragging front card swipes it like Mo Rashidi's deck
+            deckCards.forEach((card, cardIdx) => {
+                card.addEventListener('click', () => {
+                    if (Date.now() < suppressClickUntil) return;
+                    if (card.dataset.slot !== '0') {
+                        swipeToCard(cardIdx, 'right');
+                    }
+                });
+
+                let startX = 0;
+                let startY = 0;
+                let dragging = false;
+                let pointerId = null;
+
+                card.addEventListener('pointerdown', (e) => {
+                    if (card.dataset.slot !== '0') return;
+                    if (e.button !== 0 && e.pointerType === 'mouse') return;
+                    if (e.target.closest('button, a')) return;
+
+                    pointerId = e.pointerId;
+                    startX = e.clientX;
+                    startY = e.clientY;
+                    dragging = false;
+                });
+
+                card.addEventListener('pointermove', (e) => {
+                    if (pointerId !== e.pointerId || card.dataset.slot !== '0') return;
+                    const dx = e.clientX - startX;
+                    const dy = e.clientY - startY;
+
+                    if (!dragging) {
+                        if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) {
+                            dragging = true;
+                            card.classList.add('is-dragging');
+                            if (card.setPointerCapture) {
+                                try { card.setPointerCapture(pointerId); } catch (_) {}
+                            }
+                        } else if (Math.abs(dy) > 14) {
+                            pointerId = null;
+                            return;
+                        } else {
+                            return;
+                        }
+                    }
+
+                    const rot = dx * 0.045;
+                    card.style.transform = `translate3d(${dx}px, ${dy * 0.16}px, 0) rotate(${rot}deg)`;
+                });
+
+                function endDrag(e) {
+                    if (pointerId !== e.pointerId) return;
+                    const dx = e.clientX - startX;
+                    const wasDragging = dragging;
+                    dragging = false;
+                    pointerId = null;
+                    card.classList.remove('is-dragging');
+
+                    if (!wasDragging) return;
+                    suppressClickUntil = Date.now() + 180;
+                    card.style.transform = '';
+
+                    if (Math.abs(dx) > 85) {
+                        swipeToCard(activeCard + 1, dx > 0 ? 'right' : 'left');
+                    }
+                }
+
+                card.addEventListener('pointerup', endDrag);
+                card.addEventListener('pointercancel', endDrag);
+            });
+
+            updateCardFootPills();
+            layoutDeckCards();
+            renderArchitecture(false);
         }
+
+        initArchitectureConfigurator();
 
         // ==========================================
         // SCROLL CINEMA SCRUBBING ENGINE (EMET)
