@@ -1034,6 +1034,680 @@
             }
         }
 
+        /* ==========================================
+           #SOLUCIONES: MOVO-INSPIRED 3D ROLODEX WHEEL
+           ========================================== */
+        .sys-section {
+            padding: 88px 0;
+            scroll-margin-top: 84px;
+        }
+        @media (min-width: 1024px) {
+            .sys-section {
+                padding: 112px 0;
+            }
+        }
+        .sys-container {
+            max-width: 72rem;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .sys-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+        @media (min-width: 1024px) {
+            .sys-layout {
+                display: grid;
+                grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+                gap: 44px;
+                align-items: center;
+            }
+        }
+
+        .sys-rail {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            min-width: 0;
+        }
+        .sys-header {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .sys-eyebrow {
+            font-family: 'Jost', 'Plus Jakarta Sans', sans-serif;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #9E7A34;
+        }
+        .sys-heading {
+            font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+            font-weight: 800;
+            line-height: 1.12;
+            letter-spacing: -0.025em;
+            color: #1F2C52;
+        }
+        .sys-lead {
+            font-size: 14.5px;
+            line-height: 1.6;
+            color: #4B5B76;
+            max-width: 44ch;
+        }
+
+        /* Mobile 4-Pill Switcher */
+        .sys-mobile-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 6px;
+        }
+        @media (min-width: 1024px) {
+            .sys-mobile-tabs {
+                display: none;
+            }
+        }
+        .sys-mobile-tab {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            padding: 9px 4px;
+            border-radius: 12px;
+            border: 1px solid #E2D7C3;
+            background: #FFFFFF;
+            color: #4B5B76;
+            cursor: pointer;
+            transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms var(--ease-out);
+        }
+        .sys-mobile-tab:active {
+            transform: scale(0.97);
+        }
+        .sys-mobile-tab:focus-visible {
+            outline: 2px solid #C29B53;
+            outline-offset: 2px;
+        }
+        .sys-mobile-tab-num {
+            font-family: 'Jost', 'Plus Jakarta Sans', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: #9E7A34;
+        }
+        .sys-mobile-tab-lbl {
+            font-size: 11.5px;
+            font-weight: 700;
+            line-height: 1.15;
+            white-space: nowrap;
+        }
+        .sys-mobile-tab.is-active {
+            background: #1D2238;
+            border-color: #1D2238;
+            color: #FAF7F2;
+            box-shadow: 0 10px 20px -12px rgba(29, 34, 56, 0.55);
+        }
+        .sys-mobile-tab.is-active .sys-mobile-tab-num {
+            color: #DFC080;
+        }
+
+        /* Desktop Vertical Selector Index */
+        .sys-nav-list {
+            display: none;
+        }
+        @media (min-width: 1024px) {
+            .sys-nav-list {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+        .sys-nav-btn {
+            position: relative;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 13px 16px;
+            border-radius: 16px;
+            border: 1px solid #E8DFCF;
+            background: rgba(255, 255, 255, 0.58);
+            text-align: left;
+            cursor: pointer;
+            transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease, transform 200ms var(--ease-out);
+        }
+        .sys-nav-btn::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 12px;
+            bottom: 12px;
+            width: 3px;
+            border-radius: 0 3px 3px 0;
+            background: #C29B53;
+            transform: scaleY(0);
+            opacity: 0;
+            transition: transform 220ms var(--ease-out), opacity 180ms ease;
+        }
+        .sys-nav-btn:focus-visible {
+            outline: 2px solid #C29B53;
+            outline-offset: 2px;
+        }
+        .sys-nav-btn.is-active {
+            background: #FFFFFF;
+            border-color: rgba(194, 155, 83, 0.55);
+            box-shadow: 0 14px 28px -18px rgba(29, 34, 56, 0.28);
+        }
+        .sys-nav-btn.is-active::before {
+            transform: scaleY(1);
+            opacity: 1;
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .sys-nav-btn:hover:not(.is-active) {
+                background: #FFFFFF;
+                border-color: #D7C8AE;
+                transform: translateX(3px);
+            }
+        }
+        .sys-nav-num {
+            font-family: 'Jost', 'Plus Jakarta Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: #9E7A34;
+            flex-shrink: 0;
+        }
+        .sys-nav-btn.is-active .sys-nav-num {
+            color: #1D2238;
+        }
+        .sys-nav-meta {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .sys-nav-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #4B5B76;
+            line-height: 1.25;
+            transition: color 180ms ease;
+        }
+        .sys-nav-btn.is-active .sys-nav-title {
+            color: #1D2238;
+        }
+        .sys-nav-price {
+            font-family: 'Jost', 'Plus Jakarta Sans', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            color: #7C8798;
+        }
+        .sys-nav-btn.is-active .sys-nav-price {
+            color: #9E7A34;
+        }
+        .sys-nav-arrow {
+            color: #9E7A34;
+            opacity: 0;
+            transform: translateX(-4px);
+            transition: opacity 180ms ease, transform 200ms var(--ease-out);
+            flex-shrink: 0;
+        }
+        .sys-nav-btn.is-active .sys-nav-arrow {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Wheel Steppers & Counter */
+        .sys-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-top: 2px;
+        }
+        .sys-steppers {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .sys-step-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 999px;
+            border: 1px solid #E2D7C3;
+            background: #FFFFFF;
+            color: #1D2238;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px -6px rgba(29, 34, 56, 0.24);
+            transition: background-color 180ms ease, border-color 180ms ease, transform 180ms var(--ease-out);
+        }
+        .sys-step-btn:active {
+            transform: scale(0.95);
+        }
+        .sys-step-btn:focus-visible {
+            outline: 2px solid #C29B53;
+            outline-offset: 2px;
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .sys-step-btn:hover {
+                border-color: #C29B53;
+                background: #FAF7F2;
+            }
+        }
+        .sys-counter {
+            font-family: 'Jost', 'Plus Jakarta Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            color: #1D2238;
+            padding: 0 6px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            font-variant-numeric: tabular-nums;
+        }
+        .sys-hint {
+            font-size: 12px;
+            color: #4B5B76;
+            text-align: right;
+        }
+
+        /* Right Column: MOVO-Inspired 3D Studio Drum */
+        .sys-stage {
+            --sys-offset: 192px;
+            position: relative;
+            border-radius: 28px;
+            overflow: hidden;
+            background: linear-gradient(180deg, #F5EFE4 0%, #EFE7D9 52%, #F5EFE4 100%);
+            border: 1px solid #E2D7C3;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 24px 50px -30px rgba(29, 34, 56, 0.22);
+        }
+        @media (min-width: 640px) {
+            .sys-stage {
+                --sys-offset: 206px;
+            }
+        }
+        .sys-stage::before {
+            content: '';
+            position: absolute;
+            inset: -20%;
+            pointer-events: none;
+            background: radial-gradient(ellipse at 50% 52%, rgba(194, 155, 83, 0.22) 0%, rgba(194, 155, 83, 0) 64%);
+            transition: background 420ms ease, opacity 420ms ease;
+        }
+        .sys-stage[data-active-theme="navy"]::before,
+        .sys-stage[data-active-theme="slate"]::before {
+            background: radial-gradient(ellipse at 50% 52%, rgba(29, 34, 56, 0.24) 0%, rgba(194, 155, 83, 0.14) 38%, rgba(29, 34, 56, 0) 68%);
+        }
+        .sys-stage-mark {
+            position: absolute;
+            top: 12px;
+            left: 14px;
+            z-index: 40;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(245, 239, 228, 0.88);
+            backdrop-filter: blur(6px);
+            font-family: 'Jost', 'Plus Jakarta Sans', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #4B5B76;
+            pointer-events: none;
+        }
+        .sys-stage-mark-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 999px;
+            background: #C29B53;
+        }
+        .sys-stage-fade {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 54px;
+            pointer-events: none;
+            z-index: 35;
+        }
+        .sys-stage-fade--top {
+            top: 0;
+            background: linear-gradient(180deg, #F5EFE4 10%, rgba(245, 239, 228, 0) 100%);
+        }
+        .sys-stage-fade--bottom {
+            bottom: 0;
+            background: linear-gradient(0deg, #F5EFE4 10%, rgba(245, 239, 228, 0) 100%);
+        }
+        .sys-viewport {
+            position: relative;
+            width: 100%;
+            height: 520px;
+            perspective: 1150px;
+            perspective-origin: 50% 50%;
+            transform-style: preserve-3d;
+            overflow: hidden;
+            touch-action: pan-y;
+            user-select: none;
+        }
+        @media (min-width: 640px) {
+            .sys-viewport {
+                height: 560px;
+            }
+        }
+
+        /* 3D Rolodex Card Geometry & Plane Shading */
+        .sys-card {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: calc(100% - 24px);
+            max-width: 480px;
+            border-radius: 24px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+            overflow: hidden;
+            backface-visibility: hidden;
+            will-change: transform, opacity;
+            transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1), opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 420ms ease;
+        }
+        @media (min-width: 640px) {
+            .sys-card {
+                width: calc(100% - 48px);
+                padding: 26px;
+                gap: 15px;
+            }
+        }
+        .sys-card.is-instant {
+            transition: none !important;
+        }
+        .sys-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            background: #1D2238;
+            opacity: 0;
+            transition: opacity 420ms ease;
+            z-index: 4;
+        }
+        .sys-card:focus-visible {
+            outline: 2px solid #C29B53;
+            outline-offset: 2px;
+        }
+
+        /* 5 Cylinder Slots */
+        .sys-card[data-pos="center"] {
+            transform: translate3d(-50%, -50%, 0) rotateX(0deg) scale(1);
+            opacity: 1;
+            z-index: 30;
+            pointer-events: auto;
+        }
+        .sys-card[data-pos="prev"] {
+            transform: translate3d(-50%, calc(-50% - var(--sys-offset)), -140px) rotateX(39deg) scale(0.88);
+            opacity: 0.56;
+            z-index: 20;
+            pointer-events: auto;
+            cursor: pointer;
+        }
+        .sys-card[data-pos="prev"]::after {
+            opacity: 0.14;
+        }
+        .sys-card[data-pos="next"] {
+            transform: translate3d(-50%, calc(-50% + var(--sys-offset)), -140px) rotateX(-39deg) scale(0.88);
+            opacity: 0.66;
+            z-index: 20;
+            pointer-events: auto;
+            cursor: pointer;
+        }
+        .sys-card[data-pos="next"]::after {
+            opacity: 0.12;
+        }
+        .sys-card[data-pos="back-top"] {
+            transform: translate3d(-50%, calc(-50% - var(--sys-offset) * 1.65), -240px) rotateX(70deg) scale(0.74);
+            opacity: 0;
+            z-index: 10;
+            pointer-events: none;
+        }
+        .sys-card[data-pos="back-bottom"] {
+            transform: translate3d(-50%, calc(-50% + var(--sys-offset) * 1.65), -240px) rotateX(-70deg) scale(0.74);
+            opacity: 0;
+            z-index: 10;
+            pointer-events: none;
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .sys-card[data-pos="next"]:hover {
+                transform: translate3d(-50%, calc(-50% + var(--sys-offset) - 8px), -120px) rotateX(-35deg) scale(0.9);
+                opacity: 0.86;
+            }
+            .sys-card[data-pos="prev"]:hover {
+                transform: translate3d(-50%, calc(-50% - var(--sys-offset) + 8px), -120px) rotateX(35deg) scale(0.9);
+                opacity: 0.78;
+            }
+        }
+
+        /* 4 Distinct EMET Surface Themes */
+        .sys-card[data-theme="ivory"] {
+            background: linear-gradient(155deg, #FFFFFF 0%, #FAF7F2 100%);
+            border: 1px solid #E2D7C3;
+            color: #1D2238;
+            box-shadow: 0 24px 48px -22px rgba(29, 34, 56, 0.22);
+        }
+        .sys-card[data-theme="navy"] {
+            background: linear-gradient(155deg, #1D2238 0%, #13182B 100%);
+            border: 1px solid rgba(194, 155, 83, 0.34);
+            color: #FAF7F2;
+            box-shadow: 0 28px 54px -22px rgba(13, 17, 32, 0.55);
+        }
+        .sys-card[data-theme="champagne"] {
+            background: linear-gradient(155deg, #F8F3E9 0%, #EFE5D3 100%);
+            border: 1px solid rgba(194, 155, 83, 0.42);
+            color: #1D2238;
+            box-shadow: 0 24px 48px -22px rgba(29, 34, 56, 0.2);
+        }
+        .sys-card[data-theme="slate"] {
+            background: linear-gradient(155deg, #242B46 0%, #181E34 100%);
+            border: 1px solid rgba(223, 192, 128, 0.32);
+            color: #FAF7F2;
+            box-shadow: 0 28px 54px -22px rgba(13, 17, 32, 0.52);
+        }
+
+        /* Card Internal Typography & Layout */
+        .sys-card-bgnum {
+            position: absolute;
+            right: 16px;
+            bottom: 42px;
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: 92px;
+            line-height: 1;
+            font-weight: 400;
+            pointer-events: none;
+            opacity: 0.08;
+            color: currentColor;
+            z-index: 1;
+        }
+        .sys-card-body {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .sys-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px 10px;
+        }
+        .sys-card-kicker {
+            font-family: 'Jost', 'Plus Jakarta Sans', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #9E7A34;
+        }
+        .sys-card[data-theme="navy"] .sys-card-kicker,
+        .sys-card[data-theme="slate"] .sys-card-kicker {
+            color: #DFC080;
+        }
+        .sys-card-pill {
+            font-family: 'Jost', 'Plus Jakarta Sans', sans-serif;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            padding: 3px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(16, 185, 129, 0.32);
+            background: rgba(16, 185, 129, 0.1);
+            color: #047857;
+            white-space: nowrap;
+        }
+        .sys-card-pill--monthly {
+            border-color: rgba(223, 192, 128, 0.4);
+            background: rgba(194, 155, 83, 0.16);
+            color: #F3E4C2;
+        }
+        .sys-card[data-theme="slate"] .sys-card-pill {
+            border-color: rgba(110, 231, 183, 0.35);
+            background: rgba(16, 185, 129, 0.16);
+            color: #A7F3D0;
+        }
+        .sys-card-title {
+            font-size: 18px;
+            line-height: 1.24;
+            font-weight: 800;
+            letter-spacing: -0.015em;
+            color: #1F2C52;
+        }
+        @media (min-width: 640px) {
+            .sys-card-title {
+                font-size: 21px;
+            }
+        }
+        .sys-card[data-theme="navy"] .sys-card-title,
+        .sys-card[data-theme="slate"] .sys-card-title {
+            color: #FAF7F2;
+        }
+        .sys-card-desc {
+            font-size: 12.5px;
+            line-height: 1.48;
+            color: #4B5B76;
+        }
+        @media (min-width: 640px) {
+            .sys-card-desc {
+                font-size: 13.5px;
+            }
+        }
+        .sys-card[data-theme="navy"] .sys-card-desc,
+        .sys-card[data-theme="slate"] .sys-card-desc {
+            color: rgba(250, 247, 242, 0.78);
+        }
+        .sys-card-list {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            padding-top: 4px;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+        @media (min-width: 640px) {
+            .sys-card-list {
+                font-size: 12.5px;
+            }
+        }
+        .sys-card-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            min-width: 0;
+        }
+        .sys-card-check {
+            width: 14px;
+            height: 14px;
+            margin-top: 2px;
+            flex-shrink: 0;
+            color: #9E7A34;
+        }
+        .sys-card[data-theme="navy"] .sys-card-check,
+        .sys-card[data-theme="slate"] .sys-card-check {
+            color: #DFC080;
+        }
+        .sys-card-foot {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px 12px;
+            padding-top: 12px;
+            border-top: 1px solid #E5DCCB;
+        }
+        .sys-card[data-theme="navy"] .sys-card-foot,
+        .sys-card[data-theme="slate"] .sys-card-foot {
+            border-top-color: rgba(255, 255, 255, 0.14);
+        }
+        .sys-card-ideal {
+            font-size: 11.5px;
+            font-weight: 500;
+            color: #4B5B76;
+            flex: 1 1 160px;
+            min-width: 0;
+        }
+        .sys-card[data-theme="navy"] .sys-card-ideal,
+        .sys-card[data-theme="slate"] .sys-card-ideal {
+            color: rgba(250, 247, 242, 0.7);
+        }
+        .sys-card-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 7px 13px;
+            border-radius: 999px;
+            background: #1D2238;
+            color: #FAF7F2;
+            font-family: 'Jost', 'Plus Jakarta Sans', sans-serif;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-decoration: none;
+            flex-shrink: 0;
+            transition: background-color 180ms ease, transform 180ms var(--ease-out);
+        }
+        .sys-card[data-theme="navy"] .sys-card-cta,
+        .sys-card[data-theme="slate"] .sys-card-cta {
+            background: #C29B53;
+            color: #1D2238;
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .sys-card-cta:hover {
+                background: #9E7A34;
+                transform: translateY(-1px);
+            }
+            .sys-card[data-theme="navy"] .sys-card-cta:hover,
+            .sys-card[data-theme="slate"] .sys-card-cta:hover {
+                background: #DFC080;
+            }
+        }
+        .sys-card-cta:focus-visible {
+            outline: 2px solid #C29B53;
+            outline-offset: 2px;
+        }
+
         @media (prefers-reduced-motion: reduce) {
             .reveal {
                 opacity: 1 !important;
@@ -1060,6 +1734,29 @@
             .arch-deck-card[data-slot="1"],
             .arch-deck-card[data-slot="2"] {
                 transform: none !important;
+                opacity: 0 !important;
+                pointer-events: none !important;
+            }
+            .sys-mobile-tab,
+            .sys-nav-btn,
+            .sys-nav-btn::before,
+            .sys-nav-arrow,
+            .sys-step-btn,
+            .sys-card,
+            .sys-card::after,
+            .sys-card-cta {
+                transition-property: opacity, color, background-color, border-color !important;
+                transition-duration: 150ms !important;
+            }
+            .sys-card[data-pos="center"] {
+                transform: translate(-50%, -50%) !important;
+                opacity: 1 !important;
+            }
+            .sys-card[data-pos="prev"],
+            .sys-card[data-pos="next"],
+            .sys-card[data-pos="back-top"],
+            .sys-card[data-pos="back-bottom"] {
+                transform: translate(-50%, -50%) !important;
                 opacity: 0 !important;
                 pointer-events: none !important;
             }
@@ -1241,10 +1938,7 @@
                         Cero humo digital y cero webs de adorno: sistemas reales que trabajan.
                     </h2>
                     <p class="text-sm text-inkMuted leading-relaxed">
-                        Internet está lleno de promesas vacías y páginas web de "Misión y Visión" que cuestan cientos de dólares pero no cotizan, no reservan y nunca generan una sola venta.
-                    </p>
-                    <p class="text-sm text-inkMuted leading-relaxed">
-                        En <strong>EMET</strong> trabajamos bajo una regla inquebrantable: <em>la verdad en los hechos</em>. Construimos herramientas interactivas y automatizaciones adaptadas a tu operación diaria, y las dejamos funcionando con tus clientes reales.
+                        En <strong>EMET</strong> trabajamos bajo una sola regla: <em>la verdad en los hechos</em>. En lugar de páginas estáticas de "Misión y Visión", construimos sistemas interactivos que cotizan, responden y venden en tu operación real.
                     </p>
                 </div>
 
@@ -1256,7 +1950,7 @@
                         </div>
                         <h4 class="font-bold text-ink text-sm">El Caos Cotidiano</h4>
                         <p class="text-xs text-inkMuted leading-relaxed">
-                            Mandar PDFs pesados de 40 MB por WhatsApp, sacar cuentas en una libreta manchada de café y responder precios a las 11 de la noche mientras tu familia te espera.
+                            PDFs de 40 MB por WhatsApp, cuentas en libretas y responder precios a las 11 de la noche.
                         </p>
                     </div>
 
@@ -1267,7 +1961,7 @@
                         </div>
                         <h4 class="font-bold text-ink text-sm">El Orden EMET</h4>
                         <p class="text-xs text-inkMuted leading-relaxed">
-                            Un catálogo web ultrarrápido donde el cliente elige moneda (USD/VES), selecciona productos y te manda el pedido listo a tu WhatsApp para solo cobrar.
+                            Catálogo rápido en USD/VES donde tu cliente arma su pedido y te lo envía listo para cobrar.
                         </p>
                     </div>
 
@@ -1278,7 +1972,7 @@
                         </div>
                         <h4 class="font-bold text-ink text-sm">La Web Olvidada</h4>
                         <p class="text-xs text-inkMuted leading-relaxed">
-                            Una página en WordPress con "Misión y Visión" que costó $400, nadie visita, y cuyos precios no se pueden actualizar por la tasa del día.
+                            Una página de adorno que costó $400, nadie usa y nunca tiene los precios al día.
                         </p>
                     </div>
 
@@ -1289,7 +1983,7 @@
                         </div>
                         <h4 class="font-bold text-ink text-sm">Panel en tu Teléfono</h4>
                         <p class="text-xs text-inkMuted leading-relaxed">
-                            Abres la aplicación en tu celular, cambias un precio en 10 segundos y todo tu catálogo web e inventario quedan sincronizados automáticamente.
+                            Cambias un precio o la tasa en 10 segundos y todo tu catálogo e inventario se actualizan solos.
                         </p>
                     </div>
                 </div>
@@ -1298,143 +1992,249 @@
         </div>
     </section>
 
-    <!-- The 4 Core Systems: Clean, Editorial Architecture -->
-    <section id="soluciones" class="py-28 lg:py-32">
-        <div class="max-w-6xl mx-auto px-6 space-y-16">
-            
-            <div class="max-w-2xl space-y-3 reveal">
-                <span class="text-xs font-mono font-bold tracking-wider uppercase text-goldDark">NUESTROS CUATRO SISTEMAS</span>
-                <h2 class="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight">
-                    Ingeniería precisa para resolver cuellos de botella y generar ingresos.
-                </h2>
-                <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
-                    No te cobramos por "código"; te cobramos por quitarte de encima tareas manuales que te están costando clientes y por construir herramientas interactivas que monetizan tu trabajo.
-                </p>
-            </div>
+    <!-- The 4 Core Systems: MOVO-Inspired 3D Rolodex Wheel -->
+    <section id="soluciones" class="sys-section">
+        <div class="sys-container">
+            <div class="sys-layout">
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                
-                <!-- System 1: Webs Funcionales e Interactivas + Catálogos -->
-                <div class="bg-white rounded-2xl p-8 border border-line hover:border-lineStrong transition-all space-y-6 flex flex-col justify-between shadow-sm reveal stagger-1">
-                    <div class="space-y-4">
-                        <div class="flex items-center justify-between gap-2">
-                            <div class="text-xs font-mono font-bold text-goldDark">SISTEMA 01</div>
-                            <span class="text-[10px] font-mono font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">Pago único · $0 mensual</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-ink">Webs Funcionales, Interactivas & Catálogos</h3>
-                        <p class="text-xs sm:text-sm text-inkMuted leading-relaxed">
-                            No hacemos folletos estáticos. Creamos plataformas interactivas donde tu cliente explora variantes reales, elige mesa en un plano en vivo, pre-ordena o arma su carrito en USD/VES y envía el pedido con comprobante directo a tu WhatsApp.
+                <!-- Left Column: Header + Desktop/Mobile Switchers + Steppers -->
+                <div class="sys-rail reveal">
+                    <div class="sys-header">
+                        <span class="sys-eyebrow">NUESTROS CUATRO SISTEMAS</span>
+                        <h2 class="sys-heading">
+                            Ingeniería precisa para resolver cuellos de botella y generar ingresos.
+                        </h2>
+                        <p class="sys-lead">
+                            Cada sistema se diseña desde cero con tu marca y tus colores — pago único y cero plantillas genéricas.
                         </p>
-                        <div class="pt-2 space-y-2 text-xs text-ink">
-                            <div class="flex items-center gap-2">
-                                <i data-lucide="check" class="w-3.5 h-3.5 text-goldDark shrink-0"></i>
-                                <span>Catálogos inteligentes con variantes, stock en vivo y tasa USD/VES</span>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <i data-lucide="check" class="w-3.5 h-3.5 text-goldDark shrink-0"></i>
-                                <span>Flujos interactivos: mapas de mesas, tours, cotizadores y simuladores 3D/NFC</span>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <i data-lucide="check" class="w-3.5 h-3.5 text-goldDark shrink-0"></i>
-                                <span>Panel administrativo móvil para precios, finanzas, márgenes y liquidez</span>
-                            </div>
-                        </div>
                     </div>
-                    <div class="pt-6 border-t border-line text-xs font-medium text-inkMuted">
-                        Ideal para: Restaurantes, tiendas, estudios creativos y comercios que quieren vender sin fricción.
+
+                    <!-- Mobile 4-Pill Switcher -->
+                    <div class="sys-mobile-tabs" role="tablist" aria-label="Seleccionar sistema">
+                        <button type="button" class="sys-mobile-tab is-active" data-sys-target="0" role="tab" aria-selected="true">
+                            <span class="sys-mobile-tab-num">01</span>
+                            <span class="sys-mobile-tab-lbl">Webs</span>
+                        </button>
+                        <button type="button" class="sys-mobile-tab" data-sys-target="1" role="tab" aria-selected="false">
+                            <span class="sys-mobile-tab-num">02</span>
+                            <span class="sys-mobile-tab-lbl">Bots IA</span>
+                        </button>
+                        <button type="button" class="sys-mobile-tab" data-sys-target="2" role="tab" aria-selected="false">
+                            <span class="sys-mobile-tab-num">03</span>
+                            <span class="sys-mobile-tab-lbl">CRMs</span>
+                        </button>
+                        <button type="button" class="sys-mobile-tab" data-sys-target="3" role="tab" aria-selected="false">
+                            <span class="sys-mobile-tab-num">04</span>
+                            <span class="sys-mobile-tab-lbl">Microapps</span>
+                        </button>
+                    </div>
+
+                    <!-- Desktop Vertical Index -->
+                    <div class="sys-nav-list" role="tablist" aria-label="Los cuatro sistemas">
+                        <button type="button" class="sys-nav-btn is-active" data-sys-target="0" role="tab" aria-selected="true">
+                            <span class="sys-nav-num">01</span>
+                            <span class="sys-nav-meta">
+                                <span class="sys-nav-title">Webs Funcionales, Catálogos &amp; Mediakits</span>
+                                <span class="sys-nav-price">Pago único · $0 mensual</span>
+                            </span>
+                            <span class="sys-nav-arrow" aria-hidden="true">→</span>
+                        </button>
+                        <button type="button" class="sys-nav-btn" data-sys-target="1" role="tab" aria-selected="false">
+                            <span class="sys-nav-num">02</span>
+                            <span class="sys-nav-meta">
+                                <span class="sys-nav-title">Bots de WhatsApp con IA &amp; CRM Conversacional</span>
+                                <span class="sys-nav-price">Instalación + $30/mes</span>
+                            </span>
+                            <span class="sys-nav-arrow" aria-hidden="true">→</span>
+                        </button>
+                        <button type="button" class="sys-nav-btn" data-sys-target="2" role="tab" aria-selected="false">
+                            <span class="sys-nav-num">03</span>
+                            <span class="sys-nav-meta">
+                                <span class="sys-nav-title">CRMs &amp; Suites de Gestión a Medida</span>
+                                <span class="sys-nav-price">Pago único · $0 por usuario</span>
+                            </span>
+                            <span class="sys-nav-arrow" aria-hidden="true">→</span>
+                        </button>
+                        <button type="button" class="sys-nav-btn" data-sys-target="3" role="tab" aria-selected="false">
+                            <span class="sys-nav-num">04</span>
+                            <span class="sys-nav-meta">
+                                <span class="sys-nav-title">Microapps a Medida, Cotizadores 30s &amp; NFC</span>
+                                <span class="sys-nav-price">Pago único · $0 mensual</span>
+                            </span>
+                            <span class="sys-nav-arrow" aria-hidden="true">→</span>
+                        </button>
+                    </div>
+
+                    <!-- Steppers & Wheel Counter -->
+                    <div class="sys-controls">
+                        <div class="sys-steppers">
+                            <button type="button" id="sys-prev-btn" class="sys-step-btn" aria-label="Sistema anterior">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+                            </button>
+                            <button type="button" id="sys-next-btn" class="sys-step-btn" aria-label="Sistema siguiente">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                            </button>
+                            <span id="sys-counter" class="sys-counter" aria-live="polite">01 / 04</span>
+                        </div>
+                        <span class="sys-hint">Toca la tarjeta que asoma para girar</span>
                     </div>
                 </div>
 
-                <!-- System 2: Bots de WhatsApp + CRM -->
-                <div class="bg-white rounded-2xl p-8 border border-line hover:border-lineStrong transition-all space-y-6 flex flex-col justify-between shadow-sm reveal stagger-2">
-                    <div class="space-y-4">
-                        <div class="flex items-center justify-between gap-2">
-                            <div class="text-xs font-mono font-bold text-goldDark">SISTEMA 02</div>
-                            <span class="text-[10px] font-mono font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">Instalación + $30–$50/mes</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-ink">Bots de WhatsApp con IA & CRM Conversacional</h3>
-                        <p class="text-xs sm:text-sm text-inkMuted leading-relaxed">
-                            Conectado a la <strong>API Oficial de Meta</strong>, sin menús robóticos. Un agente entrenado con tu negocio atiende 24/7, agrupa ráfagas de mensajes, agenda citas y organiza cada prospecto en un embudo Kanban en tiempo real, con traspaso a humano en 1 clic.
-                        </p>
-                        <div class="pt-2 space-y-2 text-xs text-ink">
-                            <div class="flex items-center gap-2">
-                                <i data-lucide="check" class="w-3.5 h-3.5 text-goldDark shrink-0"></i>
-                                <span>Bandeja en vivo, pipeline Kanban y atribución real de anuncios Click-to-WhatsApp</span>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <i data-lucide="check" class="w-3.5 h-3.5 text-goldDark shrink-0"></i>
-                                <span>Agente probado en Laboratorio contra 6 perfiles antes de atender clientes reales</span>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <i data-lucide="check" class="w-3.5 h-3.5 text-goldDark shrink-0"></i>
-                                <span>Mensualidad mínima ($30–$50 USD/mes) tras instalar para servidores y operación 24/7</span>
-                            </div>
-                        </div>
+                <!-- Right Column: 3D Vertical Rolodex Stage -->
+                <div id="sys-stage" class="sys-stage reveal stagger-2" data-active-theme="ivory" role="region" aria-roledescription="carousel" aria-label="Los cuatro sistemas de EMET">
+                    <div class="sys-stage-mark">
+                        <span class="sys-stage-mark-dot"></span>
+                        <span>EMET · <span id="sys-stage-num">01/04</span></span>
                     </div>
-                    <div class="pt-6 border-t border-line text-xs font-medium text-inkMuted">
-                        Ideal para: Clínicas, negocios con alto volumen de mensajes y equipos que venden por WhatsApp.
-                    </div>
-                </div>
+                    <div class="sys-stage-fade sys-stage-fade--top" aria-hidden="true"></div>
+                    <div class="sys-stage-fade sys-stage-fade--bottom" aria-hidden="true"></div>
 
-                <!-- System 3: Suites para Corredores de Seguros y Equipos Comerciales -->
-                <div class="bg-white rounded-2xl p-8 border border-line hover:border-lineStrong transition-all space-y-6 flex flex-col justify-between shadow-sm reveal stagger-3">
-                    <div class="space-y-4">
-                        <div class="flex items-center justify-between gap-2">
-                            <div class="text-xs font-mono font-bold text-goldDark">SISTEMA 03</div>
-                            <span class="text-[10px] font-mono font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">Pago único · $0 por usuario</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-ink">Suites & CRMs para Corredores de Seguros</h3>
-                        <p class="text-xs sm:text-sm text-inkMuted leading-relaxed">
-                            Sistemas probados en corredurías reales (Venezuela y EE.UU.): extraen carátulas PDF con IA en 4 segundos, comparan cotizaciones, controlan cobranzas y renovaciones sin fugas y ofrecen un Portal de Trámites para tus asegurados.
-                        </p>
-                        <div class="pt-2 space-y-2 text-xs text-ink">
-                            <div class="flex items-center gap-2">
-                                <i data-lucide="check" class="w-3.5 h-3.5 text-goldDark shrink-0"></i>
-                                <span>Lectura de pólizas con IA, expedientes maestros PDF y alertas de siniestros</span>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <i data-lucide="check" class="w-3.5 h-3.5 text-goldDark shrink-0"></i>
-                                <span>Conciliación con aseguradoras, tasa BCV en vivo y control de comisiones/nómina</span>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <i data-lucide="check" class="w-3.5 h-3.5 text-goldDark shrink-0"></i>
-                                <span>Multi-sucursal, portales para asesores y carteras duales (VE SUDEASEG / USA ACA)</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="pt-6 border-t border-line text-xs font-medium text-inkMuted">
-                        Ideal para: Corredores independientes, sociedades de corretaje y gerencias comerciales.
-                    </div>
-                </div>
+                    <div id="sys-viewport" class="sys-viewport">
 
-                <!-- System 4: Cotizadores, Control Operativo y NFC -->
-                <div class="bg-white rounded-2xl p-8 border border-line hover:border-lineStrong transition-all space-y-6 flex flex-col justify-between shadow-sm reveal stagger-4">
-                    <div class="space-y-4">
-                        <div class="flex items-center justify-between gap-2">
-                            <div class="text-xs font-mono font-bold text-goldDark">SISTEMA 04</div>
-                            <span class="text-[10px] font-mono font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">Pago único · $0 mensual</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-ink">Cotizadores 30s, Control Operativo & NFC</h3>
-                        <p class="text-xs sm:text-sm text-inkMuted leading-relaxed">
-                            Herramientas internas a la medida para eliminar el Excel caótico: emiten presupuestos formales en PDF en 30 segundos, controlan despachos multialmacén y dotan a tu equipo de tarjetas digitales NFC inteligentes.
-                        </p>
-                        <div class="pt-2 space-y-2 text-xs text-ink">
-                            <div class="flex items-center gap-2">
-                                <i data-lucide="check" class="w-3.5 h-3.5 text-goldDark shrink-0"></i>
-                                <span>Cotizadores multimoneda con cálculo de anticipos y descarga PDF instantánea</span>
+                        <!-- System 1: Webs Funcionales, Catálogos & Mediakits -->
+                        <article class="sys-card" data-sys-index="0" data-theme="ivory" data-pos="center" tabindex="0" aria-hidden="false">
+                            <span class="sys-card-bgnum" aria-hidden="true">01</span>
+                            <div class="sys-card-body">
+                                <div class="sys-card-top">
+                                    <span class="sys-card-kicker">SISTEMA 01</span>
+                                    <span class="sys-card-pill">Pago único · $0 mensual</span>
+                                </div>
+                                <h3 class="sys-card-title">Webs Funcionales, Catálogos &amp; Mediakits</h3>
+                                <p class="sys-card-desc">
+                                    Sitios vivos con tu marca y colores: catálogos con carrito USD/VES y portafolios o mediakits interactivos para creadores.
+                                </p>
+                                <div class="sys-card-list">
+                                    <div class="sys-card-item">
+                                        <i data-lucide="check" class="sys-card-check"></i>
+                                        <span>Catálogos con variantes, stock y tasa USD/VES a WhatsApp</span>
+                                    </div>
+                                    <div class="sys-card-item">
+                                        <i data-lucide="check" class="sys-card-check"></i>
+                                        <span>Mediakits y portafolios con panel admin auto-editable</span>
+                                    </div>
+                                    <div class="sys-card-item">
+                                        <i data-lucide="check" class="sys-card-check"></i>
+                                        <span>Cambias fotos, tarifas o datos y se actualiza al instante</span>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="flex items-center gap-2">
-                                <i data-lucide="check" class="w-3.5 h-3.5 text-goldDark shrink-0"></i>
-                                <span>Trazabilidad de pedidos (apartado, aprobado, enviado, conciliado)</span>
+                            <div class="sys-card-foot">
+                                <span class="sys-card-ideal">Ideal para: Tiendas, creadores de contenido y marcas.</span>
+                                <a href="https://wa.me/584242544045?text=Hola%20Joaquin,%20estoy%20viendo%20el%20Sistema%2001%20(Webs,%20Cat%C3%A1logos%20y%20Mediakits)%20en%20EMET%20y%20quiero%20conversar."
+                                   target="_blank" rel="noopener noreferrer" class="sys-card-cta">
+                                    Consultar →
+                                </a>
                             </div>
-                            <div class="flex items-center gap-2">
-                                <i data-lucide="check" class="w-3.5 h-3.5 text-goldDark shrink-0"></i>
-                                <span>Tarjetas NFC corporativas con vCard y radares B2B de prospección</span>
+                        </article>
+
+                        <!-- System 2: Bots de WhatsApp + CRM -->
+                        <article class="sys-card" data-sys-index="1" data-theme="navy" data-pos="next" tabindex="0" aria-hidden="true">
+                            <span class="sys-card-bgnum" aria-hidden="true">02</span>
+                            <div class="sys-card-body">
+                                <div class="sys-card-top">
+                                    <span class="sys-card-kicker">SISTEMA 02</span>
+                                    <span class="sys-card-pill sys-card-pill--monthly">Instalación + $30/mes</span>
+                                </div>
+                                <h3 class="sys-card-title">Bots de WhatsApp con IA &amp; CRM Conversacional</h3>
+                                <p class="sys-card-desc">
+                                    Agente en la <strong>API Oficial de Meta</strong> entrenado con la identidad de tu marca: atiende 24/7, agenda citas y organiza leads en Kanban.
+                                </p>
+                                <div class="sys-card-list">
+                                    <div class="sys-card-item">
+                                        <i data-lucide="check" class="sys-card-check"></i>
+                                        <span>Bandeja en vivo, embudo Kanban y traspaso a humano</span>
+                                    </div>
+                                    <div class="sys-card-item">
+                                        <i data-lucide="check" class="sys-card-check"></i>
+                                        <span>Probado en laboratorio antes de atender clientes</span>
+                                    </div>
+                                    <div class="sys-card-item">
+                                        <i data-lucide="check" class="sys-card-check"></i>
+                                        <span>Único sistema con mensualidad: solo $30 USD/mes 24/7</span>
+                                    </div>
+                                </div>
                             </div>
-                        </div>
-                    </div>
-                    <div class="pt-6 border-t border-line text-xs font-medium text-inkMuted">
-                        Ideal para: Distribuidoras, imprentas, holdings médicos, talleres y equipos de ventas.
+                            <div class="sys-card-foot">
+                                <span class="sys-card-ideal">Ideal para: Clínicas, tiendas y equipos con alto volumen en WhatsApp.</span>
+                                <a href="https://wa.me/584242544045?text=Hola%20Joaquin,%20estoy%20viendo%20el%20Sistema%2002%20(Bots%20de%20WhatsApp%20con%20IA)%20en%20EMET%20y%20quiero%20conversar."
+                                   target="_blank" rel="noopener noreferrer" class="sys-card-cta">
+                                    Consultar →
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- System 3: CRMs & Suites de Gestión a Medida -->
+                        <article class="sys-card" data-sys-index="2" data-theme="champagne" data-pos="back-bottom" tabindex="-1" aria-hidden="true">
+                            <span class="sys-card-bgnum" aria-hidden="true">03</span>
+                            <div class="sys-card-body">
+                                <div class="sys-card-top">
+                                    <span class="sys-card-kicker">SISTEMA 03</span>
+                                    <span class="sys-card-pill">Pago único · $0 por usuario</span>
+                                </div>
+                                <h3 class="sys-card-title">CRMs &amp; Suites de Gestión a Medida</h3>
+                                <p class="sys-card-desc">
+                                    Sistemas completos con tu identidad visual para controlar clientes, expedientes, cobranzas y lectura de documentos con IA.
+                                </p>
+                                <div class="sys-card-list">
+                                    <div class="sys-card-item">
+                                        <i data-lucide="check" class="sys-card-check"></i>
+                                        <span>Adaptable a cualquier rubro (probado en corredurías VE/USA)</span>
+                                    </div>
+                                    <div class="sys-card-item">
+                                        <i data-lucide="check" class="sys-card-check"></i>
+                                        <span>Lectura IA de PDFs, conciliación, tasa BCV y comisiones</span>
+                                    </div>
+                                    <div class="sys-card-item">
+                                        <i data-lucide="check" class="sys-card-check"></i>
+                                        <span>Multi-sucursal y roles de equipo sin pagar por usuario</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="sys-card-foot">
+                                <span class="sys-card-ideal">Ideal para: Empresas, corredurías, clínicas, inmobiliarias y gerencias.</span>
+                                <a href="https://wa.me/584242544045?text=Hola%20Joaquin,%20estoy%20viendo%20el%20Sistema%2003%20(CRMs%20y%20Suites%20de%20Gesti%C3%B3n%20a%20Medida)%20en%20EMET%20y%20quiero%20conversar."
+                                   target="_blank" rel="noopener noreferrer" class="sys-card-cta">
+                                    Consultar →
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- System 4: Microapps a Medida, Cotizadores 30s & NFC -->
+                        <article class="sys-card" data-sys-index="3" data-theme="slate" data-pos="prev" tabindex="0" aria-hidden="true">
+                            <span class="sys-card-bgnum" aria-hidden="true">04</span>
+                            <div class="sys-card-body">
+                                <div class="sys-card-top">
+                                    <span class="sys-card-kicker">SISTEMA 04</span>
+                                    <span class="sys-card-pill">Pago único · $0 mensual</span>
+                                </div>
+                                <h3 class="sys-card-title">Microapps a Medida, Cotizadores 30s &amp; NFC</h3>
+                                <p class="sys-card-desc">
+                                    Una <strong>microapp</strong> es una app ligera hecha para resolver un solo dolor puntual desde tu teléfono — con tu marca y sin pagar softwares gigantes.
+                                </p>
+                                <div class="sys-card-list">
+                                    <div class="sys-card-item">
+                                        <i data-lucide="check" class="sys-card-check"></i>
+                                        <span>Cotizadores 30s multimoneda con PDF instantáneo</span>
+                                    </div>
+                                    <div class="sys-card-item">
+                                        <i data-lucide="check" class="sys-card-check"></i>
+                                        <span>Control rápido de pedidos, pagos, caja y despachos</span>
+                                    </div>
+                                    <div class="sys-card-item">
+                                        <i data-lucide="check" class="sys-card-check"></i>
+                                        <span>Tarjetas NFC corporativas con vCard y tus colores</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="sys-card-foot">
+                                <span class="sys-card-ideal">Ideal para: Cualquier negocio que quiera jubilar el Excel rápido.</span>
+                                <a href="https://wa.me/584242544045?text=Hola%20Joaquin,%20estoy%20viendo%20el%20Sistema%2004%20(Microapps%20a%20Medida,%20Cotizadores%20y%20NFC)%20en%20EMET%20y%20quiero%20conversar."
+                                   target="_blank" rel="noopener noreferrer" class="sys-card-cta">
+                                    Consultar →
+                                </a>
+                            </div>
+                        </article>
+
                     </div>
                 </div>
 
@@ -1461,7 +2261,7 @@
                     <span class="font-serif italic font-normal text-gold block sm:inline"> Diseñamos a la medida de tu realidad.</span>
                 </h2>
                 <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
-                    No vendemos software enlatado ni soluciones clonadas de internet. Tu empresa tiene historia, clientes leales y una forma particular de operar. En <strong>EMET</strong> construimos cada herramienta desde una hoja en blanco para honrar tres pilares esenciales que ninguna plantilla genérica puede resolver:
+                    Tu empresa tiene su propia forma de cobrar, vender y atender. Construimos cada herramienta desde cero sobre tres pilares:
                 </p>
             </div>
 
@@ -1481,7 +2281,7 @@
                             </h3>
                         </div>
                         <p class="text-xs sm:text-sm text-inkMuted leading-relaxed">
-                            Respeto absoluto a tu identidad: tus colores exactos, tu logotipo, tus tipografías y tu estética visual. Tu cliente jamás sentirá que está usando un software frío o ajeno; sentirá el nivel, la seriedad y el prestigio de tu marca en cada pantalla.
+                            Tus colores exactos, tu logo y tu estética en cada pantalla. Tus clientes perciben el prestigio de tu marca, no un software ajeno.
                         </p>
                     </div>
                     <div class="pt-4 border-t border-line/60 flex items-center gap-2 text-xs font-semibold text-ink">
@@ -1503,7 +2303,7 @@
                             </h3>
                         </div>
                         <p class="text-xs sm:text-sm text-inkMuted leading-relaxed">
-                            No te obligamos a cambiar cómo trabajas. Si en tu día a día manejas Pago Móvil, Zelle, efectivo o tasa oficial BCV; si cobras 50% de anticipo, tienes despachos por zonas o tiempos de taller, la herramienta se programa respetando tus reglas exactas.
+                            Programado para tus reglas reales: Pago Móvil, Zelle, tasa BCV, anticipos del 50%, despachos por zonas o tiempos de taller.
                         </p>
                     </div>
                     <div class="pt-4 border-t border-line/60 flex items-center gap-2 text-xs font-semibold text-ink">
@@ -1525,7 +2325,7 @@
                             </h3>
                         </div>
                         <p class="text-xs sm:text-sm text-inkMuted leading-relaxed">
-                            Cero robots insensibles o menús desesperantes de "marque 1". Cada mensaje redactado, cada confirmación de WhatsApp y cada flujo automático conserva el tono educado, cercano y respetuoso con el que tú atiendes a tus mejores clientes en persona.
+                            Cero menús robóticos de "marque 1". Cada respuesta y confirmación conserva el trato cercano con el que atiendes en persona.
                         </p>
                     </div>
                     <div class="pt-4 border-t border-line/60 flex items-center gap-2 text-xs font-semibold text-ink">
@@ -1534,77 +2334,6 @@
                     </div>
                 </div>
 
-            </div>
-
-            <!-- Contrast Comparison Banner: Software Enlatado vs. Traje a la Medida EMET -->
-            <div class="bg-white rounded-2xl p-6 sm:p-10 border border-line shadow-sm reveal">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                    
-                    <div class="lg:col-span-5 space-y-3">
-                        <span class="text-xs font-mono font-bold tracking-wider uppercase text-goldDark">DIFERENCIA FUNDAMENTAL</span>
-                        <h4 class="text-2xl font-bold text-ink tracking-tight">
-                            ¿Por qué un sistema a medida cuesta menos a largo plazo?
-                        </h4>
-                        <p class="text-xs sm:text-sm text-inkMuted leading-relaxed">
-                            El software genérico parece barato al inicio, hasta que descubres que debes pagar mensualidades eternas por funciones que no usas, mientras tus clientes se quejan de que no entienden el sistema o no pueden pagar en su moneda.
-                        </p>
-                    </div>
-
-                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <!-- Red column -->
-                        <div class="p-5 rounded-xl bg-canvasSubtle/40 border border-rose-100/80 space-y-3">
-                            <div class="flex items-center gap-2 text-xs font-bold text-rose-600">
-                                <span>✕</span>
-                                <span class="uppercase tracking-wider">Software Genérico Enlatado</span>
-                            </div>
-                            <ul class="text-xs text-inkMuted space-y-2 leading-relaxed">
-                                <li class="flex items-start gap-1.5">
-                                    <span class="text-rose-400">•</span>
-                                    <span>Plantillas rígidas donde tu marca se diluye entre opciones inútiles.</span>
-                                </li>
-                                <li class="flex items-start gap-1.5">
-                                    <span class="text-rose-400">•</span>
-                                    <span>No entienden de Pago Móvil, multimoneda ni la dinámica local.</span>
-                                </li>
-                                <li class="flex items-start gap-1.5">
-                                    <span class="text-rose-400">•</span>
-                                    <span>Bots fríos y conmutadores que frustran y alejan a tus compradores.</span>
-                                </li>
-                                <li class="flex items-start gap-1.5">
-                                    <span class="text-rose-400">•</span>
-                                    <span>Licencias infladas por cada usuario que abre el panel cada mes.</span>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <!-- Emerald column -->
-                        <div class="p-5 rounded-xl bg-canvasSubtle/40 border border-emerald-100/80 space-y-3">
-                            <div class="flex items-center gap-2 text-xs font-bold text-emerald-700">
-                                <span>✓</span>
-                                <span class="uppercase tracking-wider">Arquitectura a Medida EMET</span>
-                            </div>
-                            <ul class="text-xs text-inkMuted space-y-2 leading-relaxed">
-                                <li class="flex items-start gap-1.5">
-                                    <span class="text-emerald-500">•</span>
-                                    <span>Diseño artesanal creado para proyectar el valor real de tu marca.</span>
-                                </li>
-                                <li class="flex items-start gap-1.5">
-                                    <span class="text-emerald-500">•</span>
-                                    <span>Calibrado con exactitud para tus métodos de cobro y entregas.</span>
-                                </li>
-                                <li class="flex items-start gap-1.5">
-                                    <span class="text-emerald-500">•</span>
-                                    <span>Comunicación cálida redactada con tus palabras y valores.</span>
-                                </li>
-                                <li class="flex items-start gap-1.5">
-                                    <span class="text-emerald-500">•</span>
-                                    <span>Pago único en webs y CRMs; solo $30–$50/mes si activas Bot de WhatsApp 24/7.</span>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-
-                </div>
             </div>
 
         </div>
@@ -2055,7 +2784,7 @@
                     La prueba viva de nuestro trabajo.
                 </h2>
                 <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
-                    No vendemos teoría ni prototipos de adorno. Estas son arquitecturas reales que diseñamos para restaurantes, comercios, estudios creativos, holdings médicos y corredurías de seguros en Venezuela y EE.UU.
+                    Arquitecturas reales funcionando hoy en restaurantes, tiendas, estudios y corredurías de Venezuela y EE.UU.
                 </p>
             </div>
 
@@ -2070,12 +2799,8 @@
                         </div>
                         <h4 class="text-lg font-bold text-ink">Web Interactiva & Plano de Mesas en Vivo</h4>
                         <p class="text-xs text-inkMuted leading-relaxed">
-                            Carta digital interactiva con fotos con zoom, cotizador de experiencias (tours 4x4 + comida) y <strong>plano visual de mesas por área</strong> (Sala, Terraza, Patio) conectado a la nube para evitar sobrecupos.
+                            Carta digital interactiva, cotizador de experiencias 4x4 y <strong>plano de mesas en vivo</strong> con pre-orden y abono directo a WhatsApp.
                         </p>
-                        <div class="p-3 rounded-xl bg-canvasSubtle/50 border border-line/60 text-[11px] text-ink space-y-1">
-                            <div class="font-semibold text-goldDark">Lo que resuelve:</div>
-                            <p class="text-inkMuted leading-relaxed">Pre-orden directa a WhatsApp con cálculo de abono ($5/persona), temas estacionales y panel para editar precios al instante.</p>
-                        </div>
                     </div>
                     <div class="pt-4 border-t border-line text-xs font-mono text-ink">
                         Impacto: <strong>Cero doble reservas en Galipán</strong>
@@ -2091,12 +2816,8 @@
                         </div>
                         <h4 class="text-lg font-bold text-ink">Catálogo con Variantes & Panel Financiero</h4>
                         <p class="text-xs text-inkMuted leading-relaxed">
-                            Catálogo táctil con variantes agrupadas (colores/modelos), selector USD/VES, carrito inteligente con subida de comprobante (Pago Móvil/Zelle/Binance) y descuento automático de stock.
+                            Catálogo con variantes en USD/VES, carrito con comprobante (Pago Móvil/Zelle/Binance), descuento automático de stock y panel de utilidad neta.
                         </p>
-                        <div class="p-3 rounded-xl bg-canvasSubtle/50 border border-line/60 text-[11px] text-ink space-y-1">
-                            <div class="font-semibold text-goldDark">Lo que resuelve:</div>
-                            <p class="text-inkMuted leading-relaxed">Incluye POS manual y dashboard financiero en tiempo real: utilidad neta, margen promedio, liquidez y punto de equilibrio.</p>
-                        </div>
                     </div>
                     <div class="pt-4 border-t border-line text-xs font-mono text-ink">
                         Impacto: <strong>Cero PDFs y control real de márgenes</strong>
@@ -2112,12 +2833,8 @@
                         </div>
                         <h4 class="text-lg font-bold text-ink">Landing Interactiva + Cotizador 30s</h4>
                         <p class="text-xs text-inkMuted leading-relaxed">
-                            Web de alto impacto con catálogo de materiales (foto/video), simulador interactivo de cuadros y <strong>tarjetas NFC con vCard</strong>, más un cotizador interno que emite presupuestos PDF en 30 segundos.
+                            Web con simulador interactivo de cuadros, <strong>tarjetas NFC con vCard</strong> y cotizador interno que genera presupuestos PDF en 30 segundos.
                         </p>
-                        <div class="p-3 rounded-xl bg-canvasSubtle/50 border border-line/60 text-[11px] text-ink space-y-1">
-                            <div class="font-semibold text-goldDark">Lo que resuelve:</div>
-                            <p class="text-inkMuted leading-relaxed">El cliente entiende y prueba productos visuales antes de escribir, llegando pre-calificado directo a WhatsApp.</p>
-                        </div>
                     </div>
                     <div class="pt-4 border-t border-line text-xs font-mono text-ink">
                         Impacto: <strong>Cotizaciones formales en 30 segundos</strong>
@@ -2133,12 +2850,8 @@
                         </div>
                         <h4 class="text-lg font-bold text-ink">Suite InsurTech con IA & Portal de Pólizas</h4>
                         <p class="text-xs text-inkMuted leading-relaxed">
-                            Implementado para corredurías en Venezuela (SUDEASEG) y productores multimercado (<strong>EE.UU. ACA & Venezuela</strong>): lee carátulas PDF con IA en 4 seg, compara cotizaciones y gestiona siniestros y cobranza.
+                            Suite InsurTech para Venezuela (SUDEASEG) y EE.UU. (ACA): lectura IA de carátulas en 4 seg, comparativas, cobranza y portal de asegurados.
                         </p>
-                        <div class="p-3 rounded-xl bg-canvasSubtle/50 border border-line/60 text-[11px] text-ink space-y-1">
-                            <div class="font-semibold text-goldDark">Lo que resuelve:</div>
-                            <p class="text-inkMuted leading-relaxed">Portal público de trámites del asegurado, expedientes maestros PDF, tasa BCV en vivo, conciliación de sábanas y cálculo PMPM en EE.UU.</p>
-                        </div>
                     </div>
                     <div class="pt-4 border-t border-line text-xs font-mono text-ink">
                         Impacto: <strong>Transcripción de 15 min → 4 seg</strong>
@@ -2154,12 +2867,8 @@
                         </div>
                         <h4 class="text-lg font-bold text-ink">Sistema Operativo Comercial & Cobranza</h4>
                         <p class="text-xs text-inkMuted leading-relaxed">
-                            Diseñado para gerencia regional (3 sucursales y 240+ asesores): consolida Excels en segundos, ejecuta el <strong>"Viernes de Cobranza"</strong> en 1 clic y ofrece un Portal de Autogestión 24/7 para cada corredor.
+                            Operación para 3 sucursales y 240+ asesores: consolida Excels en segundos, alertas anti-fuga de renovaciones y cobranza en 1 clic.
                         </p>
-                        <div class="p-3 rounded-xl bg-canvasSubtle/50 border border-line/60 text-[11px] text-ink space-y-1">
-                            <div class="font-semibold text-goldDark">Lo que resuelve:</div>
-                            <p class="text-inkMuted leading-relaxed">Monitor anti-fuga de renovaciones (60/45/30/15 días), termómetro de actividad en calle y modo presentación para juntas directivas.</p>
-                        </div>
                     </div>
                     <div class="pt-4 border-t border-line text-xs font-mono text-ink">
                         Impacto: <strong>+165 horas/mes recuperadas para el equipo</strong>
@@ -2175,12 +2884,8 @@
                         </div>
                         <h4 class="text-lg font-bold text-ink">Bot Oficial Meta, Kanban & Laboratorio IA</h4>
                         <p class="text-xs text-inkMuted leading-relaxed">
-                            CRM conversacional conectado a <strong>WhatsApp Cloud API</strong> con bandeja en tiempo real, agenda en Google Calendar/Zoom, atribución de anuncios Meta y traspaso a humano en 1 clic.
+                            Bot oficial en <strong>WhatsApp Cloud API</strong> con bandeja en vivo, agenda Calendar/Zoom, Kanban y laboratorio de pruebas. <em>($30/mes).</em>
                         </p>
-                        <div class="p-3 rounded-xl bg-canvasSubtle/50 border border-line/60 text-[11px] text-ink space-y-1">
-                            <div class="font-semibold text-goldDark">Lo que resuelve:</div>
-                            <p class="text-inkMuted leading-relaxed">Incluye un Laboratorio interno con 6 perfiles simulados para auditar al agente antes de salir en vivo. <em>Operación 24/7: $30–$50/mes tras instalar.</em></p>
-                        </div>
                     </div>
                     <div class="pt-4 border-t border-line text-xs font-mono text-ink">
                         Impacto: <strong>Atención 24/7 sin perder un solo lead</strong>
@@ -2207,7 +2912,7 @@
                     <span class="font-serif italic font-normal text-gold block sm:inline"> en 4 pasos simples.</span>
                 </h2>
                 <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
-                    Sin reuniones interminables, sin términos técnicos confusos y sin meses de espera. Un camino estructurado para que sepas exactamente qué esperar en cada etapa:
+                    Sin reuniones eternas ni tecnicismos. Así pasamos de tu desorden actual a tu sistema en marcha:
                 </p>
             </div>
 
@@ -2225,7 +2930,7 @@
                         </div>
                         <h3 class="text-lg font-bold text-ink">La Radiografía (15 min)</h3>
                         <p class="text-xs text-inkMuted leading-relaxed">
-                            Conversamos por videollamada o WhatsApp. Me cuentas cómo opera tu negocio hoy y dónde se te escapa el tiempo. Cero tecnicismos; hablamos en términos de tu dinero, tus clientes y tus procesos.
+                            Conversamos 15 minutos sobre tu operación diaria para detectar exactamente dónde se te escapa el tiempo.
                         </p>
                     </div>
                     <div class="pt-4 border-t border-line/60 text-[11px] font-medium text-ink flex items-center gap-1.5">
@@ -2245,7 +2950,7 @@
                         </div>
                         <h3 class="text-lg font-bold text-ink">Prototipo en tu Celular</h3>
                         <p class="text-xs text-inkMuted leading-relaxed">
-                            Construimos una primera versión viva de tu herramienta adaptada con tu logo, tus colores, tus productos y tu moneda. La tocas y pruebas tú mismo en tu propio teléfono antes de avanzar.
+                            En pocos días pruebas una primera versión viva en tu teléfono con tu logo, colores y moneda.
                         </p>
                     </div>
                     <div class="pt-4 border-t border-line/60 text-[11px] font-medium text-ink flex items-center gap-1.5">
@@ -2265,7 +2970,7 @@
                         </div>
                         <h3 class="text-lg font-bold text-ink">Calibración en Vivo</h3>
                         <p class="text-xs text-inkMuted leading-relaxed">
-                            Probamos el sistema en tu negocio real con 2 o 3 clientes o pedidos de prueba. Ajustamos mensajes, botones y cálculos para garantizar que no haya fricción para nadie.
+                            Validamos el sistema con pedidos reales y afinamos cada botón, mensaje y cálculo sin fricción.
                         </p>
                     </div>
                     <div class="pt-4 border-t border-line/60 text-[11px] font-medium text-ink flex items-center gap-1.5">
@@ -2285,7 +2990,7 @@
                         </div>
                         <h3 class="text-lg font-bold text-ink">Entrega & Soberanía</h3>
                         <p class="text-xs text-inkMuted leading-relaxed">
-                            Te entregamos las llaves de tu sistema junto con cápsulas de video de 1 minuto para tu equipo. La herramienta y los datos son 100% tuyos, sin rentas ocultas ni licencias por usuario.
+                            Recibes el control total y videos de 1 minuto para tu equipo. Los datos y la herramienta son 100% tuyos.
                         </p>
                     </div>
                     <div class="pt-4 border-t border-line/60 text-[11px] font-medium text-ink flex items-center gap-1.5">
@@ -2307,7 +3012,7 @@
                         La Garantía de Soberanía Digital: Cero Letras Chiquitas.
                     </h3>
                     <p class="text-xs sm:text-sm text-inkMuted leading-relaxed">
-                        Construimos sistemas para liberarte del desorden, no para convertirnos en un gasto fijo que te quite el sueño. Por eso todo proyecto en EMET incluye tres cláusulas innegociables:
+                        Tres cláusulas claras en cada proyecto EMET:
                     </p>
                 </div>
 
@@ -2319,7 +3024,7 @@
                         </div>
                         <h4 class="text-sm font-bold text-ink">1. Propiedad Absoluta</h4>
                         <p class="text-xs text-inkMuted leading-relaxed">
-                            Tus bases de datos, catálogos y contactos están en cuentas a tu nombre. Si el día de mañana no quieres saber más de nosotros, tu herramienta sigue operativa sin pedir permiso ni pagar rescates.
+                            Tus bases de datos y catálogos quedan en cuentas a tu nombre, 100% bajo tu control.
                         </p>
                     </div>
 
@@ -2329,7 +3034,7 @@
                         </div>
                         <h4 class="text-sm font-bold text-ink">2. Cero Licencias Abusivas</h4>
                         <p class="text-xs text-inkMuted leading-relaxed">
-                            En webs interactivas, catálogos, cotizadores y CRMs pagas una sola vez sin suscripciones por usuario. Únicamente en los <strong>Bots de WhatsApp con IA</strong> se maneja una mensualidad mínima ($30 a $50 USD/mes) para cubrir servidores y operación 24/7.
+                            Webs, catálogos, microapps y CRMs son de pago único ($0 por usuario). Solo los <strong>Bots de WhatsApp con IA</strong> pagan $30/mes tras instalar.
                         </p>
                     </div>
 
@@ -2339,7 +3044,7 @@
                         </div>
                         <h4 class="text-sm font-bold text-ink">3. 30 Días de Ajuste Total</h4>
                         <p class="text-xs text-inkMuted leading-relaxed">
-                            Tras la entrega, te acompañamos durante un mes completo de uso real. Cualquier botón que requiera ajuste, texto que quieras pulir o calibración de tasas se resuelve sin costo adicional.
+                            Te acompañamos durante un mes de uso real para pulir textos, botones o tasas sin costo adicional.
                         </p>
                     </div>
 
@@ -2380,7 +3085,7 @@
                     <span class="font-serif italic font-normal text-gold block sm:inline"> La verdad por delante.</span>
                 </h2>
                 <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
-                    Las dudas que todo dueño de negocio tiene antes de escribirnos, respondidas con la honestidad radical de EMET:
+                    Las dudas más comunes antes de empezar, respondidas sin rodeos:
                 </p>
             </div>
 
@@ -2397,12 +3102,9 @@
                             <i data-lucide="chevron-down" class="w-4 h-4"></i>
                         </div>
                     </summary>
-                    <div class="pt-4 text-xs sm:text-sm text-inkMuted leading-relaxed border-t border-line/60 mt-4 space-y-2">
+                    <div class="pt-4 text-xs sm:text-sm text-inkMuted leading-relaxed border-t border-line/60 mt-4">
                         <p>
-                            Para la mayoría de las herramientas (como un Catálogo Web interactivo, un Cotizador en PDF o un Asistente operativo de WhatsApp), el tiempo promedio de entrega es de <strong>7 a 14 días hábiles</strong>.
-                        </p>
-                        <p>
-                            No creemos en proyectos burocráticos de 6 meses que nunca terminan. Diseñamos prototipos rápidos y funcionales para que tu empresa empiece a recuperar horas de trabajo esta misma quincena.
+                            Entre <strong>7 y 14 días hábiles</strong> para la mayoría de los sistemas (catálogos, cotizadores o bots de WhatsApp), con prototipos funcionales desde la primera semana.
                         </p>
                     </div>
                 </details>
@@ -2417,15 +3119,9 @@
                             <i data-lucide="chevron-down" class="w-4 h-4"></i>
                         </div>
                     </summary>
-                    <div class="pt-4 text-xs sm:text-sm text-inkMuted leading-relaxed border-t border-line/60 mt-4 space-y-2">
+                    <div class="pt-4 text-xs sm:text-sm text-inkMuted leading-relaxed border-t border-line/60 mt-4">
                         <p>
-                            Depende del tipo de sistema, y siempre te lo decimos con total transparencia desde el día uno:
-                        </p>
-                        <p>
-                            • <strong>Webs interactivas, Catálogos, Cotizadores y CRMs privados (incluidos los de Seguros):</strong> Son de <strong>pago único ($0 mensual)</strong>. Pagas por la construcción de tu herramienta y no cobramos licencias por usuario ni alquileres forzados.
-                        </p>
-                        <p>
-                            • <strong>Bots de WhatsApp con IA y CRM Conversacional:</strong> Después de la instalación, tienen una <strong>mensualidad mínima de entre $30 y $50 USD/mes</strong> para cubrir el servidor en la nube activo 24/7, la conexión con la API oficial de Meta, monitoreo y mantenimiento operativo continuo.
+                            <strong>Webs, catálogos, mediakits, microapps y CRMs son de pago único ($0 mensual)</strong> sin licencias por usuario. Solo los <strong>Bots de WhatsApp con IA</strong> tienen una baja mensualidad fija de <strong>$30 USD/mes</strong> tras instalar para mantener el bot y servidores activos 24/7.
                         </p>
                     </div>
                 </details>
@@ -2440,12 +3136,9 @@
                             <i data-lucide="chevron-down" class="w-4 h-4"></i>
                         </div>
                     </summary>
-                    <div class="pt-4 text-xs sm:text-sm text-inkMuted leading-relaxed border-t border-line/60 mt-4 space-y-2">
+                    <div class="pt-4 text-xs sm:text-sm text-inkMuted leading-relaxed border-t border-line/60 mt-4">
                         <p>
-                            Diseñamos con la realidad de la calle en mente. Todos nuestros catálogos y cotizadores cuentan con un <strong>conmutador instantáneo multimoneda</strong>.
-                        </p>
-                        <p>
-                            Tendrás un panel de control ultrasencillo en tu teléfono: cambias la tasa del día o un precio en 10 segundos, y al instante todos los productos, cotizaciones y pedidos en WhatsApp se recalculan solos. Cero cálculos a mano.
+                            Desde un panel simple en tu teléfono cambias la tasa del día o un precio en <strong>10 segundos</strong>, y todo tu catálogo, cotizaciones y pedidos en WhatsApp se recalculan al instante.
                         </p>
                     </div>
                 </details>
@@ -2460,12 +3153,9 @@
                             <i data-lucide="chevron-down" class="w-4 h-4"></i>
                         </div>
                     </summary>
-                    <div class="pt-4 text-xs sm:text-sm text-inkMuted leading-relaxed border-t border-line/60 mt-4 space-y-2">
+                    <div class="pt-4 text-xs sm:text-sm text-inkMuted leading-relaxed border-t border-line/60 mt-4">
                         <p>
-                            Totalmente. Nuestra regla fundamental de diseño es: <em>si tu personal sabe enviar un mensaje de voz o una foto en WhatsApp, sabe usar nuestro sistema</em>.
-                        </p>
-                        <p>
-                            Eliminamos interfaces sobrecargadas con 100 botones que nadie toca. Diseñamos pantallas limpias y táctiles, y te dejamos videos breves de 60 segundos explicando cada tarea para que no tengas que capacitar a nadie dos veces.
+                            Sí. Si saben enviar una foto por WhatsApp, saben usar el sistema. Entregamos pantallas limpias y videos breves de <strong>60 segundos</strong> explicando cada tarea.
                         </p>
                     </div>
                 </details>
@@ -2480,12 +3170,9 @@
                             <i data-lucide="chevron-down" class="w-4 h-4"></i>
                         </div>
                     </summary>
-                    <div class="pt-4 text-xs sm:text-sm text-inkMuted leading-relaxed border-t border-line/60 mt-4 space-y-2">
+                    <div class="pt-4 text-xs sm:text-sm text-inkMuted leading-relaxed border-t border-line/60 mt-4">
                         <p>
-                            Esa es precisamente la razón de ser de EMET. No vendemos software de plantilla que te obliga a cambiar cómo trabajas.
-                        </p>
-                        <p>
-                            Si cobras 50% de anticipo, manejas Pago Móvil combinado con Zelle o efectivo, despachas por zonas o manejas tiempos de taller particulares, la herramienta se programa respetando exactamente tus reglas comerciales.
+                            Construimos a la medida: anticipos del 50%, Pago Móvil combinado con Zelle o efectivo, despachos por zonas o reglas de taller se programan exactamente como tú trabajas.
                         </p>
                     </div>
                 </details>
@@ -2500,12 +3187,9 @@
                             <i data-lucide="chevron-down" class="w-4 h-4"></i>
                         </div>
                     </summary>
-                    <div class="pt-4 text-xs sm:text-sm text-inkMuted leading-relaxed border-t border-line/60 mt-4 space-y-2">
+                    <div class="pt-4 text-xs sm:text-sm text-inkMuted leading-relaxed border-t border-line/60 mt-4">
                         <p>
-                            El primer paso es 100% libre de compromiso. Nos escribes por WhatsApp, acordamos una videollamada de 15 minutos y te hacemos 5 preguntas sobre tu operativa diaria.
-                        </p>
-                        <p>
-                            Al terminar la llamada, te entregamos un mapa claro de los 3 procesos que podrías optimizar de inmediato. Si decides avanzar juntos, genial; y si decides hacerlo por tu cuenta o con otra persona, te quedas con el diagnóstico totalmente gratis.
+                            Nos escribes por WhatsApp, conversamos 15 minutos sobre tu operación y te llevas gratis un mapa claro de los <strong>3 procesos que puedes optimizar de inmediato</strong>, sin compromiso.
                         </p>
                     </div>
                 </details>
@@ -2619,7 +3303,7 @@
                 </div>
                 <div class="space-y-1.5">
                     <h4 class="font-bold text-ink text-sm">5. Condiciones de Servicio y Mensualidades</h4>
-                    <p>Las webs interactivas, catálogos, cotizadores y CRMs a medida se contratan bajo modalidad de desarrollo llave en mano (pago único por construcción, sin licencias por usuario). Los sistemas de Bots de WhatsApp con IA requieren, posterior a su instalación, un plan de mantenimiento y operación en la nube ($30 a $50 USD/mes según volumen), sujeto a disponibilidad técnica y políticas de uso de WhatsApp Cloud API.</p>
+                    <p>Las webs interactivas, catálogos, mediakits, microapps, cotizadores y CRMs a medida se contratan bajo modalidad de desarrollo llave en mano (pago único por construcción, sin licencias por usuario). Los sistemas de Bots de WhatsApp con IA requieren, posterior a su instalación, un plan de mantenimiento y operación en la nube ($30 USD/mes), sujeto a disponibilidad técnica y políticas de uso de WhatsApp Cloud API.</p>
                 </div>
             </div>
             <div class="px-6 py-3.5 border-t border-line bg-white flex justify-end">
@@ -3827,6 +4511,168 @@
                 }
             });
         }
+
+        // ==========================================
+        // #SOLUCIONES: 3D VERTICAL ROLODEX WHEEL
+        // ==========================================
+        (function initSystemsWheel() {
+            const section = document.getElementById('soluciones');
+            const stage = document.getElementById('sys-stage');
+            const viewport = document.getElementById('sys-viewport');
+            if (!section || !stage || !viewport) return;
+
+            const cards = Array.from(viewport.querySelectorAll('.sys-card'));
+            const desktopTabs = Array.from(section.querySelectorAll('.sys-nav-btn'));
+            const mobileTabs = Array.from(section.querySelectorAll('.sys-mobile-tab'));
+            const prevBtn = document.getElementById('sys-prev-btn');
+            const nextBtn = document.getElementById('sys-next-btn');
+            const counterEl = document.getElementById('sys-counter');
+            const stageNumEl = document.getElementById('sys-stage-num');
+            const COUNT = cards.length;
+            const themes = cards.map(c => c.dataset.theme || 'ivory');
+            let activeIdx = 0;
+
+            function setCardPos(card, pos, instant) {
+                if (instant) {
+                    card.classList.add('is-instant');
+                    card.dataset.pos = pos;
+                    void card.offsetHeight;
+                    card.classList.remove('is-instant');
+                } else {
+                    card.dataset.pos = pos;
+                }
+            }
+
+            function goTo(targetIdx, explicitDir) {
+                const next = ((targetIdx % COUNT) + COUNT) % COUNT;
+                if (next === activeIdx) return;
+
+                let dir = explicitDir;
+                if (dir !== 1 && dir !== -1) {
+                    const fwdSteps = (next - activeIdx + COUNT) % COUNT;
+                    dir = fwdSteps === COUNT - 1 ? -1 : 1;
+                }
+
+                const targets = cards.map((_, i) => {
+                    const diff = (i - next + COUNT) % COUNT;
+                    if (diff === 0) return 'center';
+                    if (diff === 1) return 'next';
+                    if (diff === COUNT - 1) return 'prev';
+                    return dir > 0 ? 'back-top' : 'back-bottom';
+                });
+
+                // Pre-stage cards entering from the back so circular spins never cut across the cylinder
+                cards.forEach((card, i) => {
+                    const currPos = card.dataset.pos;
+                    const nextPos = targets[i];
+                    if (dir > 0 && nextPos === 'next' && currPos === 'back-top') {
+                        setCardPos(card, 'back-bottom', true);
+                    } else if (dir < 0 && nextPos === 'prev' && currPos === 'back-bottom') {
+                        setCardPos(card, 'back-top', true);
+                    }
+                });
+
+                cards.forEach((card, i) => {
+                    const pos = targets[i];
+                    setCardPos(card, pos, false);
+                    card.setAttribute('aria-hidden', pos === 'center' ? 'false' : 'true');
+                    card.setAttribute('tabindex', pos === 'back-top' || pos === 'back-bottom' ? '-1' : '0');
+                });
+
+                activeIdx = next;
+                stage.dataset.activeTheme = themes[activeIdx] || 'ivory';
+
+                const numStr = String(activeIdx + 1).padStart(2, '0');
+                const totalStr = String(COUNT).padStart(2, '0');
+                if (counterEl) counterEl.textContent = `${numStr} / ${totalStr}`;
+                if (stageNumEl) stageNumEl.textContent = `${numStr}/${totalStr}`;
+
+                desktopTabs.forEach((btn, idx) => {
+                    const on = idx === activeIdx;
+                    btn.classList.toggle('is-active', on);
+                    btn.setAttribute('aria-selected', on ? 'true' : 'false');
+                });
+                mobileTabs.forEach((btn, idx) => {
+                    const on = idx === activeIdx;
+                    btn.classList.toggle('is-active', on);
+                    btn.setAttribute('aria-selected', on ? 'true' : 'false');
+                });
+            }
+
+            cards.forEach(card => {
+                card.addEventListener('click', (e) => {
+                    if (e.target.closest('a, button')) return;
+                    const pos = card.dataset.pos;
+                    if (pos === 'next') goTo(activeIdx + 1, 1);
+                    else if (pos === 'prev') goTo(activeIdx - 1, -1);
+                });
+                card.addEventListener('keydown', (e) => {
+                    if (e.key !== 'Enter' && e.key !== ' ') return;
+                    const pos = card.dataset.pos;
+                    if (pos === 'next') {
+                        e.preventDefault();
+                        goTo(activeIdx + 1, 1);
+                    } else if (pos === 'prev') {
+                        e.preventDefault();
+                        goTo(activeIdx - 1, -1);
+                    }
+                });
+            });
+
+            desktopTabs.forEach(btn => {
+                btn.addEventListener('click', () => goTo(Number(btn.dataset.sysTarget)));
+            });
+            mobileTabs.forEach(btn => {
+                btn.addEventListener('click', () => goTo(Number(btn.dataset.sysTarget)));
+            });
+
+            if (prevBtn) prevBtn.addEventListener('click', () => goTo(activeIdx - 1, -1));
+            if (nextBtn) nextBtn.addEventListener('click', () => goTo(activeIdx + 1, 1));
+
+            section.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    goTo(activeIdx - 1, -1);
+                } else if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    goTo(activeIdx + 1, 1);
+                }
+            });
+
+            // Pointer drag / swipe without ever hijacking vertical page scroll on touch
+            let pointerState = null;
+            viewport.addEventListener('pointerdown', (e) => {
+                if (e.target.closest('a, button')) return;
+                pointerState = {
+                    id: e.pointerId,
+                    type: e.pointerType,
+                    x: e.clientX,
+                    y: e.clientY
+                };
+            }, { passive: true });
+
+            viewport.addEventListener('pointerup', (e) => {
+                if (!pointerState || e.pointerId !== pointerState.id) return;
+                const dx = e.clientX - pointerState.x;
+                const dy = e.clientY - pointerState.y;
+                const type = pointerState.type;
+                pointerState = null;
+
+                if (type === 'mouse') {
+                    if (dy <= -38) goTo(activeIdx + 1, 1);
+                    else if (dy >= 38) goTo(activeIdx - 1, -1);
+                } else {
+                    if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+                        if (dx < 0) goTo(activeIdx + 1, 1);
+                        else goTo(activeIdx - 1, -1);
+                    }
+                }
+            }, { passive: true });
+
+            viewport.addEventListener('pointercancel', () => {
+                pointerState = null;
+            }, { passive: true });
+        })();
 
         // Guarantee reset to the very top on reload/load
         window.addEventListener('beforeunload', () => {
